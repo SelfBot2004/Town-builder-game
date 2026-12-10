@@ -232,3 +232,10 @@
 
 ### Trusted clock test arithmetic correction — 2026-12-10
 - First run 48573797338 failed two assertions because expected values ignored persisted 500ms carry: a 500ms active sample plus 500ms carry correctly advances one second, so trusted time becomes 1129. Corrected expected values; no implementation change. Rerun pending.
+
+
+### Trusted clock arithmetic and rollback contract verified — 2026-12-10
+- TrustedClock separates wall-clock offline planning from monotonic active elapsed time. Offline cap is calculated without mutating trusted time; activation requires catch-up completion. Active sampling advances trusted time only from monotonic deltas and carries sub-second milliseconds.
+- Commit `0f5bf5cd7116a6f5f0bd6b9ee49f1a9b03d7f8b6` passed run 48574002649: 141/141 domain/persistence and 10/10 stress; import + scene pass. Handover gate 48574002653 PASS.
+- Initial run 48573797338 had two test expected-value errors because 500ms persisted carry plus 500ms active delta yields one second. Corrected test expectations; no implementation change; failure preserved.
+- Issue #1 updated. Remaining: wire platform clock adapter, persist TrustedClock in envelope, event journal/replay, actual offline domain simulation, Android/device and real crash durability evidence.

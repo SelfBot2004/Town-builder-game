@@ -267,3 +267,12 @@
 ### Trusted clock arithmetic expectation failure — 2026-12-10
 - Godot run 48573797338 on commit `b9efa2a4557725258a1c887729f8cfdc0cf6a9e7`: import/scene passed; smoke suite 141 checks / 2 failures; stress skipped. Both failures were test expected-value errors: after restoring 500ms carry, a 500ms monotonic sample correctly yields one whole second, and the subsequent trusted timestamp is 1129 rather than 1128. Implementation behaviour matches the millisecond accumulator contract. Assertions corrected; rerun pending.
 - Handover gate run 48573797427 PASS on the failed-test commit.
+
+
+### Trusted clock abstraction passed — 2026-12-10
+- Source/test commit `0f5bf5cd7116a6f5f0bd6b9ee49f1a9b03d7f8b6`; Godot run 48574002649 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48574002649.
+- Exact logs inspected: import + main scene; domain/persistence suite 141 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Clock tests cover capped wall-clock offline plan without early trusted-time mutation, catch-up-before-activation, monotonic active samples, sub-second carry, monotonic rollback rejection, JSON snapshot restore with fresh monotonic anchor, wall-clock rollback and invalid carry atomicity.
+- Preserved first attempt 48573797338: 141 checks / 2 failures due to test expectations ignoring persisted 500ms carry. Corrected expected arithmetic; implementation unchanged. Full rerun passed.
+- Handover gate run 48574002653 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48574002653.
+- Clock abstraction not yet connected to Godot Time singleton or persisted in game-save envelope. No Android/device acceptance.

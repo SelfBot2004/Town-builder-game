@@ -341,3 +341,13 @@
 
 ### Trusted clock expected-value correction — WIP — 2026-12-10
 - Starting HEAD `b9efa2a4557725258a1c887729f8cfdc0cf6a9e7`; docs gate 48573797427 PASS. Godot run 48573797338: import/scene pass; 141 smoke / 2 failures; stress skipped. Both failures were wrong expected values in test: 500ms saved carry + 500ms active delta correctly yields 1 second and trusted timestamp 1129. Corrected test only; rerun pending.
+
+
+### Latest trusted clock checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `0f5bf5cd7116a6f5f0bd6b9ee49f1a9b03d7f8b6`.
+- Godot run 48574002649 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48574002649. Exact logs inspected: import + main scene; 141/141 domain/persistence; 10/10 stress.
+- Handover gate run 48574002653 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48574002653.
+- TrustedClock now separates capped wall-clock offline planning from monotonic active time, persists trusted timestamp + sub-second carry, resets monotonic anchor after load, rejects monotonic rollback and waits for catch-up completion before advancing trusted time.
+- Preserved failed run 48573797338: two test expected values ignored 500ms carry; corrected assertions passed in 48574002649.
+- Next exact task: add TrustedClock snapshot to atomic game-save envelope and a runtime adapter using Godot's wall/monotonic Time methods. Then implement a minimal deterministic event journal/replay path. No economic offline simulation yet.
+- Issue #1 remains OPEN / BLOCKED for Android export/device profiling, event journal and domain offline progression, parcel/routing, schema migration and genuine process/power-loss durability testing.

@@ -189,3 +189,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Trusted clock regression expectation correction — CI pending — 2026-12-10
 - Run 48573797338: 141 smoke assertions / 2 failures from incorrect test expectations around 500ms carry after clock restore. Code produced correct accumulated second; tests updated. Rerun pending.
+
+
+### Trusted clock abstraction — AUTOMATED TESTED
+- Clock abstraction passed run 48574002649 on `0f5bf5cd7116a6f5f0bd6b9ee49f1a9b03d7f8b6`: 141 domain/persistence checks, 10 stress checks; import/scene pass. Gate 48574002653 PASS.
+- Tested capped offline wall-time plan, catch-up-before-activation, monotonic active elapsed, sub-second carry, monotonic and wall-clock rollback handling, JSON restore and invalid snapshot rejection.
+- Not yet connected to runtime clock source or saved envelope; offline domain/event processing remains not implemented.
