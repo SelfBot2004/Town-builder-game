@@ -45,7 +45,8 @@ Issue #1 remains OPEN. Complete a minimal engine/render/export spike and headles
 - Save/load and physical-device performance: NOT RUN.
 - Requirements baseline commit 585ce4af51bcf7725d263505ae807a71c0806470: run 48557661438 (run 34), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557661438.
 - Handover/QA evidence refresh 14a26ee941581bee0c82010a34a126ede963a2f1: run 48557764667 (run 35), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557764667.
-- Issue #1 scope/acceptance refreshed in commit e97fb50f84137d00d22c382774fd425c457ef868. Workflow result was not returned by the commit-run query; do not assume it passed.
+- Issue #1 scope/acceptance refreshed in commit e97fb50f84137d00d22c382774fd425c457ef868: run 48557905509 (run 36), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557905509.
+- Requirements/matrix/log alignment commit 3f8cd4177a2d66b3722011cd07e9043489cc589b: run 48558037730 (run 37), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48558037730.
 - Handover-gate passes validate checkpoint policy only, not design correctness, gameplay, Android build or device runtime.
 
 ## Session rules

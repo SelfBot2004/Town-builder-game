@@ -152,3 +152,16 @@ For each actual check append:
 - Run 48557764667 (run 35), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557764667.
 - Result: PASS.
 - Evidence: AI Handover Gate completed successfully for the handover/QA evidence refresh. This proves the checkpoint policy only; no gameplay, build or device validation.
+
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Branch/commit: development / e97fb50f84137d00d22c382774fd425c457ef868.
+- Run 48557905509 (run 36), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557905509.
+- Result: PASS.
+- Evidence: AI Handover Gate completed successfully after issue #1 acceptance criteria were updated. This validates checkpoint policy only.
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Branch/commit: development / 3f8cd4177a2d66b3722011cd07e9043489cc589b.
+- Run 48558037730 (run 37), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48558037730.
+- Result: PASS.
+- Evidence: AI Handover Gate completed successfully for the development log and system matrix alignment. This validates checkpoint policy only.
