@@ -55,3 +55,16 @@ For each actual check append:
 - Gameplay/unit/integration/simulation/offline tests: NOT RUN — no gameplay implementation or test harness exists.
 - Android build/export/install: NOT RUN.
 - Physical-device tests: NOT RUN — no runtime measurements on the Galaxy A15 5G.
+
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554352792 (run 19), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554352792
+- Branch/commit: development / ce8ec18065cc3fbb4a9278bd1c5911930760efef.
+- Result: FAIL.
+- Evidence: actual job log identified docs/DEVELOPMENT_LOG.md as the only changed path and then reported the required docs/AI_HANDOVER.md was not updated. The log-only commit did not satisfy the per-commit handover rule.
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554385851 (run 20), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554385851
+- Branch/commit: development / b8e84b16f14e6d2d773fd8da8d4d11c1f884c53c.
+- Result: FAIL.
+- Evidence: actual job log identified docs/QA_TEST_REGISTER.md as the only changed path and then reported the required docs/AI_HANDOVER.md was not updated. The QA-register-only commit did not satisfy the per-commit handover rule.
