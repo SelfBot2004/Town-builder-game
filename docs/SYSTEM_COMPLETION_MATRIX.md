@@ -60,3 +60,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - Save/load remains IN PROGRESS: primary preference, backup recovery and failed destination handling are covered, but crash injection at each temp-write/flush/rename boundary and schema migration remain outstanding.
 - Offline progression remains PLANNED / NOT IMPLEMENTED; no catch-up parity, resumable cursor or clock-anomaly acceptance is claimed.
 - Android application foundation and performance remain IN PROGRESS / NOT RUN for APK export, install, pause/resume, renderer comparison and target-device measurements.
+
+
+### Expanded QA run failure and fix pending — 2026-12-10
+- Godot run 48567577615 FAILED on commit `172acf21e87aeb55401dbfba8fb42b23da017d6c`: import and main scene passed, but 5 of 44 expanded smoke assertions failed because nested save validation was not actually present in the source file. Stress test did not execute. This is preserved as a real regression/test failure, not hidden by the subsequent patch.
+- Corrective source now validates nested save records and all cross-references before state mutation. New CI must prove the fix.

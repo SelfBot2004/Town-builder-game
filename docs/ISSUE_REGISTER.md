@@ -62,3 +62,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - A save-validation defect was found during source review: malformed nested parcel data and dangling road edges could pass top-level schema validation. The current patch validates nested data before mutating live state and adds regression coverage for rejection/no partial mutation.
 - Added broader chunk-boundary/persistence/save tests and a bounded 16,384-cell / 100,000-tick headless stress suite. New CI outcome pending.
 - Issue #1 remains OPEN. Android APK export/install and target-device performance, offline catch-up, event journaling, full geometry, graph routing, migration and full save fault injection remain unverified or unimplemented.
+
+
+### Expanded QA failure — 2026-12-10
+- Run 48567577615 on `172acf21e87aeb55401dbfba8fb42b23da017d6c` FAILED after 44 smoke checks / 5 failures; import and scene launch passed, stress suite skipped. Failure cause: the committed world model still contained the old top-level-only `load_data` validation. Actual source inspection confirmed the intended replacement had not been applied.
+- Corrective full-function replacement is now prepared in the next checkpoint. Issue #1 remains OPEN / BLOCKED; this defect does not change the Android or offline acceptance requirements.

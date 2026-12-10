@@ -75,3 +75,9 @@
 - Expanded the pinned Godot CI workflow with bounded timeouts for the stress suite. New patch CI is pending; do not claim it passes until logs are inspected.
 - Files changed in this checkpoint: world model, smoke tests, new stress test, Godot workflow and required QA/development/matrix/issue/handover records.
 - Not done: offline catch-up, event journal, polygon parcel operations, road routing, schema migration, full write/rename-boundary fault injection, Android APK export/install and physical device profiling. These remain separate acceptance tasks; no engine lock or broad gameplay start is authorised by this QA patch.
+
+
+### Expanded QA failure and correction — 2026-12-10
+- New CI run 48567577615 FAILED on commit `172acf21e87aeb55401dbfba8fb42b23da017d6c`. Import and scene launch passed; expanded smoke test ran 44 assertions with 5 failures; stress test was skipped. The failing cases exposed that the intended nested-save validation was absent from the committed world model. Inspected the actual branch file and confirmed it still had only top-level dictionary checks.
+- Preserved the failure in `QA_TEST_REGISTER.md`. Corrective patch now replaces the full `load_data` implementation directly and validates required sections, typed cell edits, parcel coordinate arrays, road-node positions and road-edge endpoint references before mutating live state.
+- Handover gate run 48567577669 PASS. Corrective source patch CI pending. No claim of test pass until rerun.

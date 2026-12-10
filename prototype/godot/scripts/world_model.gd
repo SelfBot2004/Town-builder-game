@@ -94,20 +94,73 @@ func to_dict() -> Dictionary:
 	}
 
 func load_data(data: Dictionary) -> bool:
+	# Validate the complete payload before mutating live state. A bad save must not
+	# leave a partially replaced world or introduce dangling persistent references.
 	if int(data.get("schema_version", -1)) != SCHEMA_VERSION:
 		return false
-	if not (data.get("cell_edits", {}) is Dictionary):
+	if typeof(data.get("world_seed", null)) != TYPE_INT:
 		return false
-	if not (data.get("parcels", {}) is Dictionary):
+	if not data.has("cell_edits") or not data.has("parcels"):
 		return false
-	if not (data.get("road_nodes", {}) is Dictionary):
+	if not data.has("road_nodes") or not data.has("road_edges"):
 		return false
-	if not (data.get("road_edges", {}) is Dictionary):
+
+	var edits: Variant = data["cell_edits"]
+	var parcel_data: Variant = data["parcels"]
+	var node_data: Variant = data["road_nodes"]
+	var edge_data: Variant = data["road_edges"]
+	if not (edits is Dictionary) or not (parcel_data is Dictionary):
 		return false
-	world_seed = int(data.get("world_seed", 0))
-	cell_edits = data.get("cell_edits", {}).duplicate(true)
-	parcels = data.get("parcels", {}).duplicate(true)
-	road_nodes = data.get("road_nodes", {}).duplicate(true)
-	road_edges = data.get("road_edges", {}).duplicate(true)
+	if not (node_data is Dictionary) or not (edge_data is Dictionary):
+		return false
+
+	for cell_id in edits:
+		if not (cell_id is String) or cell_id.is_empty():
+			return false
+		if typeof(edits[cell_id]) != TYPE_INT:
+			return false
+
+	for parcel_id in parcel_data:
+		if not (parcel_id is String) or parcel_id.is_empty():
+			return false
+		var parcel: Variant = parcel_data[parcel_id]
+		if not (parcel is Dictionary):
+			return false
+		var cells: Variant = parcel.get("cells", null)
+		if not (cells is Array) or cells.is_empty():
+			return false
+		for encoded_cell in cells:
+			if not (encoded_cell is Array) or encoded_cell.size() != 2:
+				return false
+			if typeof(encoded_cell[0]) != TYPE_INT or typeof(encoded_cell[1]) != TYPE_INT:
+				return false
+
+	for node_id in node_data:
+		if not (node_id is String) or node_id.is_empty():
+			return false
+		var position: Variant = node_data[node_id]
+		if not (position is Array) or position.size() != 2:
+			return false
+		if typeof(position[0]) != TYPE_INT or typeof(position[1]) != TYPE_INT:
+			return false
+
+	for edge_id in edge_data:
+		if not (edge_id is String) or edge_id.is_empty():
+			return false
+		var edge: Variant = edge_data[edge_id]
+		if not (edge is Dictionary):
+			return false
+		var from_id: Variant = edge.get("from", null)
+		var to_id: Variant = edge.get("to", null)
+		if not (from_id is String) or not (to_id is String):
+			return false
+		if from_id == to_id or not node_data.has(from_id) or not node_data.has(to_id):
+			return false
+
+	world_seed = int(data["world_seed"])
+	cell_edits = edits.duplicate(true)
+	parcels = parcel_data.duplicate(true)
+	road_nodes = node_data.duplicate(true)
+	road_edges = edge_data.duplicate(true)
 	loaded_chunks.clear()
 	return true

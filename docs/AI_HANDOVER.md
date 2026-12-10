@@ -137,3 +137,12 @@
 - Current limitation: stress workload is deterministic headless CI, not a phone benchmark. No Android APK export/install, target-device pause/resume, renderer comparison or FPS/RAM/thermal/battery evidence exists. Offline catch-up/event journal, polygon parcels, routing, migration and full write-boundary fault injection are not implemented.
 - Issue #1 remains OPEN / BLOCKED. Next exact action: inspect expanded CI logs, correct failures if any, then plan the next small proof slice around save fault injection and deterministic replay. Do not begin broad gameplay or lock the engine.
 - The commit SHA for this checkpoint is assigned by GitHub when the commit is created; refresh this handover immediately with that exact SHA and workflow run evidence.
+
+
+### Corrective QA checkpoint — 2026-12-10
+- Current branch HEAD at start: `172acf21e87aeb55401dbfba8fb42b23da017d6c`.
+- CI evidence on that commit: Godot run 48567577615 FAILED. Project import and main scene passed; expanded domain suite produced 5 failures out of 44; stress test was skipped. Exact failures showed that malformed parcel data, dangling road references and missing required sections were still accepted.
+- Root cause: prior patch's text replacement did not modify the actual `world_model.gd`; tests correctly caught the absent validation. The exact branch file was inspected after the failure.
+- Corrective change in this checkpoint: replace the complete `WorldModel.load_data` implementation directly. It validates all required sections, value types, parcel coordinate pairs, road node positions and edge endpoints before assigning any live state.
+- Handover gate on failed-test commit 172acf21e87aeb55401dbfba8fb42b23da017d6c: run 48567577669 PASS. New corrective Godot CI pending.
+- Existing stress test remains unexecuted because the previous smoke stage failed. Next action: run the corrected full pipeline, inspect both smoke and stress logs, and only then update statuses. Main/development untouched; issue #1 remains OPEN.

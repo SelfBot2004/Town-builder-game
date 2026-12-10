@@ -94,3 +94,10 @@
 - Updated Godot CI to run import, main scene, expanded domain/persistence suite and bounded stress suite with explicit timeouts and summary-line checks.
 - New expanded suite result: PENDING until GitHub Actions completes and logs are inspected. No new source/test status is promoted yet.
 - Android export/install, device pause/resume, renderer comparison, memory/frame-time/thermal/battery measurements remain NOT RUN. Offline catch-up and event journal remain NOT IMPLEMENTED. Issue #1 stays OPEN.
+
+
+### Expanded QA failure preserved — 2026-12-10
+- Check: Godot 4.7.2 expanded Phase 0 pipeline, commit `172acf21e87aeb55401dbfba8fb42b23da017d6c`, run 48567577615: FAILED. Import and main-scene launch passed; the expanded domain suite ran 44 checks and reported 5 failures. Stress step was skipped because the preceding step failed.
+- Exact failing assertions: dangling road references were accepted; malformed parcel cell coordinates were accepted; the existing world was mutated after those rejected-payload expectations; missing required save sections were accepted. The intended validation code was not present in the committed `world_model.gd` despite the QA/test patch; inspection of the exact branch file confirmed it still contained the old top-level-only checks. Treat this as a patch omission, not a Godot engine failure.
+- Corrective patch now replaces `WorldModel.load_data` directly with full nested validation before any state mutation. Re-run the full pipeline; do not promote status until logs show all assertions pass.
+- Handover/documentation gate run 48567577669: PASS on commit `172acf21e87aeb55401dbfba8fb42b23da017d6c`.
