@@ -125,3 +125,9 @@
 - New failure-path assertion creates a directory at the backup destination to force primary-to-backup rename failure; save reports failure and the previous primary remains valid and unchanged. Fixture cleanup also passed.
 - Handover gate run 48568246891: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48568246891.
 - This is still not process-crash injection at each temp-write/flush/rename boundary or schema migration. Android export/install/device profiling, offline catch-up and event journaling remain NOT RUN / NOT IMPLEMENTED.
+
+
+### Final documentation gate refresh — 2026-12-10
+- Documentation-only checkpoint parent/source HEAD: `e17dc71e51fbbb3ea3d97fd569a6fb67c2c2a83a`.
+- Handover/documentation gate run 48568433172: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48568433172. Required records and Markdown/reference checks passed.
+- Latest source/test pipeline remains run 48568247404 PASS on `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0` (48 domain/persistence + 10 stress assertions, zero failures).

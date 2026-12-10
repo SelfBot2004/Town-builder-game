@@ -173,3 +173,11 @@
 - Preserved failed attempt: run 48567577615 on `172acf21e87aeb55401dbfba8fb42b23da017d6c` failed 5/44 due to missing nested validation; fixed and fully passed in later runs. Do not erase that history.
 - Issue #1 remains OPEN / BLOCKED. Outstanding: Android export/install and physical measurements; offline catch-up and event journal; final parcel geometry; road routing/connectivity; schema migration; crash interruption at every save write/flush/rename boundary. No broad gameplay or engine lock yet.
 - Next exact action: define save transaction fault-injection seam and deterministic event journal/replay contract, then test crash recovery across every boundary. Keep Phase 0 scope; physical Android checks remain separate.
+
+
+### Repository state refresh — 2026-12-10
+- Branch: `phase0/godot-prototype`. HEAD before this documentation-only refresh: `e17dc71e51fbbb3ea3d97fd569a6fb67c2c2a83a`; latest source/test commit: `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0`.
+- Latest source/test CI: run 48568247404 PASS (48 domain/persistence checks, 10 bounded stress checks); exact logs inspected.
+- Latest documentation gate before this refresh: run 48568433172 PASS. This refresh only records that evidence; it does not change source.
+- `main` remains `31372814864766dc5057bc3b30452c9f05e9b43a`; `development` remains `88259b8beb4627e3d17042b3a6ff832863931c57`. Neither was changed. No PR opened or merged.
+- Issue #1 remains OPEN / BLOCKED. Next technical work remains save crash-boundary fault injection and deterministic event-journal/replay design, alongside separately required Android export/install and target-device measurement.
