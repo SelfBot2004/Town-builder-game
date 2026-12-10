@@ -215,3 +215,10 @@
 - Extended versioned game-save envelope with optional offline cursor. SaveStore validates world, simulation and cursor together before write or primary/backup selection; a bad cursor invalidates the entire generation.
 - Regression tests save a partial cursor and restore/resume it against the matching simulation tick; verify target tick and trusted timestamp; corrupt a newer cursor and prove backup restores a matching world/simulation/cursor trio. Legacy world-only compatibility remains.
 - CI pending. This still uses explicit timestamps supplied by the caller; no monotonic clock source or economy/event journal is integrated.
+
+
+### Offline cursor persisted with atomic game save — verified 2026-12-10
+- Extended SaveStore envelope to store optional offline cursor alongside world and simulation state. Validation is all-or-nothing; invalid cursor rejects the complete primary generation. Backup recovery returns a matching world/kernel/cursor trio.
+- Commit `304884dd2acb58f46604ecba902c450caa613c47` passed run 48573207637: project import + main scene; 122/122 domain/persistence checks; 10/10 stress checks. Handover gate 48573207596 PASS.
+- Tests prove partial cursor survives disk save/load, resumes against restored kernel, completes target ticks, and invalid new cursor triggers recovery of matching backup. Legacy world-only save remains compatible.
+- Issue #1 updated. Remaining: actual monotonic time source, event journal, economic/construction/population offline rules, crash/power-loss durability, schema migration and Android device validation.

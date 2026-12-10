@@ -176,3 +176,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Offline cursor persistence integration — CI pending — 2026-12-10
 - Extended combined save envelope to persist/validate offline catch-up cursor alongside world and simulation. Tests cover save/reload/resume and matching backup recovery after invalid cursor. Await CI.
 - Still no actual economic offline simulation, event journal or trusted monotonic clock source.
+
+
+### Offline cursor save integration verified — 2026-12-10
+- Commit `304884dd2acb58f46604ecba902c450caa613c47` passed run 48573207637 (122 domain/persistence + 10 stress; import/scene) and gate 48573207596.
+- Save envelope now persists/validates matching world, simulation and offline cursor. Issue #1 comment records evidence. Issue remains OPEN for real offline domain simulation, event journal/clock, Android/device, migration, geometry/routing and real power-loss durability.

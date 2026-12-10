@@ -248,3 +248,11 @@
 - Game-save envelope now optionally contains a validated `offline_catchup` cursor alongside world and simulation snapshots. The three components are accepted/rejected as one save candidate.
 - Tests save a partially processed cursor, reload it, resume against the restored kernel, and verify exact target tick/trusted timestamp. A second generation is corrupted in its cursor; recovery must select the backup containing the matching world, simulation and cursor.
 - Legacy world-only saves remain compatible and return an empty cursor. CI pending.
+
+
+### Offline cursor atomic-save integration passed — 2026-12-10
+- Source/test commit `304884dd2acb58f46604ecba902c450caa613c47`; Godot run 48573207637 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48573207637.
+- Exact logs inspected: project import + main scene; domain/persistence suite 122 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Combined envelope now optionally stores and validates offline cursor with world + simulation. Tests save partial cursor, reload/resume it against matching kernel tick, complete exact target, corrupt newer cursor and recover matching backup trio. Legacy world-only compatibility still passes.
+- Handover gate run 48573207596 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48573207596.
+- This remains generic tick progression only; no economic offline simulation, event journal or trusted monotonic clock source. Android/device tests remain NOT RUN.

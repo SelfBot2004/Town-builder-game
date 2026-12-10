@@ -321,3 +321,12 @@
 - SaveStore envelope now optionally includes validated `offline_catchup` snapshot. A save candidate is accepted only if world, simulation and cursor all validate. Legacy world-only compatibility returns empty cursor.
 - Tests save partial cursor, reload/resume against restored simulation, verify exact target/trusted timestamp, then corrupt newer cursor and verify backup restores matching world/simulation/cursor generation. CI pending.
 - Explicit timestamps only; no monotonic clock integration, event journal or economic offline simulation yet.
+
+
+### Latest verified offline cursor save integration — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `304884dd2acb58f46604ecba902c450caa613c47`.
+- Godot run 48573207637 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48573207637. Exact logs inspected: project import + main scene; 122/122 domain/persistence checks; 10/10 stress checks.
+- Handover gate run 48573207596 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48573207596.
+- Atomic save envelope now persists and validates world, simulation kernel and optional offline catch-up cursor as one generation. Partial cursor survives save/reload and resumes against matching kernel; invalid cursor invalidates the primary and backup restores matching trio. Legacy world-only compatibility remains.
+- OfflineCatchUp still advances generic logical ticks only. No economic/construction/population/governance rules, real monotonic clock source or event journal. No Android export/install/device profiling. Fault injection remains simulated transaction states, not real power-loss/fsync proof.
+- Issue #1 remains OPEN / BLOCKED. Next exact task: define trusted time source abstraction and deterministic event journal contract; then add one minimal domain event to prove active/offline replay parity without implementing broad gameplay. Also continue Android export/install/device evidence when user can run phone-side steps.

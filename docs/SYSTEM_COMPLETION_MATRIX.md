@@ -174,3 +174,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Offline cursor in atomic game-save envelope — implementation added, CI pending — 2026-12-10
 - Optional cursor is now persisted/validated with world and simulation state as one generation. Tests cover partial save/reload/resume and backup recovery when current cursor is invalid. CI pending.
 - Offline simulation remains kernel-tick-only; real clock integration, event journal and economy/construction/population processing are not implemented.
+
+
+### Offline cursor persisted in game-save envelope — AUTOMATED TESTED (kernel-only)
+- World + simulation + offline cursor envelope passed run 48573207637 on `304884dd2acb58f46604ecba902c450caa613c47`: 122/122 domain/persistence assertions, 10/10 stress; import and scene pass. Handover gate 48573207596 PASS.
+- Tests prove partial cursor save/reload/resume and matching trio backup recovery when newer cursor invalid. Legacy world-only path remains valid.
+- Offline behaviour remains generic tick advancement; real monotonic clock, event journal and town domain processing are not implemented.
