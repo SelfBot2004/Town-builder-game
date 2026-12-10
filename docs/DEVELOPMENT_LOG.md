@@ -9,3 +9,13 @@ Chronological project record. Append new entries; do not erase historical outcom
 - Project status remains **PLANNED**. No gameplay source code, simulation implementation, build or test has been performed or claimed.
 - Adapted the operational AI handover approach from the Starship Flight Simulator project. Vehicle-specific records are replaced with town-system records and a system completion matrix.
 - This entry is the initial documentation baseline. Exact commit is recorded in the live handover after the setup checkpoint.
+
+## 2026-12-10 — Phase 0 research foundation and development branch
+
+- Created the development branch from main commit 31372814864766dc5057bc3b30452c9f05e9b43a. No gameplay code was started.
+- Added docs/RESEARCH_FOUNDATION.md with a structured review of Android engine candidates, Godot renderer/export constraints, simulation/data architecture, ECS trade-offs, spatial representation, chunking, parcels, district/zoning separation, settlement merger, gateways, autonomous governance, economy, population, offline catch-up, save safety, mobile performance and a staged historical-era framework.
+- Research supports a provisional Godot/GDScript prototype-first recommendation, but the engine and renderer remain OPEN pending Android export/runtime profiling on the actual target phone.
+- Historical eras are specified as overlapping architectural/technology layers. Historic buildings persist and can be maintained, extended, converted, protected, abandoned or restored; eras do not automatically replace the town.
+- The research dossier includes official engine documentation, peer-reviewed cellular-automata/agent-based urban-growth research and Historic England references for medieval plots, Victorian terraces, industrial mills, regional materials and post-war planning.
+- CI history: run 48554209472 (run 17) failed on research commit 21c77c07dcb16d3d974849123e3142a6f2e60d70 because that individual commit did not update docs/AI_HANDOVER.md. This is a valid handover-gate enforcement result. The subsequent handover update is commit 4164f0685e282541bc665448e77eb6336ef74c64; its workflow result must be inspected separately.
+- No gameplay source, test harness, Android build, export, installation or device test was created or run.
