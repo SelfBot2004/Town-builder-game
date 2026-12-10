@@ -37,3 +37,11 @@
 - Previous handover gate run 48561172379 on commit `e00b2d05ed0131d3ff19b1e544ad1cf13ec8b213`: PASS.
 - Godot smoke run 48561362272 on commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2`: IN PROGRESS at this checkpoint; no test outcome claimed. Earlier run 48560881058 also remains IN PROGRESS and has not exposed logs.
 - Next action: verify whether either Godot run completes; inspect logs; if the process remains stuck, replace the runner mechanism rather than repeating the same invocation.
+
+
+### Smoke runner bounded-execution update
+- Current branch HEAD before this patch: `c3c9680bdd772600e3a044150a551957531a0365`.
+- Godot run 48561362272 still showed the smoke-test command as IN PROGRESS after the direct-initialization change; logs were not yet available. This remains unresolved.
+- Added a five-frame Godot quit guard and a required summary-line check to the CI command. The process now has both a 120-second shell timeout and a five-minute job timeout. This prevents an unattended CI hang and makes a missing test-runner invocation fail rather than silently pass.
+- Handover gate run 48561538081 for commit `c3c9680bdd772600e3a044150a551957531a0365` was QUEUED at this patch preparation; inspect its exact outcome.
+- Next: inspect the new smoke workflow run and preserve the exact output/result.

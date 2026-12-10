@@ -29,3 +29,8 @@
 - Run 48561362173 FAILED on commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2` because `docs/SYSTEM_COMPLETION_MATRIX.md` was omitted from a source-changing commit. Exact workflow log confirmed the missing required file. The gate behaved as designed.
 - Corrective checkpoint adds the missing matrix update and records this failure; do not rewrite the prior result.
 - Godot headless runs 48560881058 and 48561362272 remain IN PROGRESS at this check; no smoke-test result is claimed.
+
+
+### Smoke runner bounded-execution update
+- The previous smoke workflow (run 48561362272) remained in progress at its test step after the direct-initialization patch; no log output was available. Root cause remains unknown.
+- Updated the workflow to use Godot `--quit-after 5`, a 120-second process timeout and a required summary-line grep. This is a guard against a hung or uninvoked runner, not a claim that tests pass.

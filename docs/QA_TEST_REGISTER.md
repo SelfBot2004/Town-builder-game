@@ -34,3 +34,9 @@
 - Exact failure: source-changing commit omitted required `docs/SYSTEM_COMPLETION_MATRIX.md`; gate step exited 1 before Markdown/reference checks. This is a repository process failure, not a Godot test failure.
 - Corrective action: matrix updated in the next checkpoint; prior failure remains recorded.
 - Godot smoke runs 48560881058 and 48561362272: IN PROGRESS at this update; no result claimed.
+
+
+### Follow-up diagnostic — smoke workflow run 48561362272
+- Observed: still IN PROGRESS at the test step after the direct SceneTree initialization update; no logs returned by the job-log endpoint at time of inspection.
+- Result remains UNRESOLVED; no pass/failure inferred.
+- New workflow command includes a five-frame quit guard and requires the test summary line, so a runner that exits without executing tests will fail visibly. New run pending.

@@ -22,3 +22,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - The diagnostic source commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2` omitted this matrix and failed handover gate run 48561362173. The gate log identified the missing file exactly.
 - This entry corrects the project record. No system status is promoted based on the failed process gate.
 - Godot smoke runs 48560881058 and 48561362272 remain unresolved/in progress; the smoke suite is not yet AUTOMATED TESTED.
+
+
+### Smoke runner diagnostic status
+- Smoke run 48561362272 remained unresolved/in progress. Workflow now includes a bounded quit guard and requires an explicit test summary line; no test status promotion is justified until the new run completes successfully.
