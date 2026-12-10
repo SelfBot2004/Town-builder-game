@@ -6,13 +6,13 @@
 
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Working branch: `main` (default branch at initial setup; create/use `development` for implementation work).
-- Checkpoint before this handover: `2deca02ff684dabc8a749daafca49b79ce86e750`.
+- Latest verified pre-handover setup commit: [752ceb7](https://github.com/SelfBot2004/Town-builder-game/commit/752ceb7bbc421db54621926e7f04e62aa1a31549) (PR template correction; workflow implementation is in [00231e1](https://github.com/SelfBot2004/Town-builder-game/commit/00231e1d7201c61a7e586fcbc069ff8ca40f0c13)).
 - Project state: **PLANNED — design/specification and agent-process setup only**.
 - Gameplay code: none.
 - Automated tests: none created or run.
 - Android build/export/install: not performed.
 - Physical-device tests: not performed.
-- CI: AI Handover Gate has just been added. Inspect its run on the latest HEAD; no successful run is claimed by this document.
+- CI: AI Handover Gate workflow is now configured. The workflow-run lookup returned no run for the earlier setup commit; this does not prove it passed or failed. Inspect the run triggered by the current handover commit on GitHub. No successful run is claimed.
 
 ## Product direction — preserve
 
@@ -46,7 +46,7 @@ Initial project specification files already present:
 
 **Added to repository:** the initial design/specification set and AI handover system listed above.
 
-**Not verified:** the handover workflow has not yet been observed passing on this commit. No gameplay implementation, build, test harness, simulation or device run exists. Do not mark any subsystem IMPLEMENTED or TESTED based on documentation.
+**Not verified:** the handover workflow has not yet been observed passing. The workflow and PR template were corrected after the initial setup commit; inspect the newest run and its exact job log. No gameplay implementation, build, test harness, simulation or device run exists. Do not mark any subsystem IMPLEMENTED or TESTED based on documentation.
 
 ## Issues and blockers
 
