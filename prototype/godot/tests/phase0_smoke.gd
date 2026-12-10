@@ -124,13 +124,18 @@ func _run() -> void:
 	second_game_sim.apply_treasury_delta("command:later-grant", 90)
 	second_game_sim.advance_tick()
 	_check(SaveStoreScript.save_game_state(game_save_path, second_game_world.to_dict(), second_game_sim.snapshot()) == OK, "second combined save rotates a complete envelope backup")
-	var broken_game_primary := JSON.parse_string(FileAccess.open(game_save_path, FileAccess.READ).get_as_text())
-	broken_game_primary["simulation"]["tick_index"] = -1
-	file = FileAccess.open(game_save_path, FileAccess.WRITE)
-	if file != null:
-		file.store_string(JSON.stringify(broken_game_primary))
-		file.flush()
-		file.close()
+	var game_file := FileAccess.open(game_save_path, FileAccess.READ)
+	var broken_game_primary: Variant = {}
+	if game_file != null:
+		broken_game_primary = JSON.parse_string(game_file.get_as_text())
+		game_file.close()
+	if broken_game_primary is Dictionary:
+		broken_game_primary["simulation"]["tick_index"] = -1
+	game_file = FileAccess.open(game_save_path, FileAccess.WRITE)
+	if game_file != null:
+		game_file.store_string(JSON.stringify(broken_game_primary))
+		game_file.flush()
+		game_file.close()
 	var game_backup_recovery := SaveStoreScript.load_game_state(game_save_path)
 	_check(game_backup_recovery.ok and game_backup_recovery.source == "backup", "invalid simulation section rejects whole primary envelope")
 	_check(int(game_backup_recovery.world.world_seed) == 123456, "combined backup restores matching world generation")
@@ -140,9 +145,14 @@ func _run() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(game_save_path + ".bak"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(game_save_path + ".tmp"))
 
-	var legacy_game := SaveStoreScript.load_game_state(save_path)
+	var legacy_game_path := "user://phase0_legacy_world.json"
+	_check(SaveStoreScript.save_atomic(legacy_game_path, world.to_dict()) == OK, "legacy world-only save fixture is created")
+	var legacy_game := SaveStoreScript.load_game_state(legacy_game_path)
 	_check(legacy_game.ok and legacy_game.legacy_world_only, "legacy world-only save remains readable through game-state loader")
 	_check(legacy_game.world.has("world_seed") and legacy_game.simulation.has("applied_commands"), "legacy load initializes an empty simulation snapshot")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(legacy_game_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(legacy_game_path + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(legacy_game_path + ".tmp"))
 
 	var save_path := "user://phase0_smoke_world.json"
 	var first_data := world.to_dict()

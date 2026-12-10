@@ -275,3 +275,8 @@
 - SaveStore now supports a versioned game envelope containing world and simulation snapshots, validates both before writing and recovery selection, and keeps legacy world-only Phase 0 saves readable with an explicit `legacy_world_only` flag and empty simulation snapshot.
 - Added tests for combined round-trip, command dedupe after restore, rejecting a primary whose simulation section is invalid and recovering the matching backup pair, plus legacy read compatibility. CI pending.
 - Next: inspect exact Godot and handover gate logs; preserve failures and update the issue evidence.
+
+
+### Combined save envelope test parse correction — WIP — 2026-12-10
+- Starting HEAD `23ec1d4c31f4635e239b0efa466d0d42acfe4ac5`; docs gate 48571641612 PASS. Godot run 48571641762: import and scene passed, smoke script parse failed because envelope test referenced variables before declaration and inferred Variant under warnings-as-errors; stress skipped.
+- Corrected test variable scope and explicit JSON parse Variant typing; legacy compatibility test now uses a dedicated legacy save fixture. Rerun pending.

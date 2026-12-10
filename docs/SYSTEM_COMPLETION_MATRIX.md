@@ -144,3 +144,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Combined game save envelope — implementation added, CI pending — 2026-12-10
 - SaveStore now validates and commits world + simulation snapshots together under a versioned envelope; legacy world-only saves remain readable with an explicit legacy flag and empty simulation state.
 - Regression tests cover round-trip, command replay persistence, whole-envelope rejection on invalid simulation data and backup recovery. CI pending; save integration remains IN PROGRESS.
+
+
+### Combined save envelope test compile correction — CI pending — 2026-12-10
+- Run 48571641762 import/scene passed but smoke script failed to parse due to test variable scope and inferred Variant warnings. Test variables were corrected; rerun pending. No save-envelope test result is claimed.

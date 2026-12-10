@@ -207,3 +207,8 @@
 - Added versioned game-save envelope containing world data and restorable simulation snapshot in one atomic file. Candidate validation now validates both domains before commit or primary/backup selection.
 - Added compatibility path for legacy world-only Phase 0 saves: world remains available and an empty simulation snapshot is returned with an explicit legacy flag.
 - New regressions cover combined save/load, command replay identity after combined restore, invalid simulation data invalidating the whole primary envelope, matching backup recovery, and legacy world-only read compatibility. CI pending.
+
+
+### Combined save envelope test compile failure — 2026-12-10
+- Godot run 48571641762 on commit `23ec1d4c31f4635e239b0efa466d0d42acfe4ac5`: project import and main-scene launch passed; smoke script failed to parse. Exact errors: test block referenced `file` and `save_path` before their declarations, and inferred an untyped Variant from JSON.parse_string. Stress stage skipped. This is a test-code scope/type issue, not a runtime envelope assertion.
+- Corrective test patch uses a dedicated `game_file` variable with explicit Variant type and creates a separate legacy-save fixture instead of referencing the later world-only test path. Rerun pending.

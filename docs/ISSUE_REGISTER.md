@@ -147,3 +147,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Combined world/simulation save envelope — CI pending — 2026-12-10
 - Added versioned atomic envelope for WorldModel + SimulationKernel snapshot. Validation rejects the entire primary if either domain is invalid; backup recovery returns a matching pair. Legacy world-only Phase 0 saves are read through an explicit compatibility path.
 - Await CI evidence for combined round-trip, command dedupe across restore, invalid simulation fallback and legacy read compatibility.
+
+
+### Combined save envelope smoke parse failure — correction pending — 2026-12-10
+- Run 48571641762 passed project import and scene launch but smoke script failed to parse because the new envelope test referenced variables before declaration and had an inferred Variant warning. Corrected with scoped typed variables and a separate legacy fixture; await rerun.

@@ -177,3 +177,8 @@
 - SaveStore now supports a versioned envelope containing both validated WorldModel data and SimulationKernel snapshot. The envelope is committed/recovered atomically as one file, preventing a new world generation from being paired with an old simulation ledger.
 - Added explicit legacy world-only compatibility: old Phase 0 world saves still load and return an empty kernel snapshot marked `legacy_world_only`; caller must persist the new envelope on a later save.
 - Tests cover envelope save/load, command dedupe after combined restore, invalid simulation section causing whole-primary rejection and backup recovery, and legacy world-only reads. CI pending.
+
+
+### Combined save envelope test scope correction — 2026-12-10
+- First CI run 48571641762 failed at smoke-script parse: combined envelope tests referenced local `file` / `save_path` variables before declaration and inferred JSON parse output as Variant under warnings-as-errors. Project import and main scene passed; stress skipped.
+- Fixed by using a dedicated explicitly typed game-file variable and a standalone legacy-world fixture. Preserve the parse failure; rerun pending.
