@@ -108,3 +108,10 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Documentation gate follow-up — regex false-positive — 2026-12-10
 - Run 48569782543 failed because a historical matrix note still contained the literal `JSON numeric precision`, which the simple backlog-ID regex interpreted as a requirement reference. The first wording fix missed the newly appended note. Remove all such occurrences from this matrix; retain history in QA register.
 - SimulationKernel command identity regression is included in commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`; Godot CI result pending at this update.
+
+
+### Save and command-id contract test evidence — 2026-12-10
+- SaveStore validates complete world payloads before writing and when evaluating primary/backup candidates. JSON integral numbers are normalized to integers. Invalid primary data no longer masks a known-good backup.
+- SimulationKernel command IDs are immutable payload identities: identical retries are no-ops; conflicting amount reuse is rejected. Source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed run 48569782331 (54 smoke assertions, 10 stress assertions, 0 failures; import/scene pass).
+- Handover gate run 48569960640 PASS. Earlier gate false positives are preserved in QA register; matrix wording corrected.
+- Persistence remains IN PROGRESS; command kernel remains IN PROGRESS. No feature status promoted beyond the tested contracts. Crash/power-loss, migration, offline, spatial and Android acceptance remain outstanding.

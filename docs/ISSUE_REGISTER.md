@@ -111,3 +111,10 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Documentation gate regex false-positive persists — 2026-12-10
 - Handover gate 48569782543 failed because the phrase `IEEE-754` remained in the system matrix's newly appended historical note. Earlier fix was incomplete; removing all occurrences from matrix now.
 - Conflicting command ID payload rejection is in source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`; CI result pending. Issue #1 remains OPEN.
+
+
+### Verified persistence/idempotency checkpoint — 2026-12-10
+- Source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed Godot run 48569782331: project import and scene launch, 54/54 domain/persistence assertions and 10/10 bounded stress assertions.
+- Verified full-world validation on save writes and primary/backup reads; invalid JSON-world payloads cannot displace a valid backup. Treasury command ID conflicts with a different amount are rejected without mutation.
+- Handover gate run 48569960640 PASS. Earlier docs-gate regex false positives remain in QA history.
+- Issue #1 remains OPEN / BLOCKED for Android, offline catch-up/event journal, full spatial/routing, migration and actual process-crash/power-loss acceptance.

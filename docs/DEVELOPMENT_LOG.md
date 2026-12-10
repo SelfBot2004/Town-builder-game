@@ -130,3 +130,13 @@
 ### Documentation gate regex false-positive — correction still required — 2026-12-10
 - Handover gate 48569782543 FAILED: `docs/SYSTEM_COMPLETION_MATRIX.md` still contained the phrase `IEEE-754` in the historical explanation of run 48569527054. The earlier replacement changed the original sentence but not the newly appended history line. No source failure implicated.
 - Remove the triggering phrase from the matrix entirely; retain details in QA/development/handover records. Godot run 48569782331 is pending at this record update.
+
+
+### Save recovery and command idempotency hardened — 2026-12-10
+- Full world validation now runs on both save writes and primary/backup reads; invalid payloads cannot be committed or mask a known-good backup. JSON integral numbers are normalized into integer model state. File write error after flush is checked and failed temp files are removed.
+- Simulation command IDs now bind to immutable payload amounts. Identical retries are acknowledged without applying twice; same ID with a different amount is rejected. This closes a silent command-ID collision hole.
+- Source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed Godot run 48569782331: import + scene launch, 54/54 smoke checks, 10/10 stress checks. Exact logs inspected.
+- Save validation first attempt run 48569237162 failed 4 assertions due to JSON numeric representation. Corrective commit `73da1b12ded5ac827b472aa00b8cdcdc00a734ba` passed run 48569526489 with 52/52 smoke and 10/10 stress.
+- Docs gate failures 48569527054 and 48569782543 were caused by a false-positive backlog-ID regex match in the matrix; wording was corrected. Latest gate 48569960640 PASS.
+- Updated issue #1 with exact source/test commit and CI evidence; issue remains OPEN / BLOCKED for remaining Phase 0 acceptance.
+- Remaining: true process-crash/power-loss injection at temp-write/flush/rename boundaries, filesystem durability guarantees, schema migration, event journal/offline catch-up, parcel polygon/routing contracts and Android export/install/device profiling.

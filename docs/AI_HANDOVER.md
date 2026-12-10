@@ -217,3 +217,14 @@
 - Gate 48569782543 failed for the same still-present phrase. Remove all instances from the matrix; keep the failure record in QA/development/handover (these files are not subject to the matrix ID scan).
 - New command ID payload-collision regression commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` has pending Godot CI run 48569782331 at this checkpoint.
 - Next: fix the matrix text and rerun docs gate; inspect Godot run 48569782331 and then record exact outcome. Issue #1 remains OPEN / BLOCKED.
+
+
+### Latest verified source/test checkpoint — 2026-12-10
+- Branch: `phase0/godot-prototype`; starting HEAD for this documentation refresh: `8e426f1d83a570e35e76a69de127767164b5589b`. Latest source/test commit: `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`. Main and development untouched; no PRs.
+- Godot run 48569782331 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48569782331. Exact logs inspected: project import + main scene; 54/54 domain/persistence checks; 10/10 bounded stress checks.
+- Latest docs gate run 48569960640 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48569960640.
+- SaveStore now validates complete world payloads before writes and when selecting primary/backup candidates. JSON integral numbers are normalized. Invalid parseable primary falls back to a valid backup. File write error after flush is checked.
+- SimulationKernel command IDs are immutable payload identities; same ID/same amount is an idempotent replay, same ID/different amount is rejected without mutation.
+- Preserved test failure: run 48569237162 failed 4 save assertions due to JSON numeric types; fixed in commit `73da1b12ded5ac827b472aa00b8cdcdc00a734ba`, run 48569526489 PASS (52 smoke + 10 stress). Preserved docs-gate failures 48569527054 and 48569782543 due to requirement-regex false positive; wording corrected and gate 48569960640 passed.
+- Issue #1 remains OPEN / BLOCKED. Outstanding: actual power-loss/process termination at every write/flush/rename boundary; filesystem durability guarantees; schema migration; event journal/offline catch-up; polygon parcels/road routing; Android export/install and physical device performance/thermal/battery evidence.
+- Exact next task: design an explicit persistence transaction/fault-injection seam and test recovery after each simulated write/flush/rename boundary. Keep engine provisional; do not start broad gameplay until Phase 0 acceptance is met.

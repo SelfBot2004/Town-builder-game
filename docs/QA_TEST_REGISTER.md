@@ -157,3 +157,13 @@
 - Current source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`; Godot run 48569782331 pending at documentation preparation. Do not claim this new test passes until exact run logs are inspected.
 - Handover gate run 48569782543 FAILED because the system matrix still contained the literal text `IEEE-754` in its appended explanation of the prior false-positive. The earlier one-line wording replacement did not remove the historical sentence. This is a documentation regex false-positive, and the exact failure is retained.
 - Next gate patch must remove every occurrence of the triggering token from the matrix, while preserving the failure explanation in QA/development/handover records.
+
+
+### Verified save and command-id QA checkpoint — 2026-12-10
+- Source/test commit: `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`.
+- Godot 4.7.2 run 48569782331: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48569782331. Exact logs inspected: project import passed; main scene launched; domain/persistence suite 54 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- New assertions prove same command ID with same amount is idempotent, but same ID with a different amount is rejected and does not alter treasury.
+- Save tests prove invalid world payloads are rejected before disk mutation, valid primary is preferred, failed backup rotation preserves the previous primary, a parseable but structurally invalid primary falls back to the valid backup, and corrupt JSON primary also recovers from backup.
+- Preserved failure: run 48569237162 failed 4 save assertions because JSON numeric values were parsed as floats and the validator required integer Variants. Corrected in `73da1b12ded5ac827b472aa00b8cdcdc00a734ba`; run 48569526489 passed 52/52 smoke + 10/10 stress.
+- Preserved docs-gate false positives: 48569527054 and 48569782543 failed because the matrix mentioned a numeric representation label that matched the backlog-ID regex. The wording was removed; latest gate 48569960640 PASS.
+- No Android export/device tests or actual process-crash/power-loss injection were run. Filesystem flush/rename durability remains unproven.
