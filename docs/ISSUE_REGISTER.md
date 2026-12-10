@@ -142,3 +142,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Restorable simulation snapshot verified — 2026-12-10
 - Commit `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42` passed Godot run 48571140280 (78 domain/persistence, 10 stress, import and scene launch); gate 48571140192 passed.
 - Snapshot preserves tick, treasury and command ID/payload records; replay after restore remains idempotent and conflicting IDs are rejected. Issue #1 comment updated. Issue remains OPEN pending integration into save envelope and all remaining Phase 0 acceptance.
+
+
+### Combined world/simulation save envelope — CI pending — 2026-12-10
+- Added versioned atomic envelope for WorldModel + SimulationKernel snapshot. Validation rejects the entire primary if either domain is invalid; backup recovery returns a matching pair. Legacy world-only Phase 0 saves are read through an explicit compatibility path.
+- Await CI evidence for combined round-trip, command dedupe across restore, invalid simulation fallback and legacy read compatibility.

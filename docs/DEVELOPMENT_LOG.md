@@ -171,3 +171,9 @@
 - Commit `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42` passed run 48571140280: import + scene launch, 78/78 domain/persistence checks and 10/10 stress checks. Handover gate 48571140192 PASS.
 - First run 48570937828 failed only in stress because its last assertion still referenced the previous snapshot field. Preserved in QA; updated assertion and rerun passed.
 - Updated issue #1 with evidence. Next step is to integrate world and simulation snapshots in one validated save envelope so restart recovery preserves command deduplication state. This is not yet implemented.
+
+
+### Combined world/simulation save envelope — 2026-12-10
+- SaveStore now supports a versioned envelope containing both validated WorldModel data and SimulationKernel snapshot. The envelope is committed/recovered atomically as one file, preventing a new world generation from being paired with an old simulation ledger.
+- Added explicit legacy world-only compatibility: old Phase 0 world saves still load and return an empty kernel snapshot marked `legacy_world_only`; caller must persist the new envelope on a later save.
+- Tests cover envelope save/load, command dedupe after combined restore, invalid simulation section causing whole-primary rejection and backup recovery, and legacy world-only reads. CI pending.

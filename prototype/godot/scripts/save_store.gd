@@ -2,21 +2,71 @@ class_name SaveStore
 extends RefCounted
 
 const WorldModelScript = preload("res://scripts/world_model.gd")
+const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
+const GAME_SAVE_FORMAT_VERSION := 1
 
 static func _is_valid_world(data: Dictionary) -> bool:
-	# A schema number alone is not proof of a usable save. Validate the full
-	# authoritative world structure using the same contract as normal loading.
 	var candidate = WorldModelScript.new()
 	return candidate.load_data(data)
+
+static func _is_valid_simulation(data: Dictionary) -> bool:
+	var candidate = SimulationKernelScript.new()
+	return candidate.load_snapshot(data)
+
+static func _is_valid_payload(data: Dictionary) -> bool:
+	# Keep accepting the original world-only prototype format as a legacy save.
+	# New game saves wrap world and simulation state in one atomic envelope.
+	if not data.has("save_format_version"):
+		return _is_valid_world(data)
+	if not WorldModelScript.new()._is_integer_number(data.get("save_format_version", null)):
+		return false
+	if int(data["save_format_version"]) != GAME_SAVE_FORMAT_VERSION:
+		return false
+	var world_data: Variant = data.get("world", null)
+	var simulation_data: Variant = data.get("simulation", null)
+	if not (world_data is Dictionary) or not (simulation_data is Dictionary):
+		return false
+	return _is_valid_world(world_data) and _is_valid_simulation(simulation_data)
+
+static func save_game_state(path: String, world_data: Dictionary, simulation_data: Dictionary) -> Error:
+	var envelope := {
+		"save_format_version": GAME_SAVE_FORMAT_VERSION,
+		"world": world_data.duplicate(true),
+		"simulation": simulation_data.duplicate(true)
+	}
+	return _save_atomic(path, envelope, "")
+
+static func load_game_state(path: String) -> Dictionary:
+	var loaded := load_best(path)
+	if not loaded.ok:
+		return loaded
+	var payload: Dictionary = loaded.data
+	if payload.has("save_format_version"):
+		return {
+			"ok": true,
+			"source": loaded.source,
+			"world": payload["world"],
+			"simulation": payload["simulation"],
+			"legacy_world_only": false
+		}
+	# Legacy Phase 0 saves had no simulation state. Preserve the world and
+	# initialize an empty kernel snapshot; the caller can save the new envelope.
+	var empty_simulation = SimulationKernelScript.new()
+	return {
+		"ok": true,
+		"source": loaded.source,
+		"world": payload,
+		"simulation": empty_simulation.snapshot(),
+		"legacy_world_only": true
+	}
 
 static func save_atomic(path: String, data: Dictionary) -> Error:
 	return _save_atomic(path, data, "")
 
-# Internal fault seam used by headless tests to stop at durable transaction
-# boundaries. This simulates the on-disk state after interruption; it does not
-# emulate actual kernel cache loss or device power failure.
+# Internal fault seam used by headless tests to stop at transaction boundaries.
+# This simulates an on-disk state; it does not emulate kernel cache loss/power failure.
 static func _save_atomic(path: String, data: Dictionary, fault_stage: String = "") -> Error:
-	if not _is_valid_world(data):
+	if not _is_valid_payload(data):
 		return ERR_INVALID_DATA
 
 	var temp_path := path + ".tmp"
@@ -85,6 +135,6 @@ static func _read_valid(path: String) -> Variant:
 	var value: Variant = parser.data
 	if not (value is Dictionary):
 		return null
-	if not _is_valid_world(value):
+	if not _is_valid_payload(value):
 		return null
 	return value

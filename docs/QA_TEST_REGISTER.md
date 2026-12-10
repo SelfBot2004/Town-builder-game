@@ -201,3 +201,9 @@
 - Preserved first run 48570937828 failure: smoke 78/78 passed, stress failed on one stale field reference after snapshot schema changed. Corrected assertion in commit `fb9602a`; full run passed.
 - Handover gate run 48571140192 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571140192.
 - Snapshot is not yet integrated into the world save envelope; no offline catch-up or Android/device acceptance is claimed.
+
+
+### Combined world + simulation save envelope added — CI pending — 2026-12-10
+- Added versioned game-save envelope containing world data and restorable simulation snapshot in one atomic file. Candidate validation now validates both domains before commit or primary/backup selection.
+- Added compatibility path for legacy world-only Phase 0 saves: world remains available and an empty simulation snapshot is returned with an explicit legacy flag.
+- New regressions cover combined save/load, command replay identity after combined restore, invalid simulation data invalidating the whole primary envelope, matching backup recovery, and legacy world-only read compatibility. CI pending.

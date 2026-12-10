@@ -268,3 +268,10 @@
 - Preserved failure run 48570937828: smoke passed 78/78; stress failed on stale snapshot-field assertion. Corrected in `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42`; full run 48571140280 passed.
 - Snapshot is not yet integrated into SaveStore's world save envelope. Next exact task: add a versioned game-save envelope that atomically validates/persists both world and simulation snapshots, with recovery tests proving command deduplication survives save/load. Then define the offline catch-up cursor; no actual offline progression yet.
 - Issue #1 remains OPEN / BLOCKED for Android export/install/device profiling, event journal/offline catch-up, parcel/routing, migration and true process/power-loss durability tests.
+
+
+### Combined world/simulation save envelope — WIP — 2026-12-10
+- Starting HEAD `bed64843146374e98952e68ec373354da0646400`; previous source/test commit `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42` passed 78 smoke + 10 stress; docs gate 48571140192 PASS.
+- SaveStore now supports a versioned game envelope containing world and simulation snapshots, validates both before writing and recovery selection, and keeps legacy world-only Phase 0 saves readable with an explicit `legacy_world_only` flag and empty simulation snapshot.
+- Added tests for combined round-trip, command dedupe after restore, rejecting a primary whose simulation section is invalid and recovering the matching backup pair, plus legacy read compatibility. CI pending.
+- Next: inspect exact Godot and handover gate logs; preserve failures and update the issue evidence.

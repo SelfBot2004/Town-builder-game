@@ -104,6 +104,46 @@ func _run() -> void:
 	_check(not restored_sim.load_snapshot(invalid_sim_snapshot), "simulation snapshot rejects duplicate command records")
 	_check(restored_sim.treasury == 35 and restored_sim.tick_index == 1, "rejected simulation snapshot leaves live state unchanged")
 
+	var game_save_path := "user://phase0_game_state.json"
+	for suffix in ["", ".bak", ".tmp"]:
+		var absolute := ProjectSettings.globalize_path(game_save_path + suffix)
+		if FileAccess.file_exists(game_save_path + suffix):
+			DirAccess.remove_absolute(absolute)
+	_check(SaveStoreScript.save_game_state(game_save_path, world.to_dict(), sim.snapshot()) == OK, "combined world and simulation envelope saves atomically")
+	var loaded_game := SaveStoreScript.load_game_state(game_save_path)
+	_check(loaded_game.ok and not loaded_game.legacy_world_only, "combined game save loads as current envelope")
+	_check(int(loaded_game.world.world_seed) == 123456, "combined game save restores world data")
+	var loaded_game_sim := SimulationKernelScript.new()
+	_check(loaded_game_sim.load_snapshot(loaded_game.simulation), "combined game save restores simulation snapshot")
+	_check(loaded_game_sim.treasury == 35 and loaded_game_sim.tick_index == 1, "combined game save preserves simulation counters")
+	_check(loaded_game_sim.apply_treasury_delta("command:seed-grant", 25), "combined game save preserves command replay identity")
+	_check(loaded_game_sim.treasury == 35, "combined save reload cannot reapply an existing command")
+	var second_game_world := WorldModelScript.new()
+	second_game_world.world_seed = 999
+	var second_game_sim := SimulationKernelScript.new()
+	second_game_sim.apply_treasury_delta("command:later-grant", 90)
+	second_game_sim.advance_tick()
+	_check(SaveStoreScript.save_game_state(game_save_path, second_game_world.to_dict(), second_game_sim.snapshot()) == OK, "second combined save rotates a complete envelope backup")
+	var broken_game_primary := JSON.parse_string(FileAccess.open(game_save_path, FileAccess.READ).get_as_text())
+	broken_game_primary["simulation"]["tick_index"] = -1
+	file = FileAccess.open(game_save_path, FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(broken_game_primary))
+		file.flush()
+		file.close()
+	var game_backup_recovery := SaveStoreScript.load_game_state(game_save_path)
+	_check(game_backup_recovery.ok and game_backup_recovery.source == "backup", "invalid simulation section rejects whole primary envelope")
+	_check(int(game_backup_recovery.world.world_seed) == 123456, "combined backup restores matching world generation")
+	var backup_sim := SimulationKernelScript.new()
+	_check(backup_sim.load_snapshot(game_backup_recovery.simulation) and backup_sim.treasury == 35, "combined backup restores matching simulation generation")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(game_save_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(game_save_path + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(game_save_path + ".tmp"))
+
+	var legacy_game := SaveStoreScript.load_game_state(save_path)
+	_check(legacy_game.ok and legacy_game.legacy_world_only, "legacy world-only save remains readable through game-state loader")
+	_check(legacy_game.world.has("world_seed") and legacy_game.simulation.has("applied_commands"), "legacy load initializes an empty simulation snapshot")
+
 	var save_path := "user://phase0_smoke_world.json"
 	var first_data := world.to_dict()
 	_check(SaveStoreScript.save_atomic(save_path, first_data) == OK, "first atomic save succeeds")
