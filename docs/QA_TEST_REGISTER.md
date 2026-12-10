@@ -181,3 +181,9 @@
 - Four injected stop states passed recovery assertions: after temp open, after temp flush, after primary-to-backup rotation, and after new primary commit. Each test verified both selected source and world seed.
 - Handover gate run 48570443778 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48570443778.
 - Scope: deterministic simulated on-disk states only; not a real process kill, kernel cache loss, physical power failure or proof of fsync durability. Android export/device and offline simulation remain not run/not implemented.
+
+
+### Simulation snapshot restoration added — CI pending — 2026-12-10
+- Simulation snapshots now include schema version, tick, treasury and sorted immutable command records (ID + payload amount). A validator restores the entire snapshot atomically and rejects duplicate/malformed command records.
+- New tests JSON-encode/decode a snapshot, restore it, prove identical command replay remains a no-op across restoration, prove conflicting payload reuse is rejected, and prove malformed restore does not mutate live state.
+- This is a restorable kernel snapshot contract only; it is not yet embedded in the world SaveStore envelope or an event journal. CI pending.

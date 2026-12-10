@@ -246,3 +246,10 @@
 - Historical failures retained: save validation run 48569237162 failed due to JSON numeric Variant handling; corrected and passed 48569526489. Docs-gate false positives 48569527054 and 48569782543 were caused by matrix text matching the requirement-ID regex; corrected and subsequent gates 48569960640 and 48570191071 passed.
 - Important limitation: injected states do not simulate real process termination, kernel cache loss, physical power failure or fsync durability. No Android export/install/device profiling or offline catch-up/event journal exists yet.
 - Issue #1 remains OPEN / BLOCKED. Next exact task: make simulation command ledger snapshots restorable and test idempotency across a save/reload boundary, then design the offline catch-up cursor contract. Keep Phase 0 scope and engine provisional.
+
+
+### Simulation snapshot persistence contract — WIP — 2026-12-10
+- Starting HEAD: `4c0f3d4bfcb74645a3116172a555b39c74aa3883`; latest source/test parent `866382fddc2f199471ced415e98828f27f23c32d` passed run 48570443743 (70 smoke + 10 stress); docs gate 48570443778 PASS.
+- Added deterministic SimulationKernel snapshots with schema version, tick, treasury and sorted immutable command records. Added atomic `load_snapshot` validation and tests for JSON round-trip, idempotent replay after restoration, conflicting replay rejection and malformed snapshot rejection without mutation.
+- This is not yet embedded in SaveStore's world envelope and is not an event journal/offline catch-up implementation. New CI pending.
+- Next: inspect source and handover gate results; if passing, design the smallest save envelope integration that persists world + simulation state together without breaking existing world-only test contracts.

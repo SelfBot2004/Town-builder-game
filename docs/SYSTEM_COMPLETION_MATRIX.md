@@ -125,3 +125,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Save transaction stage-recovery evidence — 2026-12-10
 - Four deterministic interruption states now pass: temp opened, temp flushed, primary rotated to backup, and new primary committed. Run 48570443743 PASS on `866382fddc2f199471ced415e98828f27f23c32d`: 70 domain/persistence checks and 10 stress checks, all zero failures; import and scene launch pass.
 - Handover gate 48570443778 PASS. Save/load remains IN PROGRESS because these are simulated on-disk states, not actual power-loss/fsync durability tests. Android and offline progression remain outstanding.
+
+
+### Simulation kernel snapshot contract — implementation added, CI pending — 2026-12-10
+- Snapshot now carries tick, treasury and deterministic applied-command payload ledger; restore validates the full payload before mutation. Tests cover JSON round-trip, duplicate replay across restore and malformed snapshot rejection. CI pending.
+- Kernel snapshot is not yet integrated into SaveStore or offline catch-up; simulation/persistence remains IN PROGRESS.

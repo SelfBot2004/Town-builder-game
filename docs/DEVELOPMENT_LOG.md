@@ -153,3 +153,9 @@
 - Added four simulated interruption checkpoints: temp open, temp flush, primary rotated to backup, and new primary committed. Normal recovery selected the expected committed generation at each stage.
 - Handover gate run 48570443778 PASS. Issue #1 comment updated with exact evidence.
 - These tests simulate saved filesystem states; they do not establish power-loss durability, kernel cache flush semantics or actual process-kill behaviour. Those remain open alongside schema migration, event journal/offline catch-up, parcel/road contracts and Android device acceptance.
+
+
+### Deterministic simulation snapshot restoration — 2026-12-10
+- SimulationKernel snapshot now serializes schema version, tick index, treasury and sorted applied-command records containing immutable command ID + amount. Added full pre-mutation validation/normalization in `load_snapshot`.
+- Regression tests JSON round-trip the snapshot, restore it, and verify command deduplication/conflict rejection survives restoration. Malformed duplicate command records must be rejected without changing live state.
+- This is not yet integrated into the world save envelope and does not constitute offline catch-up/event journaling. New CI pending.
