@@ -1,0 +1,1 @@
+ci: add AI handover attestation to pull request template
