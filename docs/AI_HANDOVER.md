@@ -314,3 +314,10 @@
 - Preserved failure run 48572459108: one test incorrectly tried to resume a completed cursor against a different kernel. Corrected partial-cursor test and stronger validation passed in run 48572733624.
 - Scope remains generic logical ticks only; not economic simulation, no real monotonic clock integration, no event journal and cursor not yet persisted inside the combined game-save envelope.
 - Next exact task: include the catch-up cursor in the atomic game-save envelope and test save/restart/resume with matching world+simulation+cursor generations. Then integrate a monotonic time source and design causal event journal. Issue #1 remains OPEN / BLOCKED; Android and device acceptance remains NOT RUN.
+
+
+### Offline cursor atomic save integration — WIP — 2026-12-10
+- Starting HEAD `841f8e2380b325626b12157ebcdf9f40a2bdd27a`; offline cursor tests passed 112 smoke + 10 stress in run 48572733624; gate 48572733667 PASS.
+- SaveStore envelope now optionally includes validated `offline_catchup` snapshot. A save candidate is accepted only if world, simulation and cursor all validate. Legacy world-only compatibility returns empty cursor.
+- Tests save partial cursor, reload/resume against restored simulation, verify exact target/trusted timestamp, then corrupt newer cursor and verify backup restores matching world/simulation/cursor generation. CI pending.
+- Explicit timestamps only; no monotonic clock integration, event journal or economic offline simulation yet.

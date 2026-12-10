@@ -3,6 +3,7 @@ extends RefCounted
 
 const WorldModelScript = preload("res://scripts/world_model.gd")
 const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
+const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 const GAME_SAVE_FORMAT_VERSION := 1
 
 static func _is_valid_world(data: Dictionary) -> bool:
@@ -26,14 +27,27 @@ static func _is_valid_payload(data: Dictionary) -> bool:
 	var simulation_data: Variant = data.get("simulation", null)
 	if not (world_data is Dictionary) or not (simulation_data is Dictionary):
 		return false
-	return _is_valid_world(world_data) and _is_valid_simulation(simulation_data)
+	if not _is_valid_world(world_data) or not _is_valid_simulation(simulation_data):
+		return false
+	if data.has("offline_catchup"):
+		var offline_data: Variant = data["offline_catchup"]
+		if not (offline_data is Dictionary) or not OfflineCatchUpScript.new().load_snapshot(offline_data):
+			return false
+	return true
 
-static func save_game_state(path: String, world_data: Dictionary, simulation_data: Dictionary) -> Error:
+static func save_game_state(
+	path: String,
+	world_data: Dictionary,
+	simulation_data: Dictionary,
+	offline_catchup_data: Dictionary = {}
+) -> Error:
 	var envelope := {
 		"save_format_version": GAME_SAVE_FORMAT_VERSION,
 		"world": world_data.duplicate(true),
 		"simulation": simulation_data.duplicate(true)
 	}
+	if not offline_catchup_data.is_empty():
+		envelope["offline_catchup"] = offline_catchup_data.duplicate(true)
 	return _save_atomic(path, envelope, "")
 
 static func load_game_state(path: String) -> Dictionary:
@@ -47,6 +61,7 @@ static func load_game_state(path: String) -> Dictionary:
 			"source": loaded.source,
 			"world": payload["world"],
 			"simulation": payload["simulation"],
+			"offline_catchup": payload.get("offline_catchup", {}),
 			"legacy_world_only": false
 		}
 	# Legacy Phase 0 saves had no simulation state. Preserve the world and
@@ -57,6 +72,7 @@ static func load_game_state(path: String) -> Dictionary:
 		"source": loaded.source,
 		"world": payload,
 		"simulation": empty_simulation.snapshot(),
+		"offline_catchup": {},
 		"legacy_world_only": true
 	}
 

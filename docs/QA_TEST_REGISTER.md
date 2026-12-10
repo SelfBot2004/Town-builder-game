@@ -242,3 +242,9 @@
 - Preserved initial run 48572459108 failure: 112 checks / 1 failure because mismatch test used a completed cursor. Corrected test now uses partial cursor; strict cursor arithmetic validation added. Full rerun passed.
 - Handover gate run 48572733667 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48572733667.
 - Scope: generic logical ticks only. No economic simulation, real monotonic clock, event journal, offline cursor in game-save envelope or Android/device acceptance.
+
+
+### Offline catch-up cursor persisted in combined save — CI pending — 2026-12-10
+- Game-save envelope now optionally contains a validated `offline_catchup` cursor alongside world and simulation snapshots. The three components are accepted/rejected as one save candidate.
+- Tests save a partially processed cursor, reload it, resume against the restored kernel, and verify exact target tick/trusted timestamp. A second generation is corrupted in its cursor; recovery must select the backup containing the matching world, simulation and cursor.
+- Legacy world-only saves remain compatible and return an empty cursor. CI pending.

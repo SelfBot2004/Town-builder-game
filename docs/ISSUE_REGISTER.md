@@ -171,3 +171,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Offline catch-up cursor automated tests passed — 2026-12-10
 - Commit `841f8e2380b325626b12157ebcdf9f40a2bdd27a` passed run 48572733624 (112 domain/persistence + 10 stress, import and scene) and gate 48572733667.
 - Issue #1 comment records exact evidence and limitations. Issue remains OPEN: cursor is kernel-only, not persisted in combined save, no economic offline simulation, no event journal, real monotonic clock, Android or device acceptance.
+
+
+### Offline cursor persistence integration — CI pending — 2026-12-10
+- Extended combined save envelope to persist/validate offline catch-up cursor alongside world and simulation. Tests cover save/reload/resume and matching backup recovery after invalid cursor. Await CI.
+- Still no actual economic offline simulation, event journal or trusted monotonic clock source.

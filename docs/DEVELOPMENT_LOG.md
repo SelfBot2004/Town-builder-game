@@ -209,3 +209,9 @@
 - Commit `841f8e2380b325626b12157ebcdf9f40a2bdd27a` passed run 48572733624: import + scene; 112/112 domain/persistence assertions; 10/10 stress assertions. Handover gate 48572733667 PASS.
 - First attempt run 48572459108 failed one mismatch assertion because the test used a completed cursor; correction uses partial cursor. Failure preserved in QA register.
 - Updated issue #1. This is generic tick progression only; it does not simulate economic/construction/population systems and is not yet persisted in the combined game-save envelope. No wall-clock integration or actual offline gameplay is claimed.
+
+
+### Offline catch-up cursor persisted atomically with world + simulation — 2026-12-10
+- Extended versioned game-save envelope with optional offline cursor. SaveStore validates world, simulation and cursor together before write or primary/backup selection; a bad cursor invalidates the entire generation.
+- Regression tests save a partial cursor and restore/resume it against the matching simulation tick; verify target tick and trusted timestamp; corrupt a newer cursor and prove backup restores a matching world/simulation/cursor trio. Legacy world-only compatibility remains.
+- CI pending. This still uses explicit timestamps supplied by the caller; no monotonic clock source or economy/event journal is integrated.
