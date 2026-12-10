@@ -75,7 +75,7 @@ func _run() -> void:
 		sim.advance_tick()
 	_check(sim.treasury == 1234, "10,000 duplicate command replays cannot duplicate treasury")
 	_check(sim.tick_index == 100000, "100,000 logical ticks complete without skipped or duplicated indices")
-	_check(sim.snapshot().applied_command_ids == ["stress:once"], "long-run command identity remains stable")
+	_check(sim.snapshot().applied_commands.size() == 1 and sim.snapshot().applied_commands[0].id == "stress:once" and int(sim.snapshot().applied_commands[0].amount) == 1234, "long-run command identity and immutable payload remain stable")
 
 	print("Phase 0 stress tests: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

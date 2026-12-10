@@ -159,3 +159,8 @@
 - SimulationKernel snapshot now serializes schema version, tick index, treasury and sorted applied-command records containing immutable command ID + amount. Added full pre-mutation validation/normalization in `load_snapshot`.
 - Regression tests JSON round-trip the snapshot, restore it, and verify command deduplication/conflict rejection survives restoration. Malformed duplicate command records must be rejected without changing live state.
 - This is not yet integrated into the world save envelope and does not constitute offline catch-up/event journaling. New CI pending.
+
+
+### Simulation snapshot stress assertion correction — 2026-12-10
+- First run 48570937828 on `cda7e5bef9e09c5ed5e4c20445b6450ef18eea78`: import/scene and 78/78 smoke assertions passed; stress suite failed because one final assertion still referenced the old `applied_command_ids` snapshot field. The kernel now exposes `applied_commands` records with ID + amount.
+- Updated the stress assertion to validate the new deterministic record and amount. Failure preserved in QA register; corrected CI pending.

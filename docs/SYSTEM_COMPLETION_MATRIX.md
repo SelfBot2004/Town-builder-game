@@ -130,3 +130,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Simulation kernel snapshot contract — implementation added, CI pending — 2026-12-10
 - Snapshot now carries tick, treasury and deterministic applied-command payload ledger; restore validates the full payload before mutation. Tests cover JSON round-trip, duplicate replay across restore and malformed snapshot rejection. CI pending.
 - Kernel snapshot is not yet integrated into SaveStore or offline catch-up; simulation/persistence remains IN PROGRESS.
+
+
+### Simulation snapshot stress compatibility — correction pending CI — 2026-12-10
+- Snapshot restore/domain tests passed in run 48570937828 (78/78), but stress stage failed on a stale field reference to the old snapshot schema. Stress assertion updated to inspect sorted command records and payload amount; rerun pending.

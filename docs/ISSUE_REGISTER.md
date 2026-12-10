@@ -133,3 +133,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Simulation command ledger snapshot restoration — CI pending — 2026-12-10
 - Added restorable deterministic kernel snapshot containing tick, treasury and sorted command ID/payload records. Regression tests target idempotency after JSON round-trip and atomic rejection of malformed duplicate command records. Await CI.
 - Not yet integrated into the persistent world save envelope; offline catch-up/event journal remains outstanding.
+
+
+### Simulation snapshot stress assertion failure — correction pending — 2026-12-10
+- Run 48570937828 passed import, scene and 78 domain assertions but stress stage failed due to one stale test reference to the old snapshot field. The new snapshot stores ID/amount records; test corrected and awaiting rerun.

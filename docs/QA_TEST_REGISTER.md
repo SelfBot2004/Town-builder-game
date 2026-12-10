@@ -187,3 +187,8 @@
 - Simulation snapshots now include schema version, tick, treasury and sorted immutable command records (ID + payload amount). A validator restores the entire snapshot atomically and rejects duplicate/malformed command records.
 - New tests JSON-encode/decode a snapshot, restore it, prove identical command replay remains a no-op across restoration, prove conflicting payload reuse is rejected, and prove malformed restore does not mutate live state.
 - This is a restorable kernel snapshot contract only; it is not yet embedded in the world SaveStore envelope or an event journal. CI pending.
+
+
+### Simulation snapshot stress-test compatibility failure — 2026-12-10
+- Godot run 48570937828 on source/test commit `cda7e5bef9e09c5ed5e4c20445b6450ef18eea78`: project import, scene launch and domain/persistence suite passed (78 checks / 0 failures); bounded stress stage FAILED because its final assertion still accessed the removed `applied_command_ids` snapshot field. New snapshot schema uses sorted `applied_commands` records containing ID and amount. The stale assertion caused a script error; it is corrected to verify the new record shape and payload. Preserve this failure; rerun required.
+- Handover gate run 48570937861 PASS on the failed-test commit. No stress pass is claimed until the corrected run completes.

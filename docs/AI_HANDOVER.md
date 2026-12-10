@@ -253,3 +253,8 @@
 - Added deterministic SimulationKernel snapshots with schema version, tick, treasury and sorted immutable command records. Added atomic `load_snapshot` validation and tests for JSON round-trip, idempotent replay after restoration, conflicting replay rejection and malformed snapshot rejection without mutation.
 - This is not yet embedded in SaveStore's world envelope and is not an event journal/offline catch-up implementation. New CI pending.
 - Next: inspect source and handover gate results; if passing, design the smallest save envelope integration that persists world + simulation state together without breaking existing world-only test contracts.
+
+
+### Simulation snapshot stress-test correction — WIP — 2026-12-10
+- Starting HEAD `cda7e5bef9e09c5ed5e4c20445b6450ef18eea78`; docs gate 48570937861 PASS. Godot run 48570937828: import/scene passed, smoke 78/78, stress FAILED on stale assertion expecting `applied_command_ids` after snapshot schema changed to `applied_commands` records.
+- Corrected `prototype/godot/tests/phase0_stress.gd` to assert command record ID and amount. Failure retained in QA register; rerun pending.
