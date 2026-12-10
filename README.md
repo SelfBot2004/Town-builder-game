@@ -5,16 +5,19 @@ A persistent, autonomous, historically evolving town and regional city-builder. 
 **Status:** Design/specification only. No gameplay implementation or testing has started.
 
 ## Documentation
-- [Master Game Design](docs/MASTER_GAME_DESIGN.md) — gameplay vision, world, simulation, governance, districts, economy, population, transport and systems.
-- [Building Catalogue](docs/BUILDING_CATALOGUE.md) — building families, historical variants, lifecycle and asset metadata.
-- [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) — system boundaries, data model, scheduling, offline progress, persistence and Android performance.
-- [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — implementation order and completion gates.
-- [Risks and QA](docs/RISKS_AND_QA.md) — failure modes, recovery rules, tests and acceptance criteria.
-- [Decisions and Open Questions](docs/DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed requirements and unresolved choices.
+- [Master Game Design](docs/MASTER_GAME_DESIGN.md)
+- [Master Requirements Backlog](docs/MASTER_REQUIREMENTS_BACKLOG.md) — canonical IDs, priorities, dependencies, acceptance criteria and delivery gates.
+- [Product Decisions Baseline](docs/PRODUCT_DECISIONS_BASELINE.md) — settled gameplay defaults and deliberately deferred technical decisions.
+- [Building Catalogue](docs/BUILDING_CATALOGUE.md)
+- [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md)
+- [Cross-System Logic and Detailed Rules](docs/CROSS_SYSTEM_LOGIC_AND_RULES.md)
+- [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [Risks and QA](docs/RISKS_AND_QA.md)
+- [Decisions and Open Questions](docs/DECISIONS_AND_OPEN_QUESTIONS.md)
 
 ## Non-negotiable principles
 1. The town functions without constant player input.
-2. Leaders act independently within delegated authority; the player remains the ultimate authority.
+2. Leaders act independently within delegated authority; the player remains ultimate authority.
 3. Districts are geographical areas with boundaries, administrators, policies and statistics.
 4. Administrative districts and land-use zoning are separate.
 5. Settlements merge only when their built-up areas physically connect.
@@ -29,7 +32,4 @@ A persistent, autonomous, historically evolving town and regional city-builder. 
 14. Visual detail may scale with distance, but simulation remains coherent.
 15. A feature is not complete until tested, documented and verified.
 
-See the linked documents for the full specification.
-
-## Cross-system rules
-- [Cross-System Logic and Detailed Rules](docs/CROSS_SYSTEM_LOGIC_AND_RULES.md) — authoritative design rules for simulation, governance, settlements, land, economy, world geography, building lifecycle, offline progression, pacing, UI and first-slice scope.
+The requirements backlog is the task source of truth. The product decisions baseline resolves design defaults; prototype-dependent engineering choices remain evidence-led.
