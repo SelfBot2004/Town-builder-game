@@ -208,3 +208,12 @@
 - Additional source audit found conflicting payloads under the same treasury command ID were silently acknowledged. Updated SimulationKernel so only an identical command payload is idempotently acknowledged; same ID/different amount is rejected. Added regression assertions. CI pending.
 - Files changed this checkpoint: `prototype/godot/scripts/simulation_kernel.gd`, `prototype/godot/tests/phase0_smoke.gd`, plus QA/development/matrix/issue/handover records.
 - Next: inspect new Godot and docs gate runs. Do not promote any system beyond the narrow tests passed.
+
+
+### Latest checkpoint correction — documentation gate false-positive — 2026-12-10
+- Active branch `phase0/godot-prototype`; current source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`.
+- Save validation patch on parent `73da1b12ded5ac827b472aa00b8cdcdc00a734ba` passed run 48569526489: 52/52 smoke and 10/10 stress; project import and scene launch passed.
+- Gate 48569527054 failed because matrix text `IEEE-754` matched the requirement ID regex. The first correction replaced the earlier instance but an appended historical note retained the same phrase.
+- Gate 48569782543 failed for the same still-present phrase. Remove all instances from the matrix; keep the failure record in QA/development/handover (these files are not subject to the matrix ID scan).
+- New command ID payload-collision regression commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` has pending Godot CI run 48569782331 at this checkpoint.
+- Next: fix the matrix text and rerun docs gate; inspect Godot run 48569782331 and then record exact outcome. Issue #1 remains OPEN / BLOCKED.

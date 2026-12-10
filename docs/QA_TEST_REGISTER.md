@@ -151,3 +151,9 @@
 - The previous attempt run 48569237162 failed 4 save assertions because JSON numeric values were parsed as floats while the world validator required integer Variants. The validator now accepts finite exactly integral JSON numeric values within the safe exact-integer range and normalizes them to integers before committing state. The full regression suite then passed.
 - Handover gate run 48569527054 FAILED because the documentation validator interpreted the phrase `IEEE-754` in the system matrix as an undefined backlog requirement ID. This is a documentation wording/regex false positive, not a source or Godot failure. The exact failure is preserved here; wording is being corrected.
 - Current save evidence is headless CI only; no physical-device or process-crash/power-loss proof.
+
+
+### Conflicting command-payload regression CI result — 2026-12-10
+- Current source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`; Godot run 48569782331 pending at documentation preparation. Do not claim this new test passes until exact run logs are inspected.
+- Handover gate run 48569782543 FAILED because the system matrix still contained the literal text `IEEE-754` in its appended explanation of the prior false-positive. The earlier one-line wording replacement did not remove the historical sentence. This is a documentation regex false-positive, and the exact failure is retained.
+- Next gate patch must remove every occurrence of the triggering token from the matrix, while preserving the failure explanation in QA/development/handover records.

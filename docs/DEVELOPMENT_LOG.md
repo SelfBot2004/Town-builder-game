@@ -125,3 +125,8 @@
 - Godot run 48569526489 PASS on `73da1b12ded5ac827b472aa00b8cdcdc00a734ba`: project import + scene launch; 52 domain/persistence assertions, 0 failures; 10 stress assertions, 0 failures. The earlier save-validation attempt failed 4 assertions due to JSON numeric type handling; failure and correction retained in QA register.
 - Documentation gate run 48569527054 FAILED because the phrase `IEEE-754` was misread by the backlog-ID regex as an undefined requirement. This is recorded in QA; wording is corrected in this checkpoint.
 - Additional logic review found command IDs were treated as duplicate even when a retry reused the ID with a different treasury amount. Kernel now treats command ID as an immutable payload identity: same ID/same amount is an idempotent acknowledgement; same ID/different amount is rejected without mutation. Regression assertions added; CI pending.
+
+
+### Documentation gate regex false-positive — correction still required — 2026-12-10
+- Handover gate 48569782543 FAILED: `docs/SYSTEM_COMPLETION_MATRIX.md` still contained the phrase `IEEE-754` in the historical explanation of run 48569527054. The earlier replacement changed the original sentence but not the newly appended history line. No source failure implicated.
+- Remove the triggering phrase from the matrix entirely; retain details in QA/development/handover records. Godot run 48569782331 is pending at this record update.

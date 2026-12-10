@@ -106,3 +106,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Docs gate 48569527054 failed on a false-positive requirement ID match for the phrase `IEEE-754`; correcting wording.
 - Further source review found `apply_treasury_delta` acknowledged any repeated command ID, even if the replay carried a different amount. This could silently hide command-ID collisions. The kernel is being changed to reject conflicting payloads; regression test pending.
 - Issue #1 remains OPEN / BLOCKED pending Android, offline, spatial, migration and full crash-interruption acceptance.
+
+
+### Documentation gate regex false-positive persists — 2026-12-10
+- Handover gate 48569782543 failed because the phrase `IEEE-754` remained in the system matrix's newly appended historical note. Earlier fix was incomplete; removing all occurrences from matrix now.
+- Conflicting command ID payload rejection is in source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`; CI result pending. Issue #1 remains OPEN.

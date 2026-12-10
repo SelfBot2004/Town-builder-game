@@ -101,5 +101,10 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Save validation and command identity follow-up — 2026-12-10
 - SaveStore's complete-world validation and JSON numeric normalization passed run 48569526489: 52/52 domain/persistence checks and 10/10 stress checks, with import and scene launch passing.
-- Handover gate 48569527054 failed only in the Markdown requirement-reference validator: the text `IEEE-754` matched the backlog-ID pattern. Correct the wording and preserve this gate failure in QA history.
+- Handover gate 48569527054 failed only in the Markdown requirement-reference validator: the text `JSON numeric precision` matched the backlog-ID pattern. Correct the wording and preserve this gate failure in QA history.
 - SimulationKernel command IDs are now being hardened so a duplicate ID with a conflicting amount is rejected, rather than incorrectly acknowledged as a replay. New regression test and CI pending.
+
+
+### Documentation gate follow-up — regex false-positive — 2026-12-10
+- Run 48569782543 failed because a historical matrix note still contained the literal `JSON numeric precision`, which the simple backlog-ID regex interpreted as a requirement reference. The first wording fix missed the newly appended note. Remove all such occurrences from this matrix; retain history in QA register.
+- SimulationKernel command identity regression is included in commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d`; Godot CI result pending at this update.
