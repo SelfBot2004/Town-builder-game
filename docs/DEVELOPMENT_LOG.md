@@ -285,3 +285,10 @@
 
 ### Event-journal envelope test expected-state correction — 2026-12-10
 - First run 48576574173 failed two expected-value assertions because test fixture now starts at tick 3 and checkpoints after first event. Correct expected restored completion tick is 9; backup kernel before remaining event replay is treasury 25/tick 5. Corrected assertions; rerun pending.
+
+
+### Event journal and replay cursor save integration verified — 2026-12-10
+- Extended versioned atomic envelope to include event journal snapshot and replay cursor alongside world, kernel, offline cursor and trusted clock. Validation checks cursor bounds and journal integrity; invalid cursor rejects whole generation.
+- Commit `aa1911e69103fc3eebe81bad1d73187fcd78309e` passed run 48576781477: import + scene; 176/176 domain/persistence checks; 10/10 stress. Gate 48576781503 PASS.
+- Tests verify event replay continuation after reload, replay-from-zero idempotency and matching backup recovery. Initial run 48576574173 had two stale fixture expectations; preserved and corrected.
+- Updated issue #1. Event journal still supports treasury delta only; broader domain events/offline systems not implemented.

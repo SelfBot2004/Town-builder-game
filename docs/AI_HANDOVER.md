@@ -406,3 +406,14 @@
 
 ### Event-journal envelope test correction — WIP — 2026-12-10
 - Starting HEAD `84877b651a53bd18dc06e08515671607f60992ba`; docs gate 48576574034 PASS. Godot run 48576574173: import/scene pass; smoke 176 / 2 failures; stress skipped. Expected tick and treasury values were stale after adding event replay checkpoint: final tick 9, backup treasury25/tick5. Corrected test; rerun pending.
+
+
+### Latest verified journal-save checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `aa1911e69103fc3eebe81bad1d73187fcd78309e`.
+- Godot run 48576781477 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576781477. Exact logs inspected: project import + main scene; 176/176 domain/persistence; 10/10 stress.
+- Handover gate run 48576781503 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576781503.
+- Atomic save envelope optionally persists and validates world, simulation kernel, offline cursor, trusted clock, event journal and replay cursor as one generation. Tests verify replay continuation from cursor after restore, replay-from-zero idempotency, invalid cursor rejection and matching backup recovery.
+- Preserved failure run 48576574173: two stale expected-state assertions after test fixture changed; corrected in `aa1911e`, full suite passed.
+- Journal currently treasury-delta only; no economy/construction/population event consumers. TrustedClock adapters are tested but not yet wired into main scene lifecycle. Offline cursor advances generic ticks only.
+- Next exact task: wire trusted clock + offline catch-up orchestration into main scene in a safe opt-in path, with startup recovery before simulation resumes; keep no default progression changes until device validation. Then extend journal event contracts only when a real domain system exists.
+- Issue #1 remains OPEN / BLOCKED for Android export/install/device profiling, real offline domain simulation, spatial/routing, migration and genuine power-loss durability.

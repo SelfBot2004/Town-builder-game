@@ -330,3 +330,12 @@
 ### Journal-envelope first QA failure and expected-state correction — 2026-12-10
 - Godot run 48576574173 on commit `84877b651a53bd18dc06e08515671607f60992ba`: import and scene passed; smoke 176 checks / 2 failures; stress skipped. Both failures were stale expected values after the test setup changed the envelope kernel to start at tick 3 and commit one journal event: resumed cursor ends at tick 9 (not 7), and backup's pre-replay treasury is 25 (not 35) at tick 5 (not 3). Event replay continuation then raises it to 35. No implementation failure indicated; assertions corrected. Rerun pending.
 - Handover gate 48576574034 pending/completed status to be recorded after inspection.
+
+
+### Event journal atomic-save integration passed — 2026-12-10
+- Source/test commit `aa1911e69103fc3eebe81bad1d73187fcd78309e`; Godot run 48576781477 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576781477.
+- Exact logs inspected: project import + main scene; domain/persistence suite 176 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Atomic envelope optionally persists event journal + replay cursor with world, simulation, offline cursor and trusted clock. Tests checkpoint after first event, restore/replay remaining event, prove replay-from-zero idempotency, reject cursor beyond journal tail and recover matching backup.
+- Preserved first run 48576574173: 176 checks / 2 failures from stale expected tick/treasury values after fixture moved to partial journal checkpoint. Corrected in `aa1911e`; full suite passed.
+- Handover gate run 48576781503 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576781503.
+- Journal remains treasury-only; no broad domain event model or offline economic processing.

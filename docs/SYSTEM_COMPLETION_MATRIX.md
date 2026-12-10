@@ -233,3 +233,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Event-journal envelope regression expected-value correction — CI pending — 2026-12-10
 - Run 48576574173: import/scene pass; 176 smoke checks / 2 failures due to stale expected tick/treasury values after fixture moved to partial event-journal checkpoint. Updated expected state; rerun pending.
+
+
+### Event journal + cursor in atomic save — AUTOMATED TESTED
+- Combined save envelope with optional journal/cursor passed run 48576781477 on `aa1911e69103fc3eebe81bad1d73187fcd78309e`: 176/176 domain/persistence and 10/10 stress; import/scene pass. Gate 48576781503 PASS.
+- Tests cover restart replay continuation, idempotent replay, invalid cursor rejection and matching backup recovery. Journal currently treasury-only.

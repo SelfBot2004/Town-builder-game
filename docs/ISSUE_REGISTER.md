@@ -233,3 +233,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Event-journal envelope test expected values corrected — CI pending — 2026-12-10
 - First run 48576574173 failed two stale expected-state assertions: completed offline cursor yields tick 9; backup is pre-replay at treasury 25/tick 5. Updated; await rerun.
+
+
+### Event journal save integration verified — 2026-12-10
+- Commit `aa1911e69103fc3eebe81bad1d73187fcd78309e` passed run 48576781477 (176 domain/persistence + 10 stress; import/scene) and gate 48576781503.
+- Issue #1 comment updated. Issue remains OPEN for broader event types/domain simulation, Android/device, parcel/routing, migrations and genuine crash/power-loss durability acceptance.
