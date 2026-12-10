@@ -37,3 +37,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - Godot 4.7.2 run 48561848953 PASS, 21 checks / 0 failures on commit `5052f17273f3be8554791cddd881c03e230b7c15`; log inspected.
 - Initial coordinate/chunk, cell-edit persistence, parcel ID, road-reference, world serialization, command idempotency, tick, save rotation and corrupt-primary backup assertions pass.
 - Statuses remain IN PROGRESS because this is a narrow prototype harness, not complete acceptance. No Android/device, polygon geometry, routing, migration, full fault-injection or offline evidence exists.
+
+
+### Godot project-load coverage
+- CI now additionally imports the Godot project and launches its configured main scene headlessly before running the domain smoke tests. This is stronger than the previous script-only test coverage.
+- New run result pending; no additional system status is promoted until it passes.

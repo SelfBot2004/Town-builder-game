@@ -33,6 +33,28 @@ jobs:
           unzip -q godot.zip -d godot-bin
           chmod +x godot-bin/Godot_v4.7.2-stable_linux.x86_64
 
+      - name: Import project and validate scripts
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 60s godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --headless --editor --path prototype/godot --quit \
+            2>&1 | tee godot-import.log
+          if grep -E "SCRIPT ERROR|Parse Error|ERROR:" godot-import.log; then
+            exit 1
+          fi
+
+      - name: Launch the main scene headlessly
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 60s godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --headless --path prototype/godot --quit-after 5 \
+            2>&1 | tee godot-scene.log
+          if grep -E "SCRIPT ERROR|Parse Error|ERROR:" godot-scene.log; then
+            exit 1
+          fi
+
       - name: Run headless technical smoke tests
         timeout-minutes: 2
         shell: bash

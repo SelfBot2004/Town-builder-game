@@ -48,3 +48,8 @@
 - Handover/documentation gate run 48561849107 PASS on the same commit.
 - Earlier failures preserved: 48561693470 SaveStore compile failure; 48561362272 same compile failure and 2-minute timeout; 48561362173 missing system matrix in a source commit. Corrections and evidence are recorded in QA_TEST_REGISTER.md.
 - This is a narrow automated prototype result only. Android export/install/device profiling, renderer comparison, polygon parcels, event journal, migrations, full fault injection and offline catch-up remain NOT RUN / NOT IMPLEMENTED.
+
+
+### Godot project-load coverage expanded
+- Added CI steps to import the project and launch the main scene headlessly before running the domain smoke suite. Previous passing run 48561848953 only exercised preloaded domain/test scripts and did not independently validate the main scene.
+- This adds a useful project-level parser/scene-load check; the new CI result is pending.

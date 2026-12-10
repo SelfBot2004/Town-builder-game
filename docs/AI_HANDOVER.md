@@ -76,3 +76,10 @@
 - Handover gate on implementation commit 5052f17273f3be8554791cddd881c03e230b7c15: PASS, run 48561849107.
 - Handover gate for this documentation checkpoint, run 48562066865: QUEUED at refresh; verify before the next checkpoint.
 - No Android build/export/install or target-device test has been performed. Issue #1 remains OPEN.
+
+
+### Scene-import and launch validation added
+- Current branch HEAD before this workflow enhancement: `8f3e1a482cf10dd019cdcc36fa6ed2f0ac6183d5`.
+- Handover gate run 48562118555 on that HEAD: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562118555.
+- Expanded Godot CI to import the project and validate scripts, launch the main scene headlessly, and then run the 21-assertion domain smoke suite. This closes a coverage gap: the previous test run loaded domain scripts but did not explicitly validate the main scene.
+- New workflow run pending. The previous 21/21 domain smoke result remains valid; scene-import/launch status is not yet known.

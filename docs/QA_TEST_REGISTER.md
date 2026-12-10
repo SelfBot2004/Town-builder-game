@@ -64,3 +64,8 @@
 - Run 48561362272, commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2`: FAILED. Same SaveStore compile errors; the smoke step then timed out after two minutes because the earlier runner had no quit guard.
 - Run 48560881058, commit `3bd54b6ecdc72b024be66e84fd17eca0d2f3ffdd`: still IN PROGRESS at last check; no result or logs available. Superseded by bounded passing run 48561848953; leave its original state recorded rather than inventing a conclusion.
 - Run 48561362173, commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2`: handover gate FAILED because source commit omitted `docs/SYSTEM_COMPLETION_MATRIX.md`. Corrected in subsequent checkpoint; failure preserved.
+
+
+### Godot project import and main-scene validation added
+- New CI coverage: headless editor import with parser/error scan, headless launch of the configured main scene with parser/error scan, then the existing 21-assertion smoke suite.
+- Result: PENDING on the new workflow run. The prior domain smoke suite remains PASS (run 48561848953); do not infer the new scene validation result.
