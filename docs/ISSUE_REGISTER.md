@@ -181,3 +181,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Offline cursor save integration verified — 2026-12-10
 - Commit `304884dd2acb58f46604ecba902c450caa613c47` passed run 48573207637 (122 domain/persistence + 10 stress; import/scene) and gate 48573207596.
 - Save envelope now persists/validates matching world, simulation and offline cursor. Issue #1 comment records evidence. Issue remains OPEN for real offline domain simulation, event journal/clock, Android/device, migration, geometry/routing and real power-loss durability.
+
+
+### Trusted clock abstraction — CI pending — 2026-12-10
+- Added deterministic injected-clock abstraction for capped offline wall time and monotonic active-session elapsed time, with rollback protection and persisted sub-second carry. Await CI.
+- No platform clock adapter or game-save envelope integration yet; no domain event journal or economic offline simulation.

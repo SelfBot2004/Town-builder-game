@@ -330,3 +330,10 @@
 - Atomic save envelope now persists and validates world, simulation kernel and optional offline catch-up cursor as one generation. Partial cursor survives save/reload and resumes against matching kernel; invalid cursor invalidates the primary and backup restores matching trio. Legacy world-only compatibility remains.
 - OfflineCatchUp still advances generic logical ticks only. No economic/construction/population/governance rules, real monotonic clock source or event journal. No Android export/install/device profiling. Fault injection remains simulated transaction states, not real power-loss/fsync proof.
 - Issue #1 remains OPEN / BLOCKED. Next exact task: define trusted time source abstraction and deterministic event journal contract; then add one minimal domain event to prove active/offline replay parity without implementing broad gameplay. Also continue Android export/install/device evidence when user can run phone-side steps.
+
+
+### Trusted clock abstraction — WIP — 2026-12-10
+- Starting HEAD `304884dd2acb58f46604ecba902c450caa613c47`; offline cursor save integration passed 122 smoke + 10 stress in run 48573207637; docs gate 48573207596 PASS.
+- Added `TrustedClock`: capped offline wall-time plan; trusted timestamp unchanged until catch-up complete; monotonic active sampling with millisecond carry; rejects monotonic rollback; persists trusted Unix time/carry but resets monotonic anchor on restore.
+- Tests cover cap, catch-up activation, active monotonic samples, sub-second carry, wall/monotonic rollback, restore and invalid carry. CI pending.
+- No actual Time singleton adapter or trusted-clock field in game save yet. Next integrate clock snapshot in same envelope and design one event type/replay path.

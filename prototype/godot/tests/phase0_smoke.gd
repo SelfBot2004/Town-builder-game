@@ -4,6 +4,7 @@ const WorldModelScript = preload("res://scripts/world_model.gd")
 const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
 const SaveStoreScript = preload("res://scripts/save_store.gd")
 const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
+const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
 
 var failures: int = 0
 var checks: int = 0
@@ -138,6 +139,35 @@ func _run() -> void:
 	invalid_offline_snapshot["processed_ticks"] = 999
 	_check(not resumed_offline.load_snapshot(invalid_offline_snapshot), "offline cursor rejects processed count beyond target")
 	_check(resumed_offline.processed_ticks == 13 and resumed_offline.trusted_timestamp == 1125, "invalid offline cursor leaves active cursor unchanged")
+
+	var trusted_clock := TrustedClockScript.new()
+	_check(trusted_clock.load_snapshot({"schema_version": 1, "trusted_unix_seconds": 1000, "carry_milliseconds": 500}), "trusted clock restores persisted trusted time and sub-second carry")
+	var offline_plan := trusted_clock.plan_offline_window(1125, 60)
+	_check(offline_plan.ok and offline_plan.elapsed_seconds == 60 and offline_plan.capped, "trusted clock caps offline wall-clock interval without mutating trusted time")
+	_check(trusted_clock.trusted_unix_seconds == 1000, "trusted time does not advance before catch-up completes")
+	var clock_kernel := SimulationKernelScript.new()
+	var clock_catchup := OfflineCatchUpScript.new()
+	_check(clock_catchup.begin(clock_kernel, 1000, 1125, 10, 60, 0), "trusted-clock offline plan can be executed by catch-up scheduler")
+	_check(clock_catchup.process_batch(clock_kernel, 20) == 6 and clock_catchup.complete, "trusted-clock catch-up completes before active session")
+	_check(trusted_clock.activate_session(offline_plan, 5000, clock_catchup.complete), "trusted clock activates monotonic session after catch-up")
+	_check(trusted_clock.trusted_unix_seconds == 1125, "trusted clock commits observed wall time after completed catch-up")
+	_check(trusted_clock.sample_active_elapsed(6750) == 2, "monotonic sampling returns whole active seconds")
+	_check(trusted_clock.trusted_unix_seconds == 1127 and trusted_clock.carry_milliseconds == 250, "monotonic sample updates trusted time and retains sub-second remainder")
+	_check(trusted_clock.sample_active_elapsed(6500) == -1, "monotonic rollback within a session is rejected")
+	_check(trusted_clock.sample_active_elapsed(8000) == 1, "later monotonic sample includes carried milliseconds exactly once")
+	var saved_clock: Variant = JSON.parse_string(JSON.stringify(trusted_clock.snapshot()))
+	var restored_clock := TrustedClockScript.new()
+	_check(restored_clock.load_snapshot(saved_clock), "trusted clock snapshot survives JSON round-trip")
+	_check(not restored_clock.active and restored_clock.trusted_unix_seconds == 1128 and restored_clock.carry_milliseconds == 500, "restored clock resets monotonic anchor but preserves trusted time")
+	var rollback_plan := restored_clock.plan_offline_window(900, 3600)
+	_check(rollback_plan.ok and rollback_plan.clock_rollback and rollback_plan.elapsed_seconds == 0, "wall-clock rollback yields no offline elapsed time")
+	_check(restored_clock.activate_session(rollback_plan, 100, true), "trusted clock can resume after defensive wall-clock rollback")
+	_check(restored_clock.trusted_unix_seconds == 1128, "wall-clock rollback cannot reduce trusted time")
+	_check(restored_clock.sample_active_elapsed(600) == 0, "active time after rollback uses monotonic source only")
+	var invalid_clock: Dictionary = restored_clock.snapshot()
+	invalid_clock["carry_milliseconds"] = 1000
+	_check(not restored_clock.load_snapshot(invalid_clock), "trusted clock rejects invalid sub-second carry")
+	_check(restored_clock.trusted_unix_seconds == 1128, "invalid clock snapshot leaves trusted time unchanged")
 
 	var game_save_path := "user://phase0_game_state.json"
 	for suffix in ["", ".bak", ".tmp"]:

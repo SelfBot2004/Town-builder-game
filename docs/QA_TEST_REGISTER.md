@@ -256,3 +256,9 @@
 - Combined envelope now optionally stores and validates offline cursor with world + simulation. Tests save partial cursor, reload/resume it against matching kernel tick, complete exact target, corrupt newer cursor and recover matching backup trio. Legacy world-only compatibility still passes.
 - Handover gate run 48573207596 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48573207596.
 - This remains generic tick progression only; no economic offline simulation, event journal or trusted monotonic clock source. Android/device tests remain NOT RUN.
+
+
+### Trusted clock abstraction added — CI pending — 2026-12-10
+- Added testable time-source abstraction separating offline wall-clock observation from active-session monotonic elapsed time. Offline plans cap wall-clock gaps and do not mutate trusted time until catch-up completion is acknowledged. Active samples use monotonic milliseconds and preserve sub-second carry; monotonic rollback is rejected.
+- Snapshot persists trusted Unix timestamp + millisecond remainder only; monotonic anchor is deliberately reset on restore so a previous process's monotonic counter is never reused.
+- Tests cover capped offline plan, activation only after catch-up, monotonic sampling, sub-second carry, monotonic rollback, JSON restore, wall-clock rollback and invalid carry. CI pending; not yet integrated into game-save envelope or actual Godot runtime singleton.

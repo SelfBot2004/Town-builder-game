@@ -180,3 +180,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - World + simulation + offline cursor envelope passed run 48573207637 on `304884dd2acb58f46604ecba902c450caa613c47`: 122/122 domain/persistence assertions, 10/10 stress; import and scene pass. Handover gate 48573207596 PASS.
 - Tests prove partial cursor save/reload/resume and matching trio backup recovery when newer cursor invalid. Legacy world-only path remains valid.
 - Offline behaviour remains generic tick advancement; real monotonic clock, event journal and town domain processing are not implemented.
+
+
+### Trusted time-source abstraction — implementation added, CI pending — 2026-12-10
+- Separates capped wall-clock offline planning from monotonic active-session elapsed time. Trusted timestamp advances only after catch-up completion or monotonic active samples; sub-second carry persists, monotonic anchor resets on load. CI pending.
+- No Godot Time singleton adapter, combined-save integration or economic event journal yet.

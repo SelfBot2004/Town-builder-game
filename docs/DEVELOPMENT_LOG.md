@@ -222,3 +222,9 @@
 - Commit `304884dd2acb58f46604ecba902c450caa613c47` passed run 48573207637: project import + main scene; 122/122 domain/persistence checks; 10/10 stress checks. Handover gate 48573207596 PASS.
 - Tests prove partial cursor survives disk save/load, resumes against restored kernel, completes target ticks, and invalid new cursor triggers recovery of matching backup. Legacy world-only save remains compatible.
 - Issue #1 updated. Remaining: actual monotonic time source, event journal, economic/construction/population offline rules, crash/power-loss durability, schema migration and Android device validation.
+
+
+### Trusted time-source abstraction — 2026-12-10
+- Added `TrustedClock` separating offline wall-clock observation from active-session monotonic time. Offline plan caps elapsed wall time and leaves trusted timestamp unchanged until caller confirms catch-up completion. Active time is sampled from injected monotonic milliseconds; whole seconds advance trusted timestamp and remainder carries forward.
+- Monotonic anchors are not persisted; restored clock requires a fresh monotonic sample, preventing cross-process counter reuse. Wall-clock rollback yields zero offline elapsed; monotonic rollback during a session is rejected.
+- Added tests for capped offline window, catch-up-before-activation, monotonic sample arithmetic, carry, rollback, JSON restore and invalid snapshot. CI pending. No actual Time singleton adapter or envelope persistence yet.
