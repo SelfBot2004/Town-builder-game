@@ -75,3 +75,10 @@ For each actual check append:
 - Branch/commit: development / 8e7a9f78ba61f6990eb6f14ea092f6afbf2a8ba3.
 - Result: FAIL.
 - Evidence: actual job log identified docs/SYSTEM_COMPLETION_MATRIX.md as the only changed path and then reported the required docs/AI_HANDOVER.md was not updated. The matrix-only commit did not satisfy the per-commit handover rule.
+
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554511520 (run 23), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554511520
+- Branch/commit: development / b8c0061ea9da86f38ec224ab50a8438821cde4f1.
+- Result: FAIL.
+- Evidence: actual job log identified docs/QA_TEST_REGISTER.md as the only changed path and then reported the required docs/AI_HANDOVER.md was not updated. This was another single-file checkpoint commit and the gate enforced its configured rule.
