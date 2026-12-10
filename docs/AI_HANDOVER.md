@@ -48,3 +48,9 @@ Complete issue #1 / backlog FND-001–FND-015: compare engine/renderer options w
 
 ## Session rules
 During active work, check in at least every 10 minutes with concrete task/status, changed files, actual tests, blockers and next action. Commit coherent work with applicable handover/log/QA/matrix records. Never claim background execution after session closure. If two actions yield no new information, change diagnostic approach.
+
+
+## Evidence refresh checkpoint
+- Audit commit b6ca32eeefd2a4e7ed3370520198ade7cc0246ba passed run 48559363069 (run 40): https://github.com/SelfBot2004/Town-builder-game/actions/runs/48559363069.
+- QA/handover evidence commit f2d26ccc07e7aa1651cb5839638e9fb6359b2308 passed run 48559489428 (run 41): https://github.com/SelfBot2004/Town-builder-game/actions/runs/48559489428.
+- Both runs passed the per-commit handover check and the Markdown/link/requirement-reference checks. They do not validate gameplay or Android runtime.
