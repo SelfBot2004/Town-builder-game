@@ -9,13 +9,18 @@ var treasury: int = 0
 # ledger for the current kernel state; snapshots preserve it across restoration.
 var applied_command_ids: Dictionary = {}
 
-func apply_treasury_delta(command_id: String, amount: int) -> bool:
+func can_apply_treasury_delta(command_id: String, amount: int) -> bool:
 	if command_id.is_empty():
 		return false
 	if applied_command_ids.has(command_id):
-		# A command ID identifies one immutable payload. Replays are safe, but
-		# reusing an ID for a different amount is a conflict, not a duplicate.
 		return int(applied_command_ids[command_id]) == amount
+	return true
+
+func apply_treasury_delta(command_id: String, amount: int) -> bool:
+	if not can_apply_treasury_delta(command_id, amount):
+		return false
+	if applied_command_ids.has(command_id):
+		return true
 	applied_command_ids[command_id] = amount
 	treasury += amount
 	return true

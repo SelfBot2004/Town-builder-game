@@ -216,3 +216,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Trusted clock in combined save — AUTOMATED TESTED
 - Trusted clock snapshot now persists with world, simulation and offline cursor. Run 48575532218 on `f915f20148172c9f9d0d16d4d5fa8a31e628d4ea` passed 150 domain/persistence checks and 10 stress checks; import and scene pass. Gate 48575532114 PASS.
 - Runtime clock adapters are exercised but not yet wired into main-scene lifecycle. Event journal/domain offline simulation remains not implemented.
+
+
+### Deterministic treasury event journal — implementation added, CI pending — 2026-12-10
+- Append-only sequenced event log with stable IDs and tick order; initial treasury-delta event supports bounded replay with full-batch preflight and kernel idempotency. Snapshot restore and replay tests added. CI pending; save-envelope integration remains outstanding.

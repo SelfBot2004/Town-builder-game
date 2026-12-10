@@ -306,3 +306,9 @@
 - Preserved failures: run 48574818344 duplicate TrustedClock preload; run 48575050720 duplicate OfflineCatchUp preload and test scope errors; run 48575314640 missed non-adjacent duplicate OfflineCatchUp preload. Corrected in `f915f201`; full pipeline passed.
 - Handover gate run 48575532114 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48575532114.
 - Runtime adapters remain caller-invoked, not wired into main scene. No event journal/domain offline simulation or Android/device acceptance.
+
+
+### Deterministic treasury event journal added — CI pending — 2026-12-10
+- Added append-only `SimulationEventJournal` with monotonically sequenced records, stable event IDs, tick ordering, payload validation, identical duplicate acknowledgement and conflicting duplicate rejection.
+- Initial supported event type is treasury delta. Replay preflights a complete bounded batch for tick readiness and command-ledger conflicts before mutating the kernel, then uses the kernel's idempotent command ledger. Cursor sequence is caller-owned and replay is safe to repeat.
+- Tests cover append/order/duplicate semantics, JSON snapshot restore, bounded replay, idempotent full replay, malformed sequence rejection without journal mutation, and future-tick batch rejection without partial treasury mutation. CI pending.

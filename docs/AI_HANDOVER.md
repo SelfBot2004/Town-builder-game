@@ -380,3 +380,10 @@
 - Preserved integration failures: 48574818344 duplicate TrustedClock preload; 48575050720 duplicate OfflineCatchUp preload + test scope issue; 48575314640 same duplicate preload remained because first fix missed its non-adjacent occurrence. Corrected in `f915f201`; full 150 + 10 suite passed.
 - Adapter methods are tested but not wired into main scene lifecycle. No event journal or actual economic offline simulation yet. Android export/device tests remain NOT RUN; simulated save stages are not real power-loss/fsync proof.
 - Next exact task: implement a minimal append-only event journal and deterministic treasury event replay, persist it in the same envelope, and test replay/idempotency across save/reload. Then connect runtime clock/catch-up orchestration to main scene. Issue #1 remains OPEN / BLOCKED.
+
+
+### Event journal foundation — WIP — 2026-12-10
+- Starting HEAD `49b03211b558b6cd3fd7630f2614396347fec0dc`; trusted clock integration passed 150 smoke + 10 stress in run 48575532218; gate 48575532114 PASS.
+- Added `SimulationEventJournal` with sequenced stable-ID events, tick order, duplicate payload checks, snapshot restore and bounded treasury-delta replay. Replay preflights whole batch against kernel tick and command ledger to avoid partial mutation.
+- Tests cover duplicate/conflicting events, ordering, snapshot restore, bounded replay, idempotent replay, malformed sequence atomic rejection and future-tick preflight. CI pending.
+- Journal not yet persisted in save envelope; only treasury event supported. Next: inspect CI then persist journal + replay cursor in same atomic envelope and test restore/replay.

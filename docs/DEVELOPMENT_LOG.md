@@ -264,3 +264,9 @@
 - Commit `f915f20148172c9f9d0d16d4d5fa8a31e628d4ea` passed run 48575532218: import + scene, 150/150 domain/persistence checks, 10/10 stress. Handover gate 48575532114 PASS.
 - Tests verify clock timestamp/sub-second carry across save, invalid clock/cursor rejection, and matching backup recovery. Issue #1 updated.
 - Failed integration attempts (duplicate preload and test scope) are preserved in QA history and corrected. Remaining: wire adapters into main lifecycle, event journal, actual offline domain processing, Android/device and real durability acceptance.
+
+
+### Deterministic event journal and treasury replay — 2026-12-10
+- Added append-only journal records with sequence, event ID, tick, event type and validated payload. Identical event retries are acknowledged; conflicting ID reuse and tick regression are rejected.
+- Implemented bounded treasury-delta replay with whole-batch preflight against kernel tick and idempotency ledger, preventing partial mutation on an unready/future/conflicting batch.
+- Added JSON snapshot restoration and tests for append order, duplicates, conflicts, bounded replay, replay idempotency, malformed sequence atomic rejection and future tick preflight. CI pending. Journal not yet embedded in game-save envelope.

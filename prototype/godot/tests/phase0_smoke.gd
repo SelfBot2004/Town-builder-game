@@ -5,6 +5,7 @@ const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
 const SaveStoreScript = preload("res://scripts/save_store.gd")
 const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
+const SimulationEventJournalScript = preload("res://scripts/simulation_event_journal.gd")
 
 var failures: int = 0
 var checks: int = 0
@@ -105,6 +106,29 @@ func _run() -> void:
 	invalid_sim_snapshot["applied_commands"].append({"id": "command:seed-grant", "amount": 25})
 	_check(not restored_sim.load_snapshot(invalid_sim_snapshot), "simulation snapshot rejects duplicate command records")
 	_check(restored_sim.treasury == 35 and restored_sim.tick_index == 1, "rejected simulation snapshot leaves live state unchanged")
+
+	var journal := SimulationEventJournalScript.new()
+	_check(journal.append_treasury_delta("event:seed-grant", 0, 25), "journal appends a committed treasury event")
+	_check(journal.append_treasury_delta("event:seed-grant", 0, 25), "journal acknowledges identical duplicate event")
+	_check(not journal.append_treasury_delta("event:seed-grant", 0, 100), "journal rejects conflicting event ID payload")
+	_check(journal.append_treasury_delta("event:market-income", 1, 10), "journal appends next ordered event")
+	_check(not journal.append_treasury_delta("event:out-of-order", 0, 5), "journal rejects event tick regression")
+	var journal_json: Variant = JSON.parse_string(JSON.stringify(journal.snapshot()))
+	var restored_journal := SimulationEventJournalScript.new()
+	_check(restored_journal.load_snapshot(journal_json), "event journal survives JSON snapshot restoration")
+	var event_kernel := SimulationKernelScript.new()
+	event_kernel.tick_index = 1
+	_check(restored_journal.replay_into(event_kernel, 0, 1) == 1, "event journal replays a bounded first batch")
+	_check(event_kernel.treasury == 25, "first replayed event applies its treasury delta")
+	_check(restored_journal.replay_into(event_kernel, 1, 5) == 1, "event journal replays remaining batch from cursor")
+	_check(event_kernel.treasury == 35, "second replayed event applies in sequence")
+	_check(restored_journal.replay_into(event_kernel, 0, 5) == 2 and event_kernel.treasury == 35, "full journal replay is idempotent against restored kernel ledger")
+	var invalid_journal_snapshot: Dictionary = journal.snapshot()
+	invalid_journal_snapshot["events"][1]["sequence"] = 1
+	_check(not restored_journal.load_snapshot(invalid_journal_snapshot), "journal rejects duplicate or non-monotonic sequence numbers")
+	_check(restored_journal.events.size() == 2, "rejected journal snapshot leaves prior journal unchanged")
+	var future_kernel := SimulationKernelScript.new()
+	_check(restored_journal.replay_into(future_kernel, 0, 2) == -1 and future_kernel.treasury == 0, "journal preflight rejects future-tick batch without partial mutation")
 
 	var offline_kernel := SimulationKernelScript.new()
 	offline_kernel.tick_index = 7
