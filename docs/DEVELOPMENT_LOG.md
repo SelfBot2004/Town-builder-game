@@ -10,3 +10,11 @@
 - Automated smoke tests: ADDED, NOT YET EXECUTED at checkpoint creation. CI result pending.
 - Android export/install, phone editor workflow, renderer comparison, physical-device profiling, polygon parcel geometry, event journal and offline catch-up: NOT RUN / NOT IMPLEMENTED.
 - Known prototype limitation: parcels are represented by explicit cell membership only to exercise stable IDs and references; this is not the final geometry model.
+
+
+### Prototype implementation evidence refresh
+- Implementation commit: `3bd54b6ecdc72b024be66e84fd17eca0d2f3ffdd` on `phase0/godot-prototype`.
+- Handover/documentation gate run 48560880890: PASS. This validates required handover and documentation checks only.
+- Godot headless smoke run 48560881058: IN PROGRESS at refresh; outcome not yet available, so no pass is claimed.
+- Local Godot execution was not possible because the container could not resolve github.com to retrieve the pinned executable. CI is the active execution environment.
+- Issue #1 remains open; no Android or device evidence exists.
