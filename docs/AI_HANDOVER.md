@@ -7,7 +7,7 @@
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Active working branch: development.
 - development was created from main at 31372814864766dc5057bc3b30452c9f05e9b43a. main has not been modified by this work.
-- Current development HEAD before this handover refresh: 5b904743ce3ab6205ffe5ec9dfc250d1335f0acc.
+- Current development HEAD before this handover refresh: acc9e462e12be4b52875e2e906487f870c7a2dc9.
 - Project state: **PLANNED — research and specification only**. No gameplay implementation has started.
 - Research dossier: docs/RESEARCH_FOUNDATION.md.
 - Development history: docs/DEVELOPMENT_LOG.md.
@@ -31,8 +31,9 @@ The gate is intentionally strict: each pushed commit must update docs/AI_HANDOVE
 - Run 48554511520 (run 23), development commit b8c0061ea9da86f38ec224ab50a8438821cde4f1: **FAIL**. Actual job log: QA_TEST_REGISTER.md changed without AI_HANDOVER.md. This failure is appended to the QA register.
 - Run 48554593222 (run 25), development commit 85ddf3d1a19826d0ab8a9751b422ff48dcdd2af9: **FAIL**. The QA-register-only commit did not update AI_HANDOVER.md; this result is recorded in QA_TEST_REGISTER.md.
 - Run 48554607349 (run 26), development commit c112dd70227c60885d6001043f7a6514257a8df3: **PASS**. The handover checkpoint passed the configured gate.
-- Latest QA register update: 5b904743ce3ab6205ffe5ec9dfc250d1335f0acc. Its workflow-run lookup has not returned a run yet; re-check. Do not infer a pass.
-- This handover refresh is the next checkpoint commit. Inspect its exact Actions run and log before claiming the gate passes.
+- Run 48554670119 (run 27), development commit 5b904743ce3ab6205ffe5ec9dfc250d1335f0acc: **FAIL**. The QA-register-only commit did not update AI_HANDOVER.md; this result is now recorded in QA_TEST_REGISTER.md.
+- Run 48554698490 (run 28), development commit 5933201014fca75398b12a4435be23abd8c2f4ce: **PASS**. The subsequent handover refresh passed the gate.
+- Latest QA register update: acc9e462e12be4b52875e2e906487f870c7a2dc9. This handover refresh is the next checkpoint commit; inspect its exact Actions run and log before claiming the gate passes.
 - Do not weaken the gate to conceal the staged documentation commits. Future repository changes must be prepared as a single multi-file commit containing the handover and applicable logs/matrix. If the connected GitHub tooling cannot create a multi-file commit, use an approved workflow that can; do not knowingly push one-file documentation commits that violate the gate.
 
 ## Product direction — preserve
