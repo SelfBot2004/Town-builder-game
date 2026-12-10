@@ -423,3 +423,13 @@
 - Starting HEAD `e6b06da55541c795f4b0b4344051ebaa35941f5d`; journal envelope passed 176 smoke + 10 stress in run 48576781477; docs gate 48576781503 PASS.
 - Found that cursor range validation alone could accept a cursor ahead of events reflected in the simulation state. SaveStore now validates every journal event before cursor against candidate kernel applied-command ledger and tick. Added regression for in-range but unapplied event.
 - CI pending. Next inspect logs and update docs/issue evidence.
+
+
+### Latest verified event cursor integrity checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27`.
+- Godot run 48577484342 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48577484342. Exact logs inspected: import + main scene; 177/177 domain/persistence; 10/10 stress.
+- Handover gate run 48577484338 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48577484338.
+- Save validation now checks event cursor against actual kernel ledger: each event before cursor must be applied with matching immutable amount and not be from a future tick. This prevents a valid-range cursor from skipping unapplied state.
+- Journal still supports treasury-delta only. Clock adapters and offline cursor exist and persist but are not yet orchestrated by main scene; no economic offline simulation.
+- Next exact task: add a separate runtime coordinator, test restore → replay pending events → catch-up → activate monotonic session → checkpoint save using injected times, then attach it to the main scene only after its lifecycle tests pass. Keep startup save mutation controlled.
+- Issue #1 remains OPEN / BLOCKED for Android export/install/device profiling, broader domain simulation, spatial/routing, schema migration and real process/power-loss durability.

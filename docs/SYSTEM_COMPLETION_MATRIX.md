@@ -242,3 +242,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Event cursor cross-domain consistency — implementation added, CI pending — 2026-12-10
 - Save validation now checks cursor is not only in journal range but every event before it is committed in the simulation command ledger with matching payload. Regression added for in-range but unapplied event. CI pending.
+
+
+### Event cursor cross-domain consistency — AUTOMATED TESTED
+- Run 48577484342 passed 177 domain/persistence and 10 stress checks on `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27`; import/scene pass. Gate 48577484338 PASS.
+- Save validation ensures replay cursor cannot skip events absent from the kernel applied-command ledger. Runtime main-scene orchestration and wider event types remain outstanding.

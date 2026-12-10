@@ -344,3 +344,10 @@
 ### Event journal checkpoint cross-validation added — CI pending — 2026-12-10
 - Additional integrity review found a cross-domain gap: a save could contain a valid journal cursor that advanced beyond events actually reflected in the simulation kernel's applied-command ledger. That would silently skip an event after restart.
 - Save validation now loads candidate kernel+journal and verifies every event up to the persisted cursor is represented by the same immutable event ID/amount in the kernel ledger and is not from a future tick. Added regression for a cursor that is within journal tail but ahead of kernel application state. CI pending.
+
+
+### Event cursor/kernel cross-validation passed — 2026-12-10
+- Source/test commit `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27`; Godot run 48577484342 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48577484342.
+- Exact logs inspected: import + main scene; domain/persistence suite 177 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Save validation now verifies every journal event before persisted cursor exists in candidate simulation's immutable command ledger with matching amount and tick <= kernel tick. Regression proves an in-range cursor that skips an unapplied event is rejected.
+- Handover gate run 48577484338 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48577484338.

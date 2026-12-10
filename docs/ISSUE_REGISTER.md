@@ -242,3 +242,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Event cursor/kernel cross-validation gap closed in code — CI pending — 2026-12-10
 - Added cross-domain check so persisted event cursor cannot skip an event absent from the simulation's applied-command ledger. Await regression CI.
+
+
+### Event cursor consistency regression passed — 2026-12-10
+- Commit `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27` passed run 48577484342 (177 domain/persistence + 10 stress; import/scene) and gate 48577484338.
+- Issue #1 updated. Remaining: main-scene runtime orchestration, broader domain events, offline economic systems, Android/device and remaining Phase 0 acceptance.

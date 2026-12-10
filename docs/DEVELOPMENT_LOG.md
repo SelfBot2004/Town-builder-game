@@ -297,3 +297,9 @@
 ### Event journal cursor/kernel consistency guard — 2026-12-10
 - Found cross-domain integrity hole: range-valid event cursor could claim an event was committed when the simulation snapshot had not applied it. Added journal checkpoint consistency validation: every event before cursor must exist in the kernel command ledger with matching amount and tick not beyond kernel tick.
 - SaveStore now validates journal+cursor against candidate simulation snapshot. Added regression for cursor-in-range but unapplied event. CI pending.
+
+
+### Event cursor cross-domain checkpoint integrity verified — 2026-12-10
+- Found and closed a subtle recovery issue: a cursor could be within journal tail but ahead of the events actually committed in simulation state. SaveStore now checks every event before cursor against the kernel's applied-command ledger and tick.
+- Commit `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27` passed run 48577484342: 177/177 domain/persistence, 10/10 stress; import/scene pass. Handover gate 48577484338 PASS.
+- Issue #1 updated. Main-scene runtime orchestration remains next; event model is treasury-only.
