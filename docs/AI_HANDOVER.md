@@ -7,7 +7,7 @@
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Active working branch: development.
 - development was created from main at 31372814864766dc5057bc3b30452c9f05e9b43a. main has not been modified by this work.
-- Current development HEAD before this handover refresh: b8c0061ea9da86f38ec224ab50a8438821cde4f1.
+- Current development HEAD before this handover refresh: 85ddf3d1a19826d0ab8a9751b422ff48dcdd2af9.
 - Project state: **PLANNED — research and specification only**. No gameplay implementation has started.
 - Research dossier: docs/RESEARCH_FOUNDATION.md.
 - Development history: docs/DEVELOPMENT_LOG.md.
@@ -28,7 +28,8 @@ The gate is intentionally strict: each pushed commit must update docs/AI_HANDOVE
 - Run 48554352792 (run 19), development commit ce8ec18065cc3fbb4a9278bd1c5911930760efef: **FAIL**. Actual log: DEVELOPMENT_LOG.md changed without AI_HANDOVER.md.
 - Run 48554385851 (run 20), development commit b8e84b16f14e6d2d773fd8da8d4d11c1f884c53c: **FAIL**. Actual log: QA_TEST_REGISTER.md changed without AI_HANDOVER.md.
 - Run 48554431564 (run 21), development commit 8e7a9f78ba61f6990eb6f14ea092f6afbf2a8ba3: **FAIL**. Actual log: SYSTEM_COMPLETION_MATRIX.md changed without AI_HANDOVER.md.
-- The current QA-register commit is b8c0061ea9da86f38ec224ab50a8438821cde4f1. Its workflow run lookup returned no run at the time of this handover refresh; re-check it. Do not infer a pass.
+- Run 48554511520 (run 23), development commit b8c0061ea9da86f38ec224ab50a8438821cde4f1: **FAIL**. Actual job log: QA_TEST_REGISTER.md changed without AI_HANDOVER.md. This failure is appended to the QA register.
+- QA register commit: 85ddf3d1a19826d0ab8a9751b422ff48dcdd2af9. Inspect its workflow run if one is reported; do not infer a pass.
 - This handover refresh is the next checkpoint commit. Inspect its exact Actions run and log before claiming the gate passes.
 - Do not weaken the gate to conceal the staged documentation commits. Future repository changes must be prepared as a single multi-file commit containing the handover and applicable logs/matrix. If the connected GitHub tooling cannot create a multi-file commit, use an approved workflow that can; do not knowingly push one-file documentation commits that violate the gate.
 
