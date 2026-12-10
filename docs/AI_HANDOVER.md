@@ -6,9 +6,10 @@ Mandatory start gate: read `AGENTS.md`, this file, then `docs/AI_INSTRUCTIONS.md
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Active branch: `development`.
 - GitHub default branch: `main`; it remains intentionally untouched. Do not merge, change the default branch or push to main without explicit user approval.
-- Previous verified HEAD: `df3b7addd79066585fa81b235549eacfb0cd413f`.
+- Audit checkpoint commit: `b6ca32eeefd2a4e7ed3370520198ade7cc0246ba`.
 - Previous checkpoint workflow: run 48558255963 (run 39), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48558255963.
-- This audit checkpoint updates repository validation, documentation consistency and this handover. Its resulting commit and workflow must be recorded in the next checkpoint.
+- Audit checkpoint workflow: run 48559363069 (run 40), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48559363069.
+- Run 40 verified both per-commit handover enforcement and the new Markdown/link/requirement-reference checks. This is documentation/process validation only.
 - State: PLANNED — documentation/specification only. No gameplay source, gameplay tests, Android project, build or APK exists.
 - Canonical task register: `docs/MASTER_REQUIREMENTS_BACKLOG.md`.
 - Product defaults: `docs/PRODUCT_DECISIONS_BASELINE.md`.
@@ -38,7 +39,7 @@ Complete issue #1 / backlog FND-001–FND-015: compare engine/renderer options w
 
 ## Verification boundaries
 - Previous run 48558255963 (run 39) PASS for the old handover gate only.
-- New Markdown/link and requirements-reference CI checks are introduced in this checkpoint; their result is pending.
+- Markdown/link and requirements-reference CI checks: PASS in run 48559363069 (run 40).
 - Manual repository inventory and document consistency review performed.
 - Gameplay/unit/integration/soak/offline tests: NOT RUN.
 - Android project build/export/install and physical-device profiling: NOT RUN.
