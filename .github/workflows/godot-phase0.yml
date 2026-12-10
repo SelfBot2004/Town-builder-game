@@ -1,0 +1,40 @@
+name: Godot Phase 0 Smoke Tests
+
+on:
+  push:
+    branches:
+      - phase0/godot-prototype
+      - development
+    paths:
+      - "prototype/godot/**"
+      - ".github/workflows/godot-phase0.yml"
+  pull_request:
+    paths:
+      - "prototype/godot/**"
+      - ".github/workflows/godot-phase0.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  headless-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download pinned Godot 4.7.2
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip \
+            --output godot.zip
+          unzip -q godot.zip -d godot-bin
+          chmod +x godot-bin/Godot_v4.7.2-stable_linux.x86_64
+
+      - name: Run headless technical smoke tests
+        run: |
+          godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --headless --path prototype/godot \
+            --script res://tests/phase0_smoke.gd
