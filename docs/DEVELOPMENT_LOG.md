@@ -53,3 +53,9 @@
 ### Godot project-load coverage expanded
 - Added CI steps to import the project and launch the main scene headlessly before running the domain smoke suite. Previous passing run 48561848953 only exercised preloaded domain/test scripts and did not independently validate the main scene.
 - This adds a useful project-level parser/scene-load check; the new CI result is pending.
+
+
+### Godot project import, scene launch and smoke CI pass
+- Godot 4.7.2 run 48562256089 PASS on commit `6434629e534203c322d2c9369ce114c946c91ea0`. Inspected logs confirm: headless editor import completed, global classes registered, main scene launched without script/parser/runtime errors, and all 21 domain smoke checks passed with 0 failures.
+- Handover/documentation gate run 48562256232 PASS on the same commit.
+- The result is desktop/Linux headless CI evidence only. Android export/install, renderer comparison, touch UX, device performance/thermal profiling and offline progression remain unverified.

@@ -42,3 +42,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Godot project-load coverage
 - CI now additionally imports the Godot project and launches its configured main scene headlessly before running the domain smoke tests. This is stronger than the previous script-only test coverage.
 - New run result pending; no additional system status is promoted until it passes.
+
+
+### Godot project import and scene launch verified
+- Godot 4.7.2 run 48562256089 PASS on commit `6434629e534203c322d2c9369ce114c946c91ea0`: editor import/global-class registration, main scene headless launch and 21 domain assertions (0 failures).
+- Handover gate run 48562256232 PASS.
+- This improves desktop CI confidence only. Android runtime, renderer performance, phone interaction and offline progression remain open; affected systems stay IN PROGRESS.

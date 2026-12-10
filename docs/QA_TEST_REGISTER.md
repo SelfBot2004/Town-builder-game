@@ -69,3 +69,12 @@
 ### Godot project import and main-scene validation added
 - New CI coverage: headless editor import with parser/error scan, headless launch of the configured main scene with parser/error scan, then the existing 21-assertion smoke suite.
 - Result: PENDING on the new workflow run. The prior domain smoke suite remains PASS (run 48561848953); do not infer the new scene validation result.
+
+
+## 2026-12-10 — Full Godot project-load CI pass
+- Check type: Godot 4.7.2 stable headless project validation and domain smoke tests.
+- Branch/commit: `phase0/godot-prototype` / `6434629e534203c322d2c9369ce114c946c91ea0`.
+- Run 48562256089: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562256089.
+- Steps passed: Godot download; headless editor import and global-class registration; main scene launch with no parser/runtime errors; 21 domain assertions, 0 failures. Exact logs inspected.
+- Handover/documentation gate run 48562256232: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562256232.
+- Limitations: Linux CI only. No Android export/install, target-device launch, Compatibility/Mobile renderer comparison, touch interaction, CPU/GPU/RAM/thermal/battery measurements or offline catch-up tests.

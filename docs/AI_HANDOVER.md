@@ -83,3 +83,11 @@
 - Handover gate run 48562118555 on that HEAD: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562118555.
 - Expanded Godot CI to import the project and validate scripts, launch the main scene headlessly, and then run the 21-assertion domain smoke suite. This closes a coverage gap: the previous test run loaded domain scripts but did not explicitly validate the main scene.
 - New workflow run pending. The previous 21/21 domain smoke result remains valid; scene-import/launch status is not yet known.
+
+
+### Full project-load CI checkpoint
+- Current branch HEAD before this evidence refresh: `6434629e534203c322d2c9369ce114c946c91ea0`.
+- Godot 4.7.2 workflow run 48562256089: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562256089. Exact logs inspected: project filesystem import/global-class registration passed; configured main scene launched headlessly without parser/runtime errors; all 21 domain smoke assertions passed (0 failures).
+- Handover/documentation gate run 48562256232: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562256232.
+- This validates project import, headless main-scene launch and the narrow deterministic/save smoke suite on a GitHub Linux runner. It does not validate Android export, GPU renderer behaviour, touch input, target-device performance or offline progression.
+- Next exact action remains Android editor/import/export/install on the target phone, then renderer and performance measurement. Issue #1 remains OPEN.

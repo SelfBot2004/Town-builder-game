@@ -44,3 +44,9 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Godot 4.7.2 smoke suite passed run 48561848953 (21 checks, 0 failures); handover gate passed run 48561849107. Exact evidence is in `QA_TEST_REGISTER.md`.
 - SaveStore compile defects found in earlier runs are fixed and regression-tested. Earlier CI failures remain preserved in the QA register.
 - Issue #1 remains OPEN / BLOCKED for Android editor/export/install/device validation, renderer/performance measurements, full geometry/persistence contracts and offline catch-up. Do not close based on the headless smoke suite.
+
+
+### Phase 0 project-load validation update — 2026-12-10
+- Latest verified implementation/workflow commit: `6434629e534203c322d2c9369ce114c946c91ea0` on `phase0/godot-prototype`.
+- Godot run 48562256089 PASS: project import, global class registration, main scene headless launch and 21 domain smoke assertions (0 failures). Handover gate run 48562256232 PASS.
+- Issue #1 remains OPEN. Android editor workflow, APK export/install/launch/pause/resume, renderer comparison, target-device profiling, offline catch-up and full spatial/save acceptance are still outstanding.
