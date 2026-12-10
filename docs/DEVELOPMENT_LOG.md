@@ -89,3 +89,8 @@
 - Corrected expanded CI run 48567820821 PASS: import and scene launch passed; domain/persistence suite 44/44; bounded stress suite 10/10. Exact logs inspected. Handover gate 48567820853 PASS.
 - GitHub issue #1 updated with the failure, correction, exact commit and test evidence; issue remains OPEN because Android and remaining Phase 0 acceptance are outstanding.
 - No Android APK, device, offline catch-up, event-journal, polygon, routing, migration or full save-boundary fault-injection results are claimed.
+
+
+### Save rotation failure-path regression added — 2026-12-10
+- Added a controlled backup-path collision test to force `save_atomic` to fail while moving the existing primary into backup position. The test verifies the existing primary remains valid and unchanged after the failure, and cleans up the fixture.
+- This improves write-path failure coverage but does not replace crash injection at temp-write, flush, rename and recovery boundaries. CI pending.

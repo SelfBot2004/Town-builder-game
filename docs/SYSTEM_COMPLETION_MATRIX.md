@@ -71,3 +71,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - Corrective implementation commit `5a98f3cb14147aabdc464a4bd392ff33c35be176` passed Godot workflow 48567820821: project import, main scene, 44/44 domain/persistence assertions and 10/10 bounded stress assertions. Handover gate 48567820853 also passed.
 - The earlier expanded-test failure (run 48567577615, 5/44) remains in the QA history and was caused by the intended load validation not being present in source. The complete `load_data` replacement now passes the malformed parcel, dangling road and no-partial-mutation regressions.
 - Issue #1 remains OPEN / BLOCKED for Android export/install and target-device profiling, offline catch-up/event journal, full spatial and road contracts, migration and full save interruption/fault-injection acceptance.
+
+
+### Save rotation failure-path test — 2026-12-10
+- Added a controlled backup destination collision regression: save must report rotation failure while preserving the existing primary save. CI pending.
+- Full process-crash injection at every filesystem boundary and schema migration remain outstanding; save/load stays IN PROGRESS.

@@ -74,3 +74,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Godot run 48567820821 PASS: import and scene launch; expanded domain/persistence 44 checks / 0 failures; bounded stress 10 checks / 0 failures. Handover gate run 48567820853 PASS.
 - The earlier expanded run 48567577615 failed 5/44 because nested save validation was absent from the source; the failure and correction are retained in `QA_TEST_REGISTER.md`.
 - Issue #1 remains OPEN / BLOCKED. No Android export/install, device performance/thermal/battery, offline catch-up, event journal, polygon parcel, road routing, schema migration or complete save crash-fault-injection acceptance is claimed.
+
+
+### Save rotation regression pending — 2026-12-10
+- Added a backup-path collision fixture to verify that a failed primary-to-backup rename returns an error without losing the previous valid primary. Await CI before considering this regression passed.

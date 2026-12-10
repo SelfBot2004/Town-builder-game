@@ -95,6 +95,12 @@ func _run() -> void:
 	_check(SaveStoreScript.save_atomic(save_path, first_data) == OK, "first atomic save succeeds")
 	var primary := SaveStoreScript.load_best(save_path)
 	_check(primary.ok and primary.source == "primary", "valid primary save is preferred")
+	var backup_collision_path := ProjectSettings.globalize_path(save_path + ".bak")
+	_check(DirAccess.make_dir_absolute(backup_collision_path) == OK, "backup collision fixture can be created")
+	_check(SaveStoreScript.save_atomic(save_path, {"schema_version": 1, "world_seed": 999}) != OK, "save reports backup rotation failure")
+	var preserved_primary := SaveStoreScript.load_best(save_path)
+	_check(preserved_primary.ok and preserved_primary.source == "primary" and int(preserved_primary.data.world_seed) == 123456, "backup rotation failure preserves the previous primary save")
+	_check(DirAccess.remove_absolute(backup_collision_path) == OK, "backup collision fixture can be removed")
 	_check(SaveStoreScript.save_atomic(save_path, {"schema_version": 1, "world_seed": 999}) == OK, "second save rotates backup")
 	var file := FileAccess.open(save_path, FileAccess.WRITE)
 	if file != null:

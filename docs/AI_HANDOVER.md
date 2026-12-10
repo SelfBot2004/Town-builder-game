@@ -156,3 +156,9 @@
 - Earlier expanded run 48567577615 failed 5/44 because that validation was absent from the first patch. The failure and exact cause remain preserved in QA history. Corrective source commit 5a98f3cb passed the full suite.
 - Issue #1 remains OPEN / BLOCKED. Outstanding: Android APK export/install and physical target-device measurements; offline catch-up and event journal; final parcel geometry; road routing/connectivity; schema migration; crash injection at each save write/flush/rename boundary. The headless stress suite is not a phone performance benchmark.
 - Next exact action: design and test save fault injection plus deterministic command replay/event-journal contract. Keep scope to Phase 0; do not start broad gameplay or lock the engine until issue #1 acceptance is met.
+
+
+### Next QA slice — save rotation failure path — 2026-12-10
+- Current verified source: `5a98f3cb14147aabdc464a4bd392ff33c35be176`; documentation checkpoint `f8d650e51898a35113538f1c088b3e463477b000` and its handover gate 48568054930 PASS.
+- Added one more targeted save regression: a backup destination collision forces backup rotation failure and verifies the previous primary remains readable. New CI is pending.
+- This is not exhaustive crash fault injection; keep save/load IN PROGRESS until temp-write, flush, rename and recovery interruption boundaries plus migrations are tested.

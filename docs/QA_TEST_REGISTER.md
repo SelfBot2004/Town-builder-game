@@ -112,3 +112,8 @@
 - Handover/documentation gate run 48567820853: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48567820853.
 - Preserved preceding regression failure: run 48567577615 on commit `172acf21e87aeb55401dbfba8fb42b23da017d6c` FAILED with 5/44 assertions; root cause and correction are documented above. It is not erased by this passing run.
 - Scope limits: headless Linux CI only. The stress workload is not a target-device performance test or full economic simulation. Android export/install, physical-device performance/thermal/battery, offline catch-up, event journal, polygon geometry, routing, migration and crash injection at each save boundary remain NOT RUN / NOT IMPLEMENTED.
+
+
+### Save backup-rotation failure-path coverage added — 2026-12-10
+- Added a filesystem collision fixture to force the backup rename stage to fail while an existing primary save is present. The regression asserts the operation returns an error and the previous primary remains readable and unchanged, then removes the fixture.
+- This is a targeted rename-failure test, not exhaustive process-crash injection at every write/flush/rename boundary. CI result pending.
