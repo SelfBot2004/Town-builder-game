@@ -54,3 +54,6 @@ During active work, check in at least every 10 minutes with concrete task/status
 - Audit commit b6ca32eeefd2a4e7ed3370520198ade7cc0246ba passed run 48559363069 (run 40): https://github.com/SelfBot2004/Town-builder-game/actions/runs/48559363069.
 - QA/handover evidence commit f2d26ccc07e7aa1651cb5839638e9fb6359b2308 passed run 48559489428 (run 41): https://github.com/SelfBot2004/Town-builder-game/actions/runs/48559489428.
 - Both runs passed the per-commit handover check and the Markdown/link/requirement-reference checks. They do not validate gameplay or Android runtime.
+
+
+- Documentation evidence checkpoint: commit 58dfb2496bf5b7adc7f42c4de5b646af88af17a5 passed run 48559601176 (run 42): https://github.com/SelfBot2004/Town-builder-game/actions/runs/48559601176.
