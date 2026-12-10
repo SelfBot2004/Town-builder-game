@@ -214,8 +214,7 @@ func _run() -> void:
 	if game_file != null:
 		broken_game_primary = JSON.parse_string(game_file.get_as_text())
 		game_file.close()
-	if broken_game_primary is Dictionary:
-		var invalid_cursor_envelope: Dictionary = broken_game_primary.duplicate(true)
+	var invalid_cursor_envelope: Dictionary = broken_game_primary.duplicate(true)
 	invalid_cursor_envelope["offline_catchup"]["processed_ticks"] = 999
 	_check(not SaveStoreScript._is_valid_payload(invalid_cursor_envelope), "combined save rejects an invalid offline cursor")
 	broken_game_primary["trusted_clock"]["carry_milliseconds"] = 1000
@@ -226,7 +225,7 @@ func _run() -> void:
 		game_file.flush()
 		game_file.close()
 	var game_backup_recovery := SaveStoreScript.load_game_state(game_save_path)
-	_check(game_backup_recovery.ok and game_backup_recovery.source == "backup", "invalid simulation section rejects whole primary envelope")
+	_check(game_backup_recovery.ok and game_backup_recovery.source == "backup", "invalid trusted clock rejects whole primary envelope")
 	_check(int(game_backup_recovery.world.world_seed) == 123456, "combined backup restores matching world generation")
 	var backup_sim := SimulationKernelScript.new()
 	_check(backup_sim.load_snapshot(game_backup_recovery.simulation) and backup_sim.treasury == 35 and backup_sim.tick_index == 3, "combined backup restores matching simulation generation")

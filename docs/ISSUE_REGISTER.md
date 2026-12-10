@@ -203,3 +203,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Trusted clock integration test parse failure — correction pending — 2026-12-10
 - Run 48574818344 failed only because the test script declared TrustedClockScript twice. Removed duplicate; await rerun.
+
+
+### Trusted clock integration parse failure — correction pending — 2026-12-10
+- Run 48575050720 failed due to duplicate preload constant and test variable scope; corrected. Await rerun.

@@ -362,3 +362,7 @@
 
 ### Trusted clock integration duplicate constant correction — WIP — 2026-12-10
 - Starting HEAD `33d703d76f0b11f70cc51eef6ca50061bac13676`; docs gate 48574818305 PASS. Godot run 48574818344: import/scene pass; smoke parse failed due to duplicate `TrustedClockScript` preload declaration. Removed duplicate; rerun pending.
+
+
+### Trusted clock integration parse fixes — WIP — 2026-12-10
+- Starting HEAD `ec9e0b9cd22198882868f541fb7ef662e9801f20`; gate 48575050564 PASS. Godot run 48575050720: import/scene passed, smoke parse failed. Exact source inspection found duplicate OfflineCatchUpScript preload in SaveStore and invalid_cursor_envelope declared inside if then used outside. Both fixed; rerun pending.

@@ -249,3 +249,7 @@
 
 ### Trusted clock integration duplicate preload correction — 2026-12-10
 - First CI run 48574818344 failed at test script parse due to duplicate `TrustedClockScript` constant declaration; import and scene passed, tests did not execute. Removed duplicate declaration; rerun pending.
+
+
+### Trusted clock integration parse fixes — 2026-12-10
+- First run 48575050720 failed smoke script parse. Source inspection found duplicate OfflineCatchUpScript preload in SaveStore; test inspection found invalid_cursor_envelope declared in an if block then used outside it. Removed duplicate and fixed scope. Rerun pending.
