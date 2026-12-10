@@ -337,3 +337,7 @@
 - Added `TrustedClock`: capped offline wall-time plan; trusted timestamp unchanged until catch-up complete; monotonic active sampling with millisecond carry; rejects monotonic rollback; persists trusted Unix time/carry but resets monotonic anchor on restore.
 - Tests cover cap, catch-up activation, active monotonic samples, sub-second carry, wall/monotonic rollback, restore and invalid carry. CI pending.
 - No actual Time singleton adapter or trusted-clock field in game save yet. Next integrate clock snapshot in same envelope and design one event type/replay path.
+
+
+### Trusted clock expected-value correction — WIP — 2026-12-10
+- Starting HEAD `b9efa2a4557725258a1c887729f8cfdc0cf6a9e7`; docs gate 48573797427 PASS. Godot run 48573797338: import/scene pass; 141 smoke / 2 failures; stress skipped. Both failures were wrong expected values in test: 500ms saved carry + 500ms active delta correctly yields 1 second and trusted timestamp 1129. Corrected test only; rerun pending.

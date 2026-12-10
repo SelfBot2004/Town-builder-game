@@ -262,3 +262,8 @@
 - Added testable time-source abstraction separating offline wall-clock observation from active-session monotonic elapsed time. Offline plans cap wall-clock gaps and do not mutate trusted time until catch-up completion is acknowledged. Active samples use monotonic milliseconds and preserve sub-second carry; monotonic rollback is rejected.
 - Snapshot persists trusted Unix timestamp + millisecond remainder only; monotonic anchor is deliberately reset on restore so a previous process's monotonic counter is never reused.
 - Tests cover capped offline plan, activation only after catch-up, monotonic sampling, sub-second carry, monotonic rollback, JSON restore, wall-clock rollback and invalid carry. CI pending; not yet integrated into game-save envelope or actual Godot runtime singleton.
+
+
+### Trusted clock arithmetic expectation failure — 2026-12-10
+- Godot run 48573797338 on commit `b9efa2a4557725258a1c887729f8cfdc0cf6a9e7`: import/scene passed; smoke suite 141 checks / 2 failures; stress skipped. Both failures were test expected-value errors: after restoring 500ms carry, a 500ms monotonic sample correctly yields one whole second, and the subsequent trusted timestamp is 1129 rather than 1128. Implementation behaviour matches the millisecond accumulator contract. Assertions corrected; rerun pending.
+- Handover gate run 48573797427 PASS on the failed-test commit.

@@ -186,3 +186,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Trusted clock abstraction — CI pending — 2026-12-10
 - Added deterministic injected-clock abstraction for capped offline wall time and monotonic active-session elapsed time, with rollback protection and persisted sub-second carry. Await CI.
 - No platform clock adapter or game-save envelope integration yet; no domain event journal or economic offline simulation.
+
+
+### Trusted clock test expected-value correction — CI pending — 2026-12-10
+- First run 48573797338 failed two expected-value assertions because persisted 500ms carry plus 500ms monotonic delta equals one second. Corrected assertions; await rerun.

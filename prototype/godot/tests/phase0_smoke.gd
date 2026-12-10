@@ -163,11 +163,11 @@ func _run() -> void:
 	_check(rollback_plan.ok and rollback_plan.clock_rollback and rollback_plan.elapsed_seconds == 0, "wall-clock rollback yields no offline elapsed time")
 	_check(restored_clock.activate_session(rollback_plan, 100, true), "trusted clock can resume after defensive wall-clock rollback")
 	_check(restored_clock.trusted_unix_seconds == 1128, "wall-clock rollback cannot reduce trusted time")
-	_check(restored_clock.sample_active_elapsed(600) == 0, "active time after rollback uses monotonic source only")
+	_check(restored_clock.sample_active_elapsed(600) == 1, "active time after rollback uses monotonic source only")
 	var invalid_clock: Dictionary = restored_clock.snapshot()
 	invalid_clock["carry_milliseconds"] = 1000
 	_check(not restored_clock.load_snapshot(invalid_clock), "trusted clock rejects invalid sub-second carry")
-	_check(restored_clock.trusted_unix_seconds == 1128, "invalid clock snapshot leaves trusted time unchanged")
+	_check(restored_clock.trusted_unix_seconds == 1129, "invalid clock snapshot leaves trusted time unchanged")
 
 	var game_save_path := "user://phase0_game_state.json"
 	for suffix in ["", ".bak", ".tmp"]:

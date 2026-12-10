@@ -185,3 +185,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Trusted time-source abstraction — implementation added, CI pending — 2026-12-10
 - Separates capped wall-clock offline planning from monotonic active-session elapsed time. Trusted timestamp advances only after catch-up completion or monotonic active samples; sub-second carry persists, monotonic anchor resets on load. CI pending.
 - No Godot Time singleton adapter, combined-save integration or economic event journal yet.
+
+
+### Trusted clock regression expectation correction — CI pending — 2026-12-10
+- Run 48573797338: 141 smoke assertions / 2 failures from incorrect test expectations around 500ms carry after clock restore. Code produced correct accumulated second; tests updated. Rerun pending.

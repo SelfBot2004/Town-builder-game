@@ -228,3 +228,7 @@
 - Added `TrustedClock` separating offline wall-clock observation from active-session monotonic time. Offline plan caps elapsed wall time and leaves trusted timestamp unchanged until caller confirms catch-up completion. Active time is sampled from injected monotonic milliseconds; whole seconds advance trusted timestamp and remainder carries forward.
 - Monotonic anchors are not persisted; restored clock requires a fresh monotonic sample, preventing cross-process counter reuse. Wall-clock rollback yields zero offline elapsed; monotonic rollback during a session is rejected.
 - Added tests for capped offline window, catch-up-before-activation, monotonic sample arithmetic, carry, rollback, JSON restore and invalid snapshot. CI pending. No actual Time singleton adapter or envelope persistence yet.
+
+
+### Trusted clock test arithmetic correction — 2026-12-10
+- First run 48573797338 failed two assertions because expected values ignored persisted 500ms carry: a 500ms active sample plus 500ms carry correctly advances one second, so trusted time becomes 1129. Corrected expected values; no implementation change. Rerun pending.
