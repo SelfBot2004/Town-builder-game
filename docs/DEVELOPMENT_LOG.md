@@ -257,3 +257,10 @@
 
 ### Trusted clock save integration duplicate preload remains — 2026-12-10
 - Run 48575314640 still failed because SaveStore contained OfflineCatchUpScript preload twice, separated by TrustedClockScript. Previous cleanup targeted adjacent duplicates only. Remove the second occurrence explicitly; no tests executed.
+
+
+### Trusted clock save integration verified — 2026-12-10
+- SaveStore now persists/validates TrustedClock snapshot alongside world, simulation and offline cursor. Clock uses Godot Time wall Unix time for offline planning and monotonic ticks_msec for active sampling through isolated adapter methods.
+- Commit `f915f20148172c9f9d0d16d4d5fa8a31e628d4ea` passed run 48575532218: import + scene, 150/150 domain/persistence checks, 10/10 stress. Handover gate 48575532114 PASS.
+- Tests verify clock timestamp/sub-second carry across save, invalid clock/cursor rejection, and matching backup recovery. Issue #1 updated.
+- Failed integration attempts (duplicate preload and test scope) are preserved in QA history and corrected. Remaining: wire adapters into main lifecycle, event journal, actual offline domain processing, Android/device and real durability acceptance.

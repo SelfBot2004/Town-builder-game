@@ -370,3 +370,13 @@
 
 ### Trusted clock save preload correction — WIP — 2026-12-10
 - Starting HEAD `06480dc8c6f9236b4fa70007995089d3001ca6f8`; docs gate 48575314685 PASS. Run 48575314640 still failed parse: SaveStore had OfflineCatchUpScript declared before TrustedClockScript and again after it. Previous adjacent-only cleanup missed this. Removing second declaration explicitly; rerun pending.
+
+
+### Latest verified trusted clock/save checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `f915f20148172c9f9d0d16d4d5fa8a31e628d4ea`.
+- Godot run 48575532218 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48575532218. Exact logs inspected: project import + main scene; 150/150 domain/persistence checks; 10/10 stress checks.
+- Handover gate run 48575532114 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48575532114.
+- Trusted clock uses wall Unix time only to plan offline elapsed time; active elapsed time uses monotonic ticks. Snapshot is persisted in the same atomic envelope as world, simulation and offline cursor. Invalid clock/cursor rejects the entire generation; backup recovery restores matching four-part state.
+- Preserved integration failures: 48574818344 duplicate TrustedClock preload; 48575050720 duplicate OfflineCatchUp preload + test scope issue; 48575314640 same duplicate preload remained because first fix missed its non-adjacent occurrence. Corrected in `f915f201`; full 150 + 10 suite passed.
+- Adapter methods are tested but not wired into main scene lifecycle. No event journal or actual economic offline simulation yet. Android export/device tests remain NOT RUN; simulated save stages are not real power-loss/fsync proof.
+- Next exact task: implement a minimal append-only event journal and deterministic treasury event replay, persist it in the same envelope, and test replay/idempotency across save/reload. Then connect runtime clock/catch-up orchestration to main scene. Issue #1 remains OPEN / BLOCKED.

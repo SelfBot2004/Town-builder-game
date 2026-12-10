@@ -297,3 +297,12 @@
 ### Trusted clock save integration preload failure preserved — 2026-12-10
 - Corrective run 48575314640 on commit `06480dc8c6f9236b4fa70007995089d3001ca6f8` still failed smoke parse. Exact source inspection found the duplicate OfflineCatchUpScript preload had been reintroduced in SaveStore after TrustedClockScript; the prior patch only removed adjacent duplicates and missed this ordering. Remove the second declaration. Project import and scene launch pass; smoke did not execute; stress skipped.
 - Handover gate 48575314685 PASS. Rerun pending.
+
+
+### Trusted clock runtime and envelope integration passed — 2026-12-10
+- Source/test commit `f915f20148172c9f9d0d16d4d5fa8a31e628d4ea`; Godot run 48575532218 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48575532218.
+- Exact logs inspected: project import + main scene; domain/persistence suite 150 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Runtime adapter tests call Godot wall clock and monotonic clock methods. TrustedClock snapshot is now optionally stored/validated in the atomic envelope alongside world, simulation and offline cursor. Tests prove trusted timestamp/carry restore, invalid cursor/clock rejection, and matching four-part backup recovery.
+- Preserved failures: run 48574818344 duplicate TrustedClock preload; run 48575050720 duplicate OfflineCatchUp preload and test scope errors; run 48575314640 missed non-adjacent duplicate OfflineCatchUp preload. Corrected in `f915f201`; full pipeline passed.
+- Handover gate run 48575532114 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48575532114.
+- Runtime adapters remain caller-invoked, not wired into main scene. No event journal/domain offline simulation or Android/device acceptance.

@@ -211,3 +211,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Trusted clock save preload failure persists — correction pending — 2026-12-10
 - Run 48575314640 failed smoke parse because SaveStore still had duplicate OfflineCatchUpScript preload. Correcting the later declaration; await CI.
+
+
+### Trusted clock save integration passed — 2026-12-10
+- Commit `f915f20148172c9f9d0d16d4d5fa8a31e628d4ea` passed run 48575532218 (150 domain/persistence + 10 stress; import/scene) and gate 48575532114.
+- Issue #1 updated with evidence. Issue remains OPEN for event journal, actual offline domain simulation, main lifecycle clock wiring, Android/device, migration and real power-loss durability tests.

@@ -211,3 +211,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Trusted clock save preload correction — CI pending — 2026-12-10
 - Run 48575314640: import/scene passed; smoke parse still failed due to duplicate OfflineCatchUpScript preload in SaveStore (not adjacent). Removing the later declaration; rerun pending.
+
+
+### Trusted clock in combined save — AUTOMATED TESTED
+- Trusted clock snapshot now persists with world, simulation and offline cursor. Run 48575532218 on `f915f20148172c9f9d0d16d4d5fa8a31e628d4ea` passed 150 domain/persistence checks and 10 stress checks; import and scene pass. Gate 48575532114 PASS.
+- Runtime clock adapters are exercised but not yet wired into main-scene lifecycle. Event journal/domain offline simulation remains not implemented.
