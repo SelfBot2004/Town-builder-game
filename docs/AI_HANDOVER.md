@@ -358,3 +358,7 @@
 - Added isolated Godot Time adapter methods: wall Unix time for offline planning, monotonic ticks_msec for active sampling. Added optional trusted clock snapshot to atomic save envelope with validation and backup recovery.
 - Tests cover runtime adapter calls, clock persistence including sub-second carry, invalid clock rejection and matching four-part backup recovery. CI pending.
 - Next: inspect tests/gate; then define minimal event journal and one treasury event replay test. Clock is still caller-invoked, not yet wired into main scene/runtime lifecycle.
+
+
+### Trusted clock integration duplicate constant correction — WIP — 2026-12-10
+- Starting HEAD `33d703d76f0b11f70cc51eef6ca50061bac13676`; docs gate 48574818305 PASS. Godot run 48574818344: import/scene pass; smoke parse failed due to duplicate `TrustedClockScript` preload declaration. Removed duplicate; rerun pending.

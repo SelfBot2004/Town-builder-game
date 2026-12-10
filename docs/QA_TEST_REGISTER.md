@@ -282,3 +282,8 @@
 - TrustedClock now has isolated Godot runtime adapters using `Time.get_unix_time_from_system()` for offline observation and `Time.get_ticks_msec()` for active monotonic sampling. Injected-value methods remain available for deterministic tests.
 - Combined save envelope now optionally stores and validates trusted clock snapshot alongside world, simulation and offline cursor. Invalid clock data invalidates the whole candidate; legacy loads return an empty clock snapshot.
 - Tests cover runtime adapter smoke, clock snapshot save/load, sub-second carry preservation, invalid clock rejection, and backup restoration of matching world/simulation/cursor/clock generation. CI pending.
+
+
+### Trusted clock integration test parse failure — 2026-12-10
+- Godot run 48574818344 on commit `33d703d76f0b11f70cc51eef6ca50061bac13676`: import and main scene passed; smoke script failed to parse because the patch added a duplicate `TrustedClockScript` preload constant. Stress skipped. Source implementation not yet exercised; remove duplicate declaration and rerun.
+- Handover gate 48574818305 PASS on this failed-test commit.

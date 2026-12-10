@@ -199,3 +199,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Trusted clock runtime and save integration — CI pending — 2026-12-10
 - Added Godot Time singleton adapters (wall time for offline plan; monotonic ticks for active session) and optional TrustedClock snapshot in atomic game-save envelope. Tests cover persistence and recovery. Await CI.
+
+
+### Trusted clock integration test parse failure — correction pending — 2026-12-10
+- Run 48574818344 failed only because the test script declared TrustedClockScript twice. Removed duplicate; await rerun.

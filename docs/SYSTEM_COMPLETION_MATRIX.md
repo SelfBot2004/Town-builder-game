@@ -199,3 +199,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Trusted clock adapter + save envelope integration — implementation added, CI pending — 2026-12-10
 - Godot Time wall/monotonic adapters added. Trusted clock snapshot is optionally stored/validated with world, simulation and offline cursor as one generation. Tests cover adapter, save/load, invalid clock and matching backup recovery. CI pending.
+
+
+### Trusted clock integration test parse correction — CI pending — 2026-12-10
+- Run 48574818344: import/scene pass; smoke script parse failed due to duplicate test preload constant. Removed duplicate; no test result claimed yet.

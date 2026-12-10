@@ -5,7 +5,6 @@ const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
 const SaveStoreScript = preload("res://scripts/save_store.gd")
 const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
-const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
 
 var failures: int = 0
 var checks: int = 0

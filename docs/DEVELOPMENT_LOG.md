@@ -245,3 +245,7 @@
 - Added isolated runtime adapter methods around Godot Time singleton: wall-clock Unix seconds are sampled only for offline planning; active elapsed time uses monotonic ticks_msec. Deterministic injected clock API remains for tests.
 - Save envelope now optionally persists/validates TrustedClock snapshot with world, kernel and offline cursor. Invalid clock rejects whole generation; backup recovery returns matching four-part state. Legacy saves receive empty clock snapshot.
 - Tests cover runtime adapter invocation, persistence of trusted timestamp and millisecond carry, invalid clock rejection and backup restoration. CI pending.
+
+
+### Trusted clock integration duplicate preload correction — 2026-12-10
+- First CI run 48574818344 failed at test script parse due to duplicate `TrustedClockScript` constant declaration; import and scene passed, tests did not execute. Removed duplicate declaration; rerun pending.
