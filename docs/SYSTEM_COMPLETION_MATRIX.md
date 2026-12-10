@@ -163,3 +163,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Offline cursor invariant correction — CI pending — 2026-12-10
 - First run 48572459108: import/scene pass; 112 smoke checks / 1 failure due to a test using a completed cursor for mismatch validation. Test now uses partial cursor. Cursor loader also validates recomputed time/tick/carry invariants. Rerun pending.
+
+
+### Offline catch-up cursor — AUTOMATED TESTED (kernel-only)
+- Bounded, resumable cursor passed run 48572733624 on `841f8e2380b325626b12157ebcdf9f40a2bdd27a`: 112 domain/persistence checks and 10 stress checks, all zero failures; import and scene pass. Gate 48572733667 PASS.
+- Validated elapsed cap, sub-tick carry, bounded batches, JSON restore, mismatched kernel rejection, rollback protection and trusted timestamp commit only on completion.
+- Scope is generic logical ticks, not economic offline simulation. Cursor is not yet stored in game-save envelope; real clock source/event journal/device tests remain outstanding.

@@ -304,3 +304,13 @@
 ### Offline catch-up correction checkpoint — WIP — 2026-12-10
 - Starting HEAD `55003d3caf3ee044297d74223b9f473fdfe41713`; docs gate 48572459026 PASS. Godot run 48572459108: import/scene pass, 112 smoke checks / 1 failure, stress skipped. Test incorrectly used a completed cursor for kernel mismatch; completed cursor correctly returns 0. Corrected to use partial cursor.
 - Strengthened `load_snapshot` to recompute elapsed cap, tick target and carry and enforce rollback/trusted timestamp invariants. Rerun pending.
+
+
+### Latest verified offline cursor checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this documentation refresh: `841f8e2380b325626b12157ebcdf9f40a2bdd27a`.
+- Godot run 48572733624 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48572733624. Exact logs inspected: import + main scene; 112/112 domain/persistence; 10/10 stress.
+- Handover gate run 48572733667 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48572733667.
+- OfflineCatchUp cursor now supports bounded elapsed-to-tick conversion, sub-tick carry, resumable batches, JSON snapshot restore, kernel consistency, max elapsed cap, clock rollback protection and trusted timestamp update only after completion. Cursor load recomputes arithmetic and rollback invariants.
+- Preserved failure run 48572459108: one test incorrectly tried to resume a completed cursor against a different kernel. Corrected partial-cursor test and stronger validation passed in run 48572733624.
+- Scope remains generic logical ticks only; not economic simulation, no real monotonic clock integration, no event journal and cursor not yet persisted inside the combined game-save envelope.
+- Next exact task: include the catch-up cursor in the atomic game-save envelope and test save/restart/resume with matching world+simulation+cursor generations. Then integrate a monotonic time source and design causal event journal. Issue #1 remains OPEN / BLOCKED; Android and device acceptance remains NOT RUN.

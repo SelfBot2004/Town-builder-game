@@ -166,3 +166,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Offline cursor test correction and stricter validation — CI pending — 2026-12-10
 - First run 48572459108 failed one test because mismatch guard was tested on an already completed cursor. Test now uses partial cursor; cursor restore now checks arithmetic consistency and rollback invariants. Await rerun.
+
+
+### Offline catch-up cursor automated tests passed — 2026-12-10
+- Commit `841f8e2380b325626b12157ebcdf9f40a2bdd27a` passed run 48572733624 (112 domain/persistence + 10 stress, import and scene) and gate 48572733667.
+- Issue #1 comment records exact evidence and limitations. Issue remains OPEN: cursor is kernel-only, not persisted in combined save, no economic offline simulation, no event journal, real monotonic clock, Android or device acceptance.

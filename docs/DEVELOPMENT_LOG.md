@@ -202,3 +202,10 @@
 ### Offline cursor mismatch test and snapshot invariant correction — 2026-12-10
 - First run 48572459108 failed one assertion because the test passed a completed cursor to a mismatched kernel; completed cursors correctly return zero without resuming. Corrected test now uses the saved partial cursor to exercise kernel tick mismatch rejection.
 - Strengthened cursor restoration to recompute elapsed seconds, cap status, target ticks and carry, and validate rollback/trusted-timestamp invariants rather than trusting internally consistent-looking fields. Rerun pending.
+
+
+### Bounded resumable offline catch-up cursor verified — 2026-12-10
+- Added deterministic cursor with elapsed-time cap, sub-tick carry, caller-budgeted batches, snapshot restore/resume, kernel tick consistency, rollback protection and trusted timestamp update only on completion.
+- Commit `841f8e2380b325626b12157ebcdf9f40a2bdd27a` passed run 48572733624: import + scene; 112/112 domain/persistence assertions; 10/10 stress assertions. Handover gate 48572733667 PASS.
+- First attempt run 48572459108 failed one mismatch assertion because the test used a completed cursor; correction uses partial cursor. Failure preserved in QA register.
+- Updated issue #1. This is generic tick progression only; it does not simulate economic/construction/population systems and is not yet persisted in the combined game-save envelope. No wall-clock integration or actual offline gameplay is claimed.

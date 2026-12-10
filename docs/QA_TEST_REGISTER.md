@@ -233,3 +233,12 @@
 - Godot run 48572459108 on commit `55003d3caf3ee044297d74223b9f473fdfe41713`: import/scene passed; smoke suite ran 112 checks with 1 failure; stress stage skipped. The mismatch test incorrectly invoked a completed cursor against a different kernel; completed cursors correctly return 0 without needing a kernel. Corrected test now checks the partial restored cursor against the mismatched kernel. The scheduler's intended guard remains unchanged.
 - Snapshot validation also strengthened to recompute elapsed cap, target tick count and carry from the saved timestamps/configuration, and to enforce rollback-specific invariants. Rerun pending.
 - Handover gate 48572459026 PASS on the failed-test commit.
+
+
+### Bounded offline catch-up cursor passed — 2026-12-10
+- Source/test commit `841f8e2380b325626b12157ebcdf9f40a2bdd27a`; Godot run 48572733624 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48572733624.
+- Exact logs inspected: project import + main scene; domain/persistence suite 112 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Cursor tests cover elapsed seconds + carry conversion, caller-limited batches, JSON snapshot restore/resume, exact final batch, completion idempotency, mismatched kernel tick rejection, maximum elapsed cap, clock rollback (zero ticks and trusted timestamp unchanged), and invalid snapshot atomicity/arithmetic invariants.
+- Preserved initial run 48572459108 failure: 112 checks / 1 failure because mismatch test used a completed cursor. Corrected test now uses partial cursor; strict cursor arithmetic validation added. Full rerun passed.
+- Handover gate run 48572733667 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48572733667.
+- Scope: generic logical ticks only. No economic simulation, real monotonic clock, event journal, offline cursor in game-save envelope or Android/device acceptance.
