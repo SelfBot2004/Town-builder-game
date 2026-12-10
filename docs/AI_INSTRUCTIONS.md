@@ -1,0 +1,1 @@
+docs: add AI agent operating procedure
