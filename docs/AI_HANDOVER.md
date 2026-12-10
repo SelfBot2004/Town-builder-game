@@ -5,8 +5,9 @@ Mandatory start gate: read AGENTS.md, this file, then docs/AI_INSTRUCTIONS.md in
 ## Current checkpoint
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Branch: development (main untouched).
-- Current development HEAD: dabbaf7bde1c713bc0f455da5cbe82078de6803b.
-- Coordinated specification checkpoint commit: dabbaf7bde1c713bc0f455da5cbe82078de6803b.
+- Full specification checkpoint: dabbaf7bde1c713bc0f455da5cbe82078de6803b.
+- Handover/QA evidence refresh: 777e5b6725646b5f813a6b32af9a81b62d35c2c3.
+- Before work, resolve the exact current HEAD from the development branch ref; this handover records the checkpoint series and latest verified evidence.
 - State: PLANNED — research/specification only. No gameplay code or tests exist.
 - New detailed rules: docs/CROSS_SYSTEM_LOGIC_AND_RULES.md.
 - GitHub blocker: issue #1, OPEN — https://github.com/SelfBot2004/Town-builder-game/issues/1.
@@ -35,8 +36,8 @@ Not verified: automated documentation lint/link validation, gameplay/unit/integr
 
 ## Exact next actions
 1. Proceed with issue #1: minimal engine/world/persistence/offline prototype plan and measurable device test.
-3. Do not start broad gameplay implementation until Phase 0 decisions are supported by prototype evidence.
-4. Keep issue #1 open until its acceptance criteria are verified.
+2. Do not start broad gameplay implementation until Phase 0 decisions are supported by prototype evidence.
+3. Keep issue #1 open until its acceptance criteria are verified.
 
 ## Session rules
 During active work, check in every 10 minutes with actual progress, changed files, tests and blockers. Commit coherent work with handover/log/QA/matrix updates. No claim of background execution after session ends. If two consecutive actions yield no new information, change approach.
