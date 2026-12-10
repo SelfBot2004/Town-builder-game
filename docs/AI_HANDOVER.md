@@ -6,7 +6,7 @@
 
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Working branch: `main` (default branch at initial setup; create/use `development` for implementation work).
-- Latest verified pre-handover setup commit: [752ceb7](https://github.com/SelfBot2004/Town-builder-game/commit/752ceb7bbc421db54621926e7f04e62aa1a31549) (PR template correction; workflow implementation is in [00231e1](https://github.com/SelfBot2004/Town-builder-game/commit/00231e1d7201c61a7e586fcbc069ff8ca40f0c13)).
+- Latest verified pre-handover documentation correction: [f295c32](https://github.com/SelfBot2004/Town-builder-game/commit/f295c323ecce98e0012d0579643c74f1aec90ac2). Full operating rules and registers were corrected/verified in commits [3d13ca1](https://github.com/SelfBot2004/Town-builder-game/commit/3d13ca14bf343e094b32ac2468a20d5e8bbddde2), [9e03c4e](https://github.com/SelfBot2004/Town-builder-game/commit/9e03c4ef82667670d9d532313a078cc35194e053), [896fbb2](https://github.com/SelfBot2004/Town-builder-game/commit/896fbb21a7bff208ddcdffc98ae3f85d5f1f5224), [1aff169](https://github.com/SelfBot2004/Town-builder-game/commit/1aff16971d5f2fe2c2c37b9e23778f99da5bd6fb), [f4c0e0c](https://github.com/SelfBot2004/Town-builder-game/commit/f4c0e0cf0557bfe0bf727b63f2f3fe3bdcdeb8a0) and [f295c32](https://github.com/SelfBot2004/Town-builder-game/commit/f295c323ecce98e0012d0579643c74f1aec90ac2).
 - Project state: **PLANNED — design/specification and agent-process setup only**.
 - Gameplay code: none.
 - Automated tests: none created or run.
@@ -46,7 +46,7 @@ Initial project specification files already present:
 
 **Added to repository:** the initial design/specification set and AI handover system listed above.
 
-**Not verified:** the handover workflow has not yet been observed passing. The workflow and PR template were corrected after the initial setup commit; inspect the newest run and its exact job log. No gameplay implementation, build, test harness, simulation or device run exists. Do not mark any subsystem IMPLEMENTED or TESTED based on documentation.
+**Not verified:** the handover workflow has not yet been observed passing. The workflow and PR template were corrected after the initial setup commit. The mandatory rule/instruction/log/register/matrix files were also corrected and verified to contain their full contents. Inspect the newest run and its exact job log. No gameplay implementation, build, test harness, simulation or device run exists. Do not mark any subsystem IMPLEMENTED or TESTED based on documentation.
 
 ## Issues and blockers
 
