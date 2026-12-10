@@ -93,12 +93,25 @@ func to_dict() -> Dictionary:
 		"road_edges": road_edges.duplicate(true)
 	}
 
-func load_data(data: Dictionary) -> bool:
-	# Validate the complete payload before mutating live state. A bad save must not
-	# leave a partially replaced world or introduce dangling persistent references.
-	if int(data.get("schema_version", -1)) != SCHEMA_VERSION:
+func _is_integer_number(value: Variant) -> bool:
+	if typeof(value) == TYPE_INT:
+		return true
+	if typeof(value) != TYPE_FLOAT:
 		return false
-	if typeof(data.get("world_seed", null)) != TYPE_INT:
+	var numeric_value: float = float(value)
+	# JSON parsers may represent integral JSON numbers as floats. Accept only
+	# finite, exactly integral values within the IEEE-754 exact integer range.
+	return is_finite(numeric_value) and floor(numeric_value) == numeric_value and abs(numeric_value) <= 9007199254740991.0
+
+func load_data(data: Dictionary) -> bool:
+	# Validate and normalize the entire payload before mutating live state.
+	# JSON numeric values may arrive as floats, so accept only exact integral
+	# numbers and convert them back to integers in the authoritative model.
+	if not _is_integer_number(data.get("schema_version", null)):
+		return false
+	if int(data["schema_version"]) != SCHEMA_VERSION:
+		return false
+	if not _is_integer_number(data.get("world_seed", null)):
 		return false
 	if not data.has("cell_edits") or not data.has("parcels"):
 		return false
@@ -114,12 +127,15 @@ func load_data(data: Dictionary) -> bool:
 	if not (node_data is Dictionary) or not (edge_data is Dictionary):
 		return false
 
+	var normalized_edits: Dictionary = {}
 	for cell_id in edits:
 		if not (cell_id is String) or cell_id.is_empty():
 			return false
-		if typeof(edits[cell_id]) != TYPE_INT:
+		if not _is_integer_number(edits[cell_id]):
 			return false
+		normalized_edits[cell_id] = int(edits[cell_id])
 
+	var normalized_parcels: Dictionary = {}
 	for parcel_id in parcel_data:
 		if not (parcel_id is String) or parcel_id.is_empty():
 			return false
@@ -129,21 +145,27 @@ func load_data(data: Dictionary) -> bool:
 		var cells: Variant = parcel.get("cells", null)
 		if not (cells is Array) or cells.is_empty():
 			return false
+		var normalized_cells: Array = []
 		for encoded_cell in cells:
 			if not (encoded_cell is Array) or encoded_cell.size() != 2:
 				return false
-			if typeof(encoded_cell[0]) != TYPE_INT or typeof(encoded_cell[1]) != TYPE_INT:
+			if not _is_integer_number(encoded_cell[0]) or not _is_integer_number(encoded_cell[1]):
 				return false
+			normalized_cells.append([int(encoded_cell[0]), int(encoded_cell[1])])
+		normalized_parcels[parcel_id] = {"cells": normalized_cells}
 
+	var normalized_nodes: Dictionary = {}
 	for node_id in node_data:
 		if not (node_id is String) or node_id.is_empty():
 			return false
 		var position: Variant = node_data[node_id]
 		if not (position is Array) or position.size() != 2:
 			return false
-		if typeof(position[0]) != TYPE_INT or typeof(position[1]) != TYPE_INT:
+		if not _is_integer_number(position[0]) or not _is_integer_number(position[1]):
 			return false
+		normalized_nodes[node_id] = [int(position[0]), int(position[1])]
 
+	var normalized_edges: Dictionary = {}
 	for edge_id in edge_data:
 		if not (edge_id is String) or edge_id.is_empty():
 			return false
@@ -154,13 +176,14 @@ func load_data(data: Dictionary) -> bool:
 		var to_id: Variant = edge.get("to", null)
 		if not (from_id is String) or not (to_id is String):
 			return false
-		if from_id == to_id or not node_data.has(from_id) or not node_data.has(to_id):
+		if from_id == to_id or not normalized_nodes.has(from_id) or not normalized_nodes.has(to_id):
 			return false
+		normalized_edges[edge_id] = {"from": from_id, "to": to_id}
 
 	world_seed = int(data["world_seed"])
-	cell_edits = edits.duplicate(true)
-	parcels = parcel_data.duplicate(true)
-	road_nodes = node_data.duplicate(true)
-	road_edges = edge_data.duplicate(true)
+	cell_edits = normalized_edits
+	parcels = normalized_parcels
+	road_nodes = normalized_nodes
+	road_edges = normalized_edges
 	loaded_chunks.clear()
 	return true

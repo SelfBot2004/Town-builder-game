@@ -93,3 +93,9 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Source review found `SaveStore._read_valid` only checked JSON dictionary + schema version, not complete world structure. A malformed but parseable primary could therefore be selected and prevent fallback to a valid backup.
 - Patch applies full WorldModel validation to both save writes and candidate reads, checks write error after flush, and adds invalid-primary fallback regressions. CI pending.
 - Issue #1 remains OPEN / BLOCKED until complete save interruption, migration, offline and Android acceptance are met.
+
+
+### JSON numeric normalization correction — 2026-12-10
+- First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
+- Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
+- Full regression suite must rerun; no passing result claimed yet.

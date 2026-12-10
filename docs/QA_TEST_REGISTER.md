@@ -138,3 +138,9 @@
 - Added validation of complete world payloads on both save and load. Invalid save payloads must be rejected before disk mutation; invalid primary JSON structures must be ignored in favour of a valid backup. The write path checks FileAccess error after flush and removes a failed temp file.
 - Added regression assertions for incomplete save rejection, preservation of existing primary, structurally invalid primary fallback, and valid replacement payload under backup-collision failure.
 - NOT RUN at checkpoint preparation: Godot CI for this patch, Android export/device tests, actual power-loss/process termination at write boundaries, and durable fsync behaviour.
+
+
+### JSON numeric normalization correction — 2026-12-10
+- First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
+- Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
+- Full regression suite must rerun; no passing result claimed yet.

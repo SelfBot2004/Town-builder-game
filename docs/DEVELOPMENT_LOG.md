@@ -112,3 +112,9 @@
 - Save writes now validate the complete world through `WorldModel.load_data` before touching disk. Save reads apply the same validation before selecting primary or backup. The write path also checks the FileAccess error after flush and removes a failed temporary file.
 - Expanded smoke assertions cover rejecting incomplete payloads without replacing the committed primary, forced backup-rotation failure with a valid replacement payload, and fallback from valid-JSON-but-invalid-world primary to a valid backup.
 - CI result pending. Full process-kill/power-loss injection and durable fsync semantics remain unproven; this patch is not a claim of complete crash consistency.
+
+
+### JSON numeric normalization correction — 2026-12-10
+- First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
+- Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
+- Full regression suite must rerun; no passing result claimed yet.

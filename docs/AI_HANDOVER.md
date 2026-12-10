@@ -192,3 +192,9 @@
 - Updated development log, QA register, completion matrix, issue register and this handover in the same checkpoint. Source CI pending; do not claim tests pass until logs are inspected.
 - Remaining limitations: no actual process-kill/power-loss injection, no proven fsync/durable-write semantics, no schema migration, no offline catch-up/event journal, no Android export/install/device profiling. Issue #1 remains OPEN / BLOCKED.
 - Next: inspect Godot pipeline and handover gate results; fix any errors; then add a controlled temp/rename interruption test if safe.
+
+
+### JSON numeric normalization correction — 2026-12-10
+- First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
+- Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
+- Full regression suite must rerun; no passing result claimed yet.

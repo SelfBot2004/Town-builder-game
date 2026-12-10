@@ -91,3 +91,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - SaveStore now shares WorldModel's full nested validation for writes and primary/backup candidate reads. Invalid payloads are rejected before disk mutation; a schema-number-only JSON dictionary cannot mask a known-good backup.
 - Added regression coverage for invalid write rejection, preservation of primary, and structurally invalid primary fallback. CI pending; save/load remains IN PROGRESS.
 - Process interruption at each write/flush/rename boundary, filesystem durability/fsync and schema migration remain unverified.
+
+
+### JSON numeric normalization correction — 2026-12-10
+- First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
+- Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
+- Full regression suite must rerun; no passing result claimed yet.
