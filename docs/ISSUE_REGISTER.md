@@ -123,3 +123,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Save transaction stage fault injection added — CI pending — 2026-12-10
 - Added deterministic stage-interruption seam and recovery assertions for temp open, temp flush, primary backup rotation and new primary commit. Tests verify correct generation is selected after each simulated stop.
 - This does not simulate actual power loss, kernel cache loss or durable filesystem barriers. Await CI; keep issue open pending remaining Phase 0 work.
+
+
+### Save transaction interruption tests verified — 2026-12-10
+- Commit `866382fddc2f199471ced415e98828f27f23c32d` passed run 48570443743: 70 domain/persistence checks, 10 stress checks, project import and scene launch. Handover gate 48570443778 passed.
+- Issue #1 comment records exact evidence and limitation: simulated transaction-stage states are not real process/power-loss testing. Issue remains OPEN / BLOCKED for remaining Phase 0 criteria.

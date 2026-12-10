@@ -146,3 +146,10 @@
 - Added internal `_save_atomic` fault seam and four recovery tests at temp-open, temp-flush, primary-to-backup rotation and new-primary commit boundaries. Each simulates the on-disk state left at that stage and verifies `load_best` chooses the expected committed generation.
 - This is deterministic transaction-state fault injection, not a real process kill, kernel cache loss, physical power interruption or proof of fsync durability. Keep those limitations explicit.
 - Prior source baseline commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed run 48569782331 (54 smoke, 10 stress); docs gate 48570191071 passed. New source CI pending.
+
+
+### Save transaction interruption-stage QA passed — 2026-12-10
+- Commit `866382fddc2f199471ced415e98828f27f23c32d` passed Godot run 48570443743: project import + scene launch; 70/70 domain/persistence assertions; 10/10 stress assertions. Exact logs inspected.
+- Added four simulated interruption checkpoints: temp open, temp flush, primary rotated to backup, and new primary committed. Normal recovery selected the expected committed generation at each stage.
+- Handover gate run 48570443778 PASS. Issue #1 comment updated with exact evidence.
+- These tests simulate saved filesystem states; they do not establish power-loss durability, kernel cache flush semantics or actual process-kill behaviour. Those remain open alongside schema migration, event journal/offline catch-up, parcel/road contracts and Android device acceptance.

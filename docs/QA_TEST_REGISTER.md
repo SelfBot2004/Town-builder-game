@@ -173,3 +173,11 @@
 - Added an internal fault seam to stop the save transaction at four deterministic on-disk boundaries: temporary file opened, temporary payload flushed, primary rotated to backup, and new primary committed.
 - Each test starts with a known-good generation, injects the stop, then runs normal recovery and asserts selected source plus expected world seed. The tests model transaction-stage disk states; they do not emulate actual kernel cache loss, physical power failure or fsync durability.
 - New Godot CI pending. Preserve the prior passing baseline: run 48569782331 on source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed 54 smoke + 10 stress checks; docs gate 48570191071 passed for the previous documentation checkpoint.
+
+
+### Save transaction stage recovery suite passed — 2026-12-10
+- Source/test commit `866382fddc2f199471ced415e98828f27f23c32d`; Godot run 48570443743 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48570443743.
+- Exact logs inspected: project import and main-scene launch passed; domain/persistence suite 70 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Four injected stop states passed recovery assertions: after temp open, after temp flush, after primary-to-backup rotation, and after new primary commit. Each test verified both selected source and world seed.
+- Handover gate run 48570443778 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48570443778.
+- Scope: deterministic simulated on-disk states only; not a real process kill, kernel cache loss, physical power failure or proof of fsync durability. Android export/device and offline simulation remain not run/not implemented.

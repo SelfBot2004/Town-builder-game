@@ -235,3 +235,14 @@
 - Added internal save fault seam and four simulated interruption states: after temp open, after temp flush, after primary-to-backup rotation, and after new primary commit. Each recovery test checks selected source and world seed.
 - Important scope: deterministic simulation of on-disk transaction stages only; not real process termination, kernel cache loss, power failure or fsync durability proof.
 - New CI pending. Next inspect Godot and docs gate runs, preserve any failure, and only then record exact result.
+
+
+### Latest verified Phase 0 source/test checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `f209102596099ac2d19ef4ba196bddebaef7aa2f`; latest source/test commit: `866382fddc2f199471ced415e98828f27f23c32d`.
+- Godot run 48570443743 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48570443743. Exact logs inspected: project import and main scene; 70/70 domain/persistence checks; 10/10 bounded stress checks.
+- Handover gate run 48570443778 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48570443778.
+- Save system now validates full world payloads, normalizes JSON numeric values, checks write errors, rejects malformed primary data in favour of valid backup, and has deterministic simulated interruption tests at four transaction boundaries.
+- SimulationKernel command ID collision fix passed as part of 70-check suite: identical replay is acknowledged; same ID with different amount is rejected.
+- Historical failures retained: save validation run 48569237162 failed due to JSON numeric Variant handling; corrected and passed 48569526489. Docs-gate false positives 48569527054 and 48569782543 were caused by matrix text matching the requirement-ID regex; corrected and subsequent gates 48569960640 and 48570191071 passed.
+- Important limitation: injected states do not simulate real process termination, kernel cache loss, physical power failure or fsync durability. No Android export/install/device profiling or offline catch-up/event journal exists yet.
+- Issue #1 remains OPEN / BLOCKED. Next exact task: make simulation command ledger snapshots restorable and test idempotency across a save/reload boundary, then design the offline catch-up cursor contract. Keep Phase 0 scope and engine provisional.
