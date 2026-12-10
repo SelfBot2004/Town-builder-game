@@ -145,3 +145,10 @@ For each actual check append:
 - Gameplay/unit/integration/soak/offline tests: NOT RUN — no gameplay implementation or harness exists.
 - Android build/export/install, save/load, offline simulation and physical-device profiling: NOT RUN.
 - The passing workflow does not validate the design, implementation, runtime or Android performance.
+
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Branch/commit: development / 14a26ee941581bee0c82010a34a126ede963a2f1.
+- Run 48557764667 (run 35), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557764667.
+- Result: PASS.
+- Evidence: AI Handover Gate completed successfully for the handover/QA evidence refresh. This proves the checkpoint policy only; no gameplay, build or device validation.

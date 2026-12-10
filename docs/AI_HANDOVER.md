@@ -43,7 +43,9 @@ Issue #1 remains OPEN. Complete a minimal engine/render/export spike and headles
 - Gameplay/unit/integration/soak/offline tests: NOT RUN.
 - Android build/export/install: NOT RUN.
 - Save/load and physical-device performance: NOT RUN.
-- New checkpoint CI: run 48557661438 (run 34), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557661438. This validates the handover gate only, not game design correctness, gameplay, Android build or device runtime.
+- Requirements baseline commit 585ce4af51bcf7725d263505ae807a71c0806470: run 48557661438 (run 34), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557661438.
+- Handover/QA evidence refresh 14a26ee941581bee0c82010a34a126ede963a2f1: run 48557764667 (run 35), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557764667.
+- Both runs validate the handover gate only, not game design correctness, gameplay, Android build or device runtime.
 
 ## Session rules
 During active work, check in every 10 minutes with concrete task/status, changed files, actual tests, blockers and next action. Commit coherent work with handover/log/QA/matrix records. Never claim background execution after session closure. If two actions yield no new information, change diagnostic approach.
