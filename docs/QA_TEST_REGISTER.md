@@ -25,3 +25,33 @@ For each actual check append:
 - Artifact/device/measurements:
 - Follow-up issue:
 - What this result does and does not prove:
+
+## 2026-12-10 — Research and handover CI checkpoint
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48553377906 (run 15), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48553377906
+- Branch/commit: main / 31372814864766dc5057bc3b30452c9f05e9b43a.
+- Result: FAIL.
+- Evidence: actual job log reported "Required checkpoint file was not updated: docs/AI_HANDOVER.md". The pushed commit did not include the handover file. This is a valid policy enforcement failure; no workflow defect was established.
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554209472 (run 17), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554209472
+- Branch/commit: development / 21c77c07dcb16d3d974849123e3142a6f2e60d70.
+- Result: FAIL.
+- Evidence: the research foundation was committed without a matching handover update, so the gate correctly rejected the commit checkpoint. The research document content itself was not runtime-tested by this workflow.
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554320868 (run 18), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554320868
+- Branch/commit: development / 4164f0685e282541bc665448e77eb6336ef74c64.
+- Result: PASS.
+- Evidence: workflow completed successfully for the commit updating docs/AI_HANDOVER.md. This verifies the handover gate on that checkpoint commit only; it does not validate research accuracy, gameplay, engine export, runtime, simulation, or Android device performance.
+
+- Check type: documentation/research review.
+- Branch/commit at research creation: development / 21c77c07dcb16d3d974849123e3142a6f2e60d70.
+- Result: DOCUMENT ADDED; independent peer review NOT RUN.
+- Evidence: docs/RESEARCH_FOUNDATION.md contains engine/platform comparisons, architectural recommendations, historical framework and cited source URLs.
+- What this proves: the research file was committed. It does not prove the recommendations are implemented or validated against the target device.
+
+- Gameplay/unit/integration/simulation/offline tests: NOT RUN — no gameplay implementation or test harness exists.
+- Android build/export/install: NOT RUN.
+- Physical-device tests: NOT RUN — no runtime measurements on the Galaxy A15 5G.
