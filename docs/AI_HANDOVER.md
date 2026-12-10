@@ -108,3 +108,12 @@
 - Added `docs/ANDROID_DEVICE_TEST_CHECKLIST.md` with phone-first Godot editor import, in-editor run, Android APK export/install, renderer comparison and a measurement log template. The user must perform the physical-device steps; no device result is claimed.
 - Godot 4.7.2 project import, headless main-scene launch and 21 assertions passed in run 48562256089. This is CI-only evidence.
 - Next action: target-phone test using the checklist. If the Android editor's footprint/memory use is unacceptable, stop and move to a remote build pipeline rather than forcing the phone.
+
+
+### Current handover — Android device test next
+- Current branch: `phase0/godot-prototype`.
+- Current HEAD: `74dda632c7b619ccefebdb58c680e4700ea2c82d` (Android device checklist and evidence records added; no gameplay source changed in this checkpoint).
+- Handover/documentation gate run 48562707190: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562707190.
+- Latest Godot project-load/headless test remains run 48562256089: PASS (project import, main-scene launch, 21 assertions / 0 failures). Handover gate for implementation commit 6434629e534203c322d2c9369ce114c946c91ea0 passed run 48562256232.
+- Device checklist: `docs/ANDROID_DEVICE_TEST_CHECKLIST.md`. Physical-device import/export/install/performance testing is NOT RUN and requires the target phone.
+- Issue #1 remains OPEN. Main remains untouched. No PR opened or merged.
