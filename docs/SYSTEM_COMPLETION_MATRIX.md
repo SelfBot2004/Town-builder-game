@@ -225,3 +225,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Deterministic treasury event journal — AUTOMATED TESTED
 - Event journal sequence, duplicate/conflict rules, JSON restore, bounded treasury replay, idempotent replay and batch preflight passed run 48576068933 on `2c69a0d50576bd64848fd1a0844b30b999163e3e`: 164/164 domain/persistence, 10/10 stress; import/scene pass. Gate 48576068827 PASS.
 - Scope limited to treasury delta; journal not yet in save envelope and no other domain event types implemented.
+
+
+### Event journal save-envelope integration — implementation added, CI pending — 2026-12-10
+- Optional event journal and replay cursor are persisted/validated with world, simulation, offline cursor and trusted clock. Tests cover save/reload/resume and backup recovery on invalid cursor. CI pending.

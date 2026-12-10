@@ -276,3 +276,8 @@
 - Added append-only sequence journal with stable event IDs, tick ordering, duplicate/conflict handling, validated snapshot restore and bounded treasury-delta replay. Replay preflights full batch against kernel tick and idempotency ledger to prevent partial mutation.
 - Commit `2c69a0d50576bd64848fd1a0844b30b999163e3e` passed run 48576068933: import + scene; 164/164 domain/persistence assertions; 10/10 stress. Handover gate 48576068827 PASS.
 - Updated issue #1. Journal currently supports treasury delta only and is not persisted in game-save envelope. Cross-domain consumers and offline event simulation remain unimplemented.
+
+
+### Event journal persisted with simulation checkpoint — 2026-12-10
+- Extended atomic game-save envelope with optional event journal snapshot + replay cursor. Validation ensures cursor is within journal tail and all domains validate together.
+- Tests save after first event, restore and replay remaining event, verify replay-from-zero does not duplicate treasury, and reject out-of-range cursor so recovery returns matching backup. CI pending.

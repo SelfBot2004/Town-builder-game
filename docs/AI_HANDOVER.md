@@ -396,3 +396,9 @@
 - SimulationEventJournal supports stable sequenced event records, duplicate/conflict validation, tick ordering, JSON snapshots and bounded treasury-delta replay. Replay preflights full batch against kernel tick and command idempotency before applying; repeated replay is safe.
 - Scope: only treasury-delta event; journal not persisted in combined save envelope; no other domain event consumers/offline economic simulation. Trusted clock adapters are tested but not wired into main scene lifecycle.
 - Next exact task: persist journal snapshot and replay cursor in the same atomic envelope, test restart replay, then wire runtime clock/catch-up into main scene. Issue #1 remains OPEN / BLOCKED for Android export/device profiling, full offline domain simulation, parcel/routing, migrations and real power-loss durability.
+
+
+### Event journal atomic save integration — WIP — 2026-12-10
+- Starting HEAD `92dc4282407187f15019ff6dbcb71cb9198af260`; journal source/tests passed 164 smoke + 10 stress in run 48576068933; gate 48576068827 PASS.
+- Save envelope now optionally stores event journal snapshot and replay cursor. Tests checkpoint after first treasury event, restore and replay remaining event against matching kernel, verify replay-from-zero idempotency, and reject out-of-range cursor so matching backup is restored.
+- CI pending. Journal remains treasury-only; no other domain event types or consumers.

@@ -5,6 +5,7 @@ const WorldModelScript = preload("res://scripts/world_model.gd")
 const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
 const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
+const SimulationEventJournalScript = preload("res://scripts/simulation_event_journal.gd")
 const GAME_SAVE_FORMAT_VERSION := 1
 
 static func _is_valid_world(data: Dictionary) -> bool:
@@ -38,6 +39,16 @@ static func _is_valid_payload(data: Dictionary) -> bool:
 		var clock_data: Variant = data["trusted_clock"]
 		if not (clock_data is Dictionary) or not TrustedClockScript.new().load_snapshot(clock_data):
 			return false
+	if data.has("event_journal"):
+		var journal_data: Variant = data["event_journal"]
+		if not (journal_data is Dictionary) or not SimulationEventJournalScript.new().load_snapshot(journal_data):
+			return false
+		if not WorldModelScript.new()._is_integer_number(data.get("event_cursor", null)):
+			return false
+		if int(data["event_cursor"]) < 0 or int(data["event_cursor"]) > int(journal_data["last_sequence"]):
+			return false
+	elif data.has("event_cursor"):
+		return false
 	return true
 
 static func save_game_state(
@@ -45,7 +56,9 @@ static func save_game_state(
 	world_data: Dictionary,
 	simulation_data: Dictionary,
 	offline_catchup_data: Dictionary = {},
-	trusted_clock_data: Dictionary = {}
+	trusted_clock_data: Dictionary = {},
+	event_journal_data: Dictionary = {},
+	event_cursor: int = 0
 ) -> Error:
 	var envelope := {
 		"save_format_version": GAME_SAVE_FORMAT_VERSION,
@@ -56,6 +69,11 @@ static func save_game_state(
 		envelope["offline_catchup"] = offline_catchup_data.duplicate(true)
 	if not trusted_clock_data.is_empty():
 		envelope["trusted_clock"] = trusted_clock_data.duplicate(true)
+	if not event_journal_data.is_empty():
+		envelope["event_journal"] = event_journal_data.duplicate(true)
+		envelope["event_cursor"] = event_cursor
+	elif event_cursor != 0:
+		return ERR_INVALID_DATA
 	return _save_atomic(path, envelope, "")
 
 static func load_game_state(path: String) -> Dictionary:
@@ -71,11 +89,14 @@ static func load_game_state(path: String) -> Dictionary:
 			"simulation": payload["simulation"],
 			"offline_catchup": payload.get("offline_catchup", {}),
 			"trusted_clock": payload.get("trusted_clock", TrustedClockScript.new().snapshot()),
+			"event_journal": payload.get("event_journal", SimulationEventJournalScript.new().snapshot()),
+			"event_cursor": int(payload.get("event_cursor", 0)),
 			"legacy_world_only": false
 		}
 	# Legacy Phase 0 saves had no simulation state. Preserve the world and
 	# initialize an empty kernel snapshot; the caller can save the new envelope.
 	var empty_simulation = SimulationKernelScript.new()
+	var empty_journal = SimulationEventJournalScript.new()
 	return {
 		"ok": true,
 		"source": loaded.source,
@@ -83,6 +104,8 @@ static func load_game_state(path: String) -> Dictionary:
 		"simulation": empty_simulation.snapshot(),
 		"offline_catchup": {},
 		"trusted_clock": TrustedClockScript.new().snapshot(),
+		"event_journal": empty_journal.snapshot(),
+		"event_cursor": 0,
 		"legacy_world_only": true
 	}
 

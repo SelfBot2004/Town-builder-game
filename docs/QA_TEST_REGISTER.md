@@ -320,3 +320,8 @@
 - Journal tests cover stable sequence/IDs, identical duplicate acknowledgement, conflicting duplicate rejection, tick order, JSON snapshot restore, bounded replay, idempotent replay against kernel ledger, malformed sequence atomic rejection and future-tick batch preflight with zero partial mutation.
 - Handover gate run 48576068827 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576068827.
 - Scope: treasury-delta event only; journal not yet in game-save envelope; no cross-domain event consumers or offline domain simulation.
+
+
+### Event journal and replay cursor integrated into atomic save — CI pending — 2026-12-10
+- Save envelope now optionally stores event journal snapshot and replay cursor alongside world, simulation, offline cursor and trusted clock. Validation requires a valid journal and cursor in range [0,last_sequence]; invalid cursor rejects the whole generation.
+- Tests checkpoint after first treasury event, restore journal/cursor/kernel, replay only remaining event, verify full replay is idempotent, and corrupt a newer cursor to recover matching backup generation. CI pending.
