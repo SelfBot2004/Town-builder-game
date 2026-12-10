@@ -7,9 +7,12 @@
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Active working branch: development.
 - development was created from main at 31372814864766dc5057bc3b30452c9f05e9b43a. main has not been modified by this work.
-- Current development HEAD before this handover update: 21c77c07dcb16d3d974849123e3142a6f2e60d70.
+- Current development HEAD before this handover refresh: b8c0061ea9da86f38ec224ab50a8438821cde4f1.
 - Project state: **PLANNED — research and specification only**. No gameplay implementation has started.
-- New research dossier: docs/RESEARCH_FOUNDATION.md (engine/mobile assessment, simulation architecture, spatial model, districts/zoning, settlement merger, historical eras, economy, population, offline progression, performance and first-slice acceptance).
+- Research dossier: docs/RESEARCH_FOUNDATION.md.
+- Development history: docs/DEVELOPMENT_LOG.md.
+- QA/CI evidence: docs/QA_TEST_REGISTER.md.
+- First-slice measurable acceptance criteria and per-system targets: docs/SYSTEM_COMPLETION_MATRIX.md.
 - Provisional research recommendation: prototype Godot first with GDScript, but keep engine and renderer OPEN until an Android export/runtime prototype is measured on the target phone. This is not an approved engine lock.
 - Gameplay source/tests: none created or run.
 - Android build/export/install: not performed.
@@ -17,10 +20,17 @@
 
 ## CI evidence and handover-gate history
 
-- Run 48553377906 (run 15), on main commit 31372814864766dc5057bc3b30452c9f05e9b43a, **FAILED**. The actual job log shows the Git diff-tree command returned no changed paths for that pushed commit, and the gate then reported: Required checkpoint file was not updated: docs/AI_HANDOVER.md. The commit did not update the handover; this is a valid enforcement failure, not evidence that the gate is broken. Do not weaken the rule to hide it.
-- Run 48554209472 (run 17), on development commit 21c77c07dcb16d3d974849123e3142a6f2e60d70, **FAILED** for the same policy reason: the research-file commit did not include an AI_HANDOVER.md update. The research file itself was committed successfully. This is recorded so the next agent does not mistake it for a research or runtime test failure.
-- The next checkpoint commit must update the handover and the applicable development/QA/matrix records. Inspect its exact run and job log; do not claim success until observed.
-- No gameplay build, simulation test, automated test suite or device test exists.
+The gate is intentionally strict: each pushed commit must update docs/AI_HANDOVER.md. The documentation API available during this session could only create/update one file per commit, so several documentation-only commits were made separately and correctly failed this per-commit rule. The failures are preserved rather than hidden or bypassed.
+
+- Run 48553377906 (run 15), main commit 31372814864766dc5057bc3b30452c9f05e9b43a: **FAIL**. Actual job log: docs/AI_HANDOVER.md was not updated in that commit.
+- Run 48554209472 (run 17), development commit 21c77c07dcb16d3d974849123e3142a6f2e60d70: **FAIL**. Research-file-only commit; no handover update.
+- Run 48554320868 (run 18), development commit 4164f0685e282541bc665448e77eb6336ef74c64: **PASS**. The handover-only checkpoint commit passed the gate.
+- Run 48554352792 (run 19), development commit ce8ec18065cc3fbb4a9278bd1c5911930760efef: **FAIL**. Actual log: DEVELOPMENT_LOG.md changed without AI_HANDOVER.md.
+- Run 48554385851 (run 20), development commit b8e84b16f14e6d2d773fd8da8d4d11c1f884c53c: **FAIL**. Actual log: QA_TEST_REGISTER.md changed without AI_HANDOVER.md.
+- Run 48554431564 (run 21), development commit 8e7a9f78ba61f6990eb6f14ea092f6afbf2a8ba3: **FAIL**. Actual log: SYSTEM_COMPLETION_MATRIX.md changed without AI_HANDOVER.md.
+- The current QA-register commit is b8c0061ea9da86f38ec224ab50a8438821cde4f1. Its workflow run lookup returned no run at the time of this handover refresh; re-check it. Do not infer a pass.
+- This handover refresh is the next checkpoint commit. Inspect its exact Actions run and log before claiming the gate passes.
+- Do not weaken the gate to conceal the staged documentation commits. Future repository changes must be prepared as a single multi-file commit containing the handover and applicable logs/matrix. If the connected GitHub tooling cannot create a multi-file commit, use an approved workflow that can; do not knowingly push one-file documentation commits that violate the gate.
 
 ## Product direction — preserve
 
@@ -32,59 +42,45 @@ Android-first; keep the Galaxy A15 5G / 4 GB RAM class in mind. Exact engine, re
 
 ## Research conclusions now documented
 
-See docs/RESEARCH_FOUNDATION.md for the full dossier and sources. The leading provisional direction is:
-- simulation-first separation of authoritative domain state, spatial data, presentation, UI and persistence;
-- hybrid spatial representation: streamed terrain chunks, coarse environmental/suitability cells, irregular persistent parcels, explicit network graphs and geographic district geometry;
-- bounded deterministic/scheduled simulation with event-driven urgent changes and aggregated distant/offline simulation;
-- rule/utility-scored autonomous leaders with strict authority, budgets, audit logs and escalation;
-- historical eras as overlapping technology/architecture layers, with old buildings retained, adapted, repurposed or protected rather than automatically replaced;
-- a small first slice proving construction, economy, population, one district, bounded autonomy, persistence and offline return reporting.
+docs/RESEARCH_FOUNDATION.md contains:
+- engine and Android platform assessment (Godot, Unity and Bevy);
+- simulation-first separation, domain ownership, ECS trade-offs, event/command flow and leader autonomy;
+- hybrid spatial model (terrain chunks, coarse spatial fields, irregular parcels, network graphs and district geometry);
+- district/zoning separation, physical settlement merger and external gateways;
+- historical eras from early settlement through medieval, Georgian/early modern, industrial, Victorian/Edwardian, interwar, post-war, late 20th century, contemporary and optional future;
+- building lifecycle, heritage and regional material variation;
+- economy, construction, population, mobility, offline progression, persistence and mobile performance;
+- proposed first vertical slice, acceptance criteria and research references.
 
-The research references include Godot/Bevy documentation, peer-reviewed urban cellular-automata/agent-based modelling, and Historic England guidance on townscape, medieval plots, industrial mills, Victorian terraces, local materials and post-war planning. External sources support principles, not untested claims about target-device performance.
+Key provisional conclusions:
+- prototype Godot/GDScript first, but do not lock the engine/renderer before target-device export/runtime measurements;
+- use a hybrid spatial representation, not one universal grid or one polygon model;
+- separate authoritative simulation from rendering and UI;
+- use bounded, explainable rule/utility-scored leaders rather than opaque unconstrained agents;
+- treat eras as overlapping architecture/technology layers, retaining and adapting historic buildings;
+- prove one small interconnected slice before implementing the full catalogue.
 
-## Files and records
-
-Initial specification:
-- docs/MASTER_GAME_DESIGN.md
-- docs/BUILDING_CATALOGUE.md
-- docs/TECHNICAL_ARCHITECTURE.md
-- docs/DEVELOPMENT_ROADMAP.md
-- docs/RISKS_AND_QA.md
-- docs/DECISIONS_AND_OPEN_QUESTIONS.md
-
-AI handover system:
-- AGENTS.md
-- docs/AI_HANDOVER.md
-- docs/AI_INSTRUCTIONS.md
-- docs/DEVELOPMENT_LOG.md
-- docs/QA_TEST_REGISTER.md
-- docs/SYSTEM_COMPLETION_MATRIX.md
-- docs/ISSUE_REGISTER.md
-- .github/workflows/handover-gate.yml
-- .github/pull_request_template.md
-
-New:
-- docs/RESEARCH_FOUNDATION.md
+The sources include official Godot and Bevy documentation, peer-reviewed urban cellular-automata/agent-based modelling, and Historic England material on townscape, medieval plots, industrial mills, Victorian terraces, regional building materials and post-war planning. Sources support general principles; they do not prove target-device performance or gameplay balance.
 
 ## Verified versus unverified
 
-**Verified:** development branch created; research foundation file committed at 21c77c07dcb16d3d974849123e3142a6f2e60d70; relevant initial design/architecture/decision documents inspected; open issues and PR search returned none; the latest known handover gate failure was inspected from the actual job log.
+**Verified:** development branch created from main; research file committed; research conclusions and first-slice acceptance criteria documented; development log and QA register updated; CI failure logs for runs 15, 17, 19, 20 and 21 inspected; run 18 passed.
 
-**Not verified:** no engine prototype, Android export, runtime performance, simulation, automated gameplay tests or device tests. The current research recommendation is not a final engine decision. The research file has not yet been independently peer-reviewed in full.
+**Not verified:** no engine prototype, Android export, runtime performance, gameplay simulation, automated gameplay test, save/load test or physical-device test. The engine recommendation remains provisional. No gameplay subsystem is IMPLEMENTED.
 
 ## Issues and blockers
 
-- No GitHub issues currently exist; open issue search returned none.
-- Phase 0 remains active. Engine/renderer, exact world and parcel representation, district disconnected-area policy, simulation time/offline cap, save model, era unlock pacing and numeric performance budgets remain open.
-- The handover failures are recorded CI outcomes caused by commits that did not update the required handover. They are not gameplay defects and should not be converted into a fake implementation issue.
+- Open issue search returned none; no material defect has been established that requires a new GitHub issue.
+- Phase 0 remains active. Engine/renderer, exact world/parcel geometry, district disconnected-area policy, simulation time/offline cap, save model, era unlock pacing and numeric performance budgets remain open.
+- The CI failures are handover-policy outcomes from one-file commits, not gameplay defects. Future changes must use a multi-file commit with handover/log/QA/matrix updates together.
 
 ## Exact next actions
 
-1. Update docs/DEVELOPMENT_LOG.md, docs/QA_TEST_REGISTER.md and docs/SYSTEM_COMPLETION_MATRIX.md to record the research work, branch creation, actual CI failures and measurable first-slice acceptance criteria. Keep all subsystem statuses PLANNED.
-2. Refresh this handover with the resulting exact development HEAD and record the final checkpoint.
-3. Inspect the newest AI Handover Gate run and its job log on the final checkpoint commit. Record PASS/FAIL accurately.
-4. Continue Phase 0 by turning the research recommendations into explicit decision proposals and prototype acceptance criteria. Do not start gameplay implementation until the engine/world/save/district/time decisions required by the slice are resolved.
-5. Create issues only for material, evidence-backed blockers; no duplicate or speculative issues.
+1. Inspect the workflow run for commit b8c0061ea9da86f38ec224ab50a8438821cde4f and the run for this handover refresh; record exact status and logs.
+2. Confirm all updated files on development and verify main remains unchanged.
+3. Convert the research recommendations into explicit Phase 0 decision proposals: engine/renderer prototype plan; coordinate/chunk/parcel model; district geometry; simulation clock/offline cap; persistence; era unlock rules; first-slice content.
+4. Do not start gameplay implementation until the first-slice decisions and dependencies are sufficiently resolved.
+5. Create issues only for material, evidence-backed blockers; avoid speculative issues and duplicates.
 
 ## Required checkpoint behaviour
 
