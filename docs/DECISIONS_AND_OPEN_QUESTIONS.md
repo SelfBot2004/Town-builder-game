@@ -1,112 +1,43 @@
 # Decisions and Open Questions
 
-This document separates confirmed requirements from choices that must not be silently assumed.
+**Authority:** `PRODUCT_DECISIONS_BASELINE.md` is the source of truth for settled product decisions. `MASTER_REQUIREMENTS_BACKLOG.md` is the source of truth for scope, priority, dependencies and acceptance. This file is only an index of decisions that remain open; it must not restate settled decisions as unresolved.
 
-## 1. Confirmed decisions
+## Settled decisions
 
-| Topic | Decision |
-|---|---|
-| Genre | Persistent idle town/city builder and regional simulation |
-| Main world | One persistent, expandable world |
-| Scale | Larger than a tiny town map, controlled rather than endless/empty |
-| Neighbouring settlements | Included; develop independently |
-| Settlement merger | Only when continuous built-up areas physically connect; roads alone do not count |
-| External movement | Highways and potentially railways connect to outside gateways; travellers enter and leave |
-| Offline progress | Town develops while app is closed |
-| Grind | Avoid excessive grind and arbitrary waiting |
-| Player role | Overall authority; strategic control and intervention |
-| Autonomy | Highly independent leaders manage most routine operations |
-| Districts | Core feature with geographical boundaries and dedicated selector/editor |
-| District actions | Create, name, paint/draw, expand, shrink, merge, split, retype, assign administrators, set policies and inspect statistics |
-| District/zoning | Administrative districts and land-use zoning are separate |
-| Building content | Broad catalogue across residential, commercial, industrial, agricultural, civic, education, healthcare, emergency, utility, transport, leisure, cultural, public-space, construction and landmark categories |
-| History | Multiple eras; historic buildings can remain and be restored |
-| Platform | Android-first; modest memory and processing budgets |
-| First implementation | Small interconnected vertical slice, then expand |
-| Multiplayer | Not currently in scope |
-| Project state | Planning/specification only; implementation has not started |
+Refer to [Product Decisions Baseline](PRODUCT_DECISIONS_BASELINE.md). In summary: one persistent expandable regional world; autonomous but bounded leadership; player as ultimate authority; parcel-based administrative districts separate from zoning; aggregate households/workforce; causal ledgers and construction; physical settlement merger only through continuous built-up land; historical layers that preserve existing buildings; meaningful bounded offline progress; Android-first; no mandatory ads/energy timers; no multiplayer in current scope.
 
-## 2. Open design decisions
+## Technical decisions awaiting evidence
 
-### World and geography
-- Exact world representation and map projection for the desired visual style and district geometry.
-- World dimensions and expansion limits as presented to the player.
-- Terrain chunk generation and seamless borders.
-- Exact threshold for continuous built-up areas and settlement merger.
-- Whether a district can contain disconnected areas or each disconnected area must be separate.
-- Which geographical features can guide district boundaries.
+These are not to be resolved by guesswork. Each must be closed by the corresponding Phase 0 prototype or measured evidence:
 
-### Historical progression
-- Era unlocks by time, population, economy, research, milestones or a combination?
-- Can the player delay or specialise historical development?
-- How do old technologies/buildings remain viable?
-- Formal research mechanic or unlocks through economic/social milestones?
-
-### Economy and land
-- Currency and price scale.
-- Initial tax types/rates and player controls.
-- Land values, ownership, rent and purchase calculations.
-- Local versus imported/exported trade balance.
-- Borrowing/debt rules that avoid unlimited credit and unrecoverable insolvency.
-- Individual business accounting versus sector aggregates.
-
-### Governance
-- Leader recruitment and selection.
-- Number of departments at each settlement size.
-- Projects requiring player approval and thresholds.
-- Fair measures of competence/performance.
-- Succession when a leader leaves.
-- Whether administrators can manage multiple districts.
-- Handling conflict between player policy and local administrator priorities.
-
-### Time and offline simulation
-- In-game time scale relative to real time.
-- Maximum offline catch-up interval.
-- Which systems can be analytically approximated versus stepped.
-- Handling clock changes and very long absences.
-- Automatic save/checkpoint frequency.
-
-### Content and scope
-- Eras and building families included in first release.
-- Building unlock rules.
-- Launch-critical transport modes.
-- Whether airports, ports, tourism, politics/elections, public opinion, newspapers and property markets are launch or later features.
-- Required level of individual citizen detail.
-- Default disaster settings.
-
-### Technology and presentation
-- Engine and renderer for Android performance, streaming and phone-first development.
-- Isometric 2D, 2.5D or full 3D presentation.
-- Actual frame-time, memory, asset and simulation budgets after profiling.
-- Asset formats and licence standards.
-- Final UI navigation model for a complex phone simulation.
-
-## 3. Recommended decision order
-1. Engine and Android prototype feasibility.
-2. World coordinates, terrain/chunk model and parcel geometry.
-3. Stable entity IDs, persistence and simulation time.
-4. District geometry and zoning representation.
-5. Construction, economy and infrastructure data contracts.
-6. Population and governance update cadence.
-7. Offline catch-up rules and save recovery.
-8. Art direction, asset pipeline and era unlock model.
-9. Detailed balance, content scope and optional advanced systems.
-
-Do not lock numeric performance budgets, world dimensions, economic prices or time scales until a prototype or simulation model provides evidence.
-
-## 4. Provisional specification defaults (not engine locks)
-| Topic | Default | Still open |
+| Decision | Current provisional direction | Evidence required |
 |---|---|---|
-| Geography | World coordinates + streamed terrain chunks + persistent parcels + explicit network graphs + district-to-parcel membership | Projection, units, chunk dimensions, parcel tessellation |
-| Districts | Whole-parcel assignment by default; explicit parcel split transaction | Geometry algorithm, multipart UX |
-| Settlement | Separate identity, built-up footprint, jurisdiction and service catchments | Continuity threshold/width/duration |
-| Leadership | Deterministic utility scoring, finite project/proposal slots, hard authority constraints | Numeric weights/thresholds |
-| Economy | Separate ledgers, unique transaction IDs, inventory reservations, limited imports | Currency, rates, price curves |
-| Time | Shared deterministic online/offline phase order | Time scale and maximum catch-up |
-| Persistence | Versioned schema, staged atomic save, backups, resumable cursor | Storage format/checkpoint interval |
-| Eras | Overlapping capability/style layers; no forced conversion | Trigger weighting and calendar |
-| First slice | One settlement, one district/admin, one executive, aggregate household/labour, one material chain and utility | Content counts and workload |
-| UI | Map-first phone interface, contextual inspectors and grouped reports | Visual style/navigation detail |
+| Engine and renderer | Godot is the first prototype candidate; not selected | Reproducible Android export, runtime, rendering and memory comparison |
+| World coordinates and chunks | Stable world coordinates with streamed terrain chunks | Border continuity, persistence and large-coordinate tests |
+| Parcel geometry | Persistent parcel entities with stable IDs | Split/merge, ownership, access and save/reload tests |
+| District geometry | Whole-parcel assignment by default | Touch-friendly editing, polygon validity and parcel-reference tests |
+| Settlement merger | Continuous developed footprint; road alone is insufficient | Measurable continuity rule tested on realistic growth patterns |
+| Simulation clock | Deterministic fixed logical ticks | Replay determinism and frame-rate independence |
+| Offline catch-up | Bounded, resumable and transaction-safe | Long-absence, interruption, clock anomaly and parity tests |
+| Save format | Versioned staged/atomic save with backups | Corruption, interrupted write and migration recovery |
+| Android budgets | No numeric budget assumed yet | Measured CPU/GPU, frame time, RAM, thermals, storage and battery on target device |
+| Starting era and era transitions | Layered eras; no forced conversion | Content prototype and progression/balance review |
 
-## 5. Decisions requiring prototype or user approval
-Engine/renderer and visual representation; coordinate units/chunk size/parcel geometry/map bounds; district geometry/multipart policy; exact urban continuity rule; time scale/catch-up cap/aggregation limits; save format/atomic commit/backup retention; measured A15 performance budgets; era triggers/starting era; first-slice asset scope. Defaults are guidance, not silently approved numeric choices.
+## Later product decisions — not Phase 0 blockers
+
+- Final game title, visual identity and setting flavour.
+- Exact launch catalogue size and regional architectural packs.
+- Final monetisation and distribution model, while preserving the no-mandatory-ads/no-energy-wall product rule.
+- Optional cloud backup/sync and analytics policy; core play must remain offline-capable.
+- Exact disaster defaults, politics/elections and optional late-game systems.
+
+These decisions must be made before the relevant release or feature gate, not used to delay the technical proof.
+
+## Decision process
+
+1. State the decision and affected requirement IDs.
+2. Record viable options and the costs/risks of each.
+3. Define a reproducible prototype or evidence source.
+4. Record the selected option, rejected alternatives and migration consequences.
+5. Update the baseline, architecture, backlog and issue only where they are affected.
+6. Do not mark a decision resolved merely because a preference or recommendation was written down.

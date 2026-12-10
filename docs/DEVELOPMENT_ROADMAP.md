@@ -1,86 +1,59 @@
 # Development Roadmap
 
-**Current state: PLANNED.** Design/specification only; no implementation or tests have been claimed.
+**Current state: PLANNED.** This roadmap is a readable delivery sequence. The canonical requirements, dependencies and acceptance criteria live in [MASTER_REQUIREMENTS_BACKLOG.md](MASTER_REQUIREMENTS_BACKLOG.md); settled product defaults live in [PRODUCT_DECISIONS_BASELINE.md](PRODUCT_DECISIONS_BASELINE.md).
 
-Every feature follows:
-**PLANNED → IN DEVELOPMENT → IMPLEMENTED → AUTOMATED TESTED → DEVICE TESTED → RELEASED**
+Every feature follows the statuses defined in [AI_INSTRUCTIONS.md](AI_INSTRUCTIONS.md): PLANNED → IN PROGRESS → IMPLEMENTED → AUTOMATED TESTED → DEVICE TESTED → RELEASED. A design document or passing documentation workflow does not promote a gameplay feature.
 
-“Implemented” means code exists, not that it is reliable or complete.
+## Phase 0 — technical proof (P0)
 
-## Phase 0 — Specification and technical decisions
-Finalise system responsibilities/data ownership; world representation and engine; simulation time, offline catch-up and persistence; district geometry, settlement merging and governance authority; performance budgets through a minimal device prototype; feature register, dependencies, risks and acceptance criteria.
+**Backlog:** FND-001–FND-015. **Active blocker:** [GitHub issue #1](https://github.com/SelfBot2004/Town-builder-game/issues/1).
 
-**Exit:** no unresolved architecture question that invalidates the first vertical slice; requirements trace to tests.
+1. Compare engine/renderer options with a reproducible Android prototype.
+2. Prove Android export, installation, launch, pause and resume.
+3. Prove stable world coordinates, chunk borders, parcel identity and explicit network graphs.
+4. Prove deterministic ticks, stable IDs, idempotent commands/events and headless replay.
+5. Prove versioned save/load, backups, interruption recovery and resumable offline catch-up.
+6. Measure performance, memory, thermals, storage and battery on the actual target device.
+7. Record the decision, rejected alternatives, evidence and migration risks.
 
-## Phase 1 — Technical foundation
-Android project/export pipeline; world/time controller and deterministic tick; versioned persistence, atomic save and backup; stable IDs, event/command layer and diagnostics; basic camera, selection and debug overlays.
+**Exit:** issue #1 acceptance criteria are met with reproducible evidence. Do not begin broad gameplay implementation before this gate.
 
-**Exit:** target-device launch, create/save/load world, interrupted-save tests pass, stable simulation ticks.
+## Phase 1 — first playable town (P1)
 
-## Phase 2 — Terrain, parcels and settlements
-Persistent terrain chunks and natural features; parcels/land ownership; main settlement plus one neighbour; controlled expansion; settlement identity and basic urban footprint tracking.
+**Backlog:** WRL-001–003, LAN-001–002, ECO-001–005, POP-001–003, BLD-001–003, CNS-001–002, RDS-001, UTL-001, GOV-001, DST-001, UI-001–002, OFF-001 and QA-001.
 
-**Exit:** expand/unload/reload without losing or changing existing content.
+Build one persistent settlement and nearby expansion area; one external road gateway; a small terrain/parcel/road model; homes, shops, a farm, a workshop, civic and basic service buildings; one material chain plus priced imports; aggregate households and workforce; one capacity-limited utility; one editable district and administrator; one executive with finite authority; basic dashboards; safe save/load and bounded offline progress.
 
-## Phase 3 — Roads, construction and buildings
-Road graph/access; initial catalogue and placement; acquisition/zoning validation; projects with labour, materials, funding and blockers; basic lifecycle and variants.
+**Exit:** the town can grow through real demand, finance, labour, materials, construction and infrastructure. Leaders perform bounded routine work; the player can inspect and intervene. The same save remains coherent after offline progress and recovery tests.
 
-**Exit:** valid projects complete; invalid projects explain blockers; no overlap or resource duplication.
+## Phase 2 — full town systems (P2)
 
-## Phase 4 — Economy, materials and utilities
-Treasury, taxes, operating costs and budgets; business production/consumption and trade; construction materials/delivery; electricity, water, sewage and waste; maintenance, shortages and outages.
+**Backlog:** Phase 2 requirements in the master backlog.
 
-**Exit:** functioning supply chain and utility network with visible constraints and recovery.
+Expand production and markets, housing/property, education/healthcare/services, contractor logistics, the full building catalogue, distinct utility networks, road hierarchy/traffic, departments, leader development, district editing/policies, environment and emergency response.
 
-## Phase 5 — Population and services
-Households, housing demand, jobs and migration; age/income/employment aggregates; education, healthcare and basic service coverage; response to affordability, jobs and quality of life.
+**Exit:** each subsystem meets its own acceptance criteria and passes integration/regression tests; performance remains within measured device budgets.
 
-**Exit:** growth and decline emerge from conditions; no automatic population inflation.
+## Phase 3 — regional and historical systems (P2)
 
-## Phase 6 — Districts and zoning
-District Mode and boundary editing; names, types, budgets, statistics and overlays; separate administration/zoning; administrators and policy hierarchy; merge/split/expand/shrink operations.
+**Backlog:** Phase 3 requirements in the master backlog.
 
-**Exit:** boundary changes preserve buildings, history and parcel invariants.
+Add independently governed neighbouring settlements, regional commuting/trade/service agreements, organic physical merger with identity preservation, rural villages, historical/architectural eras, heritage, public transport, regional rail/tram/logistics and optional tourism.
 
-## Phase 7 — Autonomous governance
-Department leaders and district administrators; competence, priorities, budgets and authority; proposal/evaluation/execution/report cycle; conflict arbitration, duplicate prevention and decision log; player intervention.
+**Exit:** cross-settlement systems preserve identity, ownership, capacity, ledgers and save integrity under long-run and offline tests.
 
-**Exit:** town runs for a long simulation period without constant input, authority violations or deadlocks.
+## Phase 4 — optional depth (P3)
 
-## Phase 8 — Transport and regional connections
-Near/far traffic LOD; external highway gateways and traveller flows; freight/logistics; public transport; rail/tram as staged additions; congestion detection and route alternatives.
+**Backlog:** Phase 4 requirements in the master backlog.
 
-**Exit:** travellers use valid gateways; no systemic route concentration or deadlock.
+Consider elections/public opinion, local media, industrial relations, grants/insurance/contracts, advanced regeneration/property markets, major disasters, universities and specialist landmarks only when they improve the game without destabilising the core or exceeding device budgets.
 
-## Phase 9 — History, building evolution and settlement merger
-Historical eras; renovation, restoration, repurposing and heritage; organic growth and physical settlement merging; preserve names, landmarks and historic centres.
+**Exit:** each optional system has a clear player benefit, cost, scope, test plan and safe opt-out where appropriate.
 
-**Exit:** era transitions preserve valid historic structures; merger requires physical urban continuity.
+## Delivery gates
 
-## Phase 10 — Environment and emergencies
-Pollution, weather, flood risk and green space; emergency incidents and response; disaster controls including peaceful sandbox; environmental effects on desirability/economy.
+The backlog defines G0–G8. No gate passes by documentation alone. G1 is the current blocker; G2–G6 establish the first playable town and offline proof; G7 covers regional/history; G8 is release-candidate acceptance.
 
-**Exit:** incidents are detectable, bounded, explainable and recoverable.
+## First playable exclusions
 
-## Phase 11 — Idle/offline progression and balance
-Full supported offline catch-up; long absence/clock-change handling; economic/population balancing; return report; save migration and recovery tests.
-
-**Exit:** extended offline tests are coherent and bounded, with no corruption, runaway growth or permanent insolvency.
-
-## Phase 12 — Optimisation, content and release
-Expand catalogue/assets; searchable encyclopedia; device performance, thermal and memory optimisation; accessibility, UI, tutorial and settings; release packaging and diagnostics.
-
-**Exit:** release candidate passes automated, integration, long-duration and physical-device tests.
-
-## First playable vertical slice
-
-Start with one small persistent settlement and limited region; terrain, parcels, roads and modest building set; construction using money, labour and materials; basic economy and household model; small utility network; one autonomous town leader and one district administrator; one editable district; basic offline progress and safe save/load.
-
-The slice must prove the central promise: the player guides the town, leaves the app, returns later and finds a coherent town that continued to operate.
-
-## 14. Corrected first-slice sequencing (supersedes conflicting phase descriptions above)
-The vertical slice is cross-cutting, not a requirement to complete all later systems. Before playable work, define stable IDs/idempotent commands, world/chunk persistence, parcel assignment, deterministic tick order, ledger/inventory reservation, project transaction, basic access/one utility, one district/admin, one executive with finite mandate, bounded resumable offline catch-up and UI for blockers/decisions/return report.
-
-Build order: (A) engine/render/export feasibility spike; (B) headless domain prototype for clock, IDs, ledgers, inventory, parcels, projects, ticks and save/load; (C) rendered settlement with terrain/chunks/roads; (D) construction, one material chain, import fallback and labour aggregate; (E) household/service response and one utility; (F) one district/admin and one executive with audit; (G) offline catch-up, return report and fault injection; (H) target-device profiling.
-
-Included: one settlement, nearby expansion area, one external road gateway, limited residential/commercial/civic/agricultural content, one material chain plus imports, aggregate households/workforce, one utility, one district/admin, one executive, dashboards and bounded offline progress. Excluded: actual merger/multiple settlements, full departments, elections, compulsory purchase, individual citizen agents, full property speculation, rail/tram/airports/ports, all eras, major disasters and regional traffic simulation. Governance/district contracts are simplified but real. VS-01 to VS-10 remain exit criteria.
+Second settlement and merger; full department hierarchy; individual agent for every citizen; full property speculation; elections; rail/tram/ports/airports; full era progression; major disasters; tourism; multiplayer; mandatory online services; forced ads or energy timers. These are later or excluded scope, not hidden dependencies of the first playable.

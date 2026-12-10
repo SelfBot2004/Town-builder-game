@@ -172,3 +172,19 @@ For each actual check append:
 - Run 48558152058 (run 38), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48558152058.
 - Result: PASS.
 - Evidence: AI Handover Gate completed successfully for the QA evidence checkpoint. This validates checkpoint policy only.
+
+
+## 2026-12-10 — Full repository audit baseline
+
+- Check type: repository inventory and documentation consistency review.
+- Branch/commit inspected: development / df3b7addd79066585fa81b235549eacfb0cd413f.
+- Result: REVIEW COMPLETED; findings recorded in docs/REPOSITORY_AUDIT.md.
+- Scope: all 20 tracked files, recursive tree, branches, issue/PR state, compare main...development, current workflow and all project documentation.
+- Findings: no gameplay source/project/tests/build pipeline; development was 23 commits ahead of main; no open PR; documentation link/roadmap/decision-index/matrix-reference defects found.
+- Branch protection: branch listing reported both branches unprotected; detailed protection endpoint was inaccessible to this integration, so required checks were not verified.
+- Gameplay tests, Android build/export/install, save/load, offline simulation and device profiling: NOT RUN.
+
+- Check type: GitHub Actions / AI Handover and Documentation Gate.
+- Branch/commit: development / pending audit checkpoint commit.
+- Workflow result: PENDING.
+- New checks: each commit in a push/PR must update the handover; source/asset changes require development log, QA register and system matrix; Markdown local links must resolve; backlog IDs must be unique; matrix references must exist in backlog.

@@ -37,3 +37,18 @@ Chronological project record. Append new entries; do not erase historical outcom
 - Updated GitHub issue #1 with the concrete FND-001–FND-015 technical proof tasks and measurable acceptance criteria in commit e97fb50f84137d00d22c382774fd425c457ef868. Its workflow result was not returned by the commit-run query at time of recording.
 - Aligned this log and system matrix with the canonical requirement phases. No gameplay source or tests were created.
 - Manual documentation review only. Markdown/link lint, gameplay tests, Android build/export/install, save/load, offline simulation and device profiling NOT RUN.
+
+
+## 2026-12-10 — Full repository audit and documentation/CI hardening
+
+- Audited all 20 tracked files on `development`, repository tree, branches, issue/PR state, commit comparison and workflow history.
+- Confirmed there is no gameplay source, engine project, asset payload, test harness, Android build pipeline or release workflow. Project remains PLANNED/specification only.
+- Confirmed `development` was 23 commits ahead of `main` at audit start; main remains intentionally untouched and no PR is open.
+- Found relative Markdown links in the issue register and system matrix that omitted the `docs/` path; corrected them.
+- Found roadmap phase ordering inconsistent with the canonical backlog; rewrote roadmap as a direct mapping to backlog phases and gates.
+- Found the decisions index still describing settled product choices as open; rewrote it to defer to the product baseline and list only evidence-dependent decisions.
+- Removed an undefined LAN-003 reference from the system matrix.
+- Hardened the workflow to check every commit in PRs and pushes, cover additional future source/asset extensions, and validate local Markdown links, duplicate requirement IDs and matrix references.
+- Added repository audit findings and branch/licensing policy notes. No engine, source licence, monetisation model or title was invented.
+- Documentation and workflow checks: introduced in this commit; awaiting GitHub Actions result.
+- Gameplay tests, Android build/export/install, save/load, offline simulation and target-device profiling: NOT RUN.

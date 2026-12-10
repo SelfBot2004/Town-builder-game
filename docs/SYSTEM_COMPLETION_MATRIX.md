@@ -84,14 +84,14 @@ Issue #1 tracks remaining prototype/device validation. No system status is promo
 
 ## Canonical requirements alignment — 2026-12-10
 
-See [MASTER_REQUIREMENTS_BACKLOG.md](MASTER_REQUIREMENTS_BACKLOG.md) for all IDs and acceptance criteria, and [PRODUCT_DECISIONS_BASELINE.md](PRODUCT_DECISIONS_BASELINE.md) for settled defaults.
+See [MASTER_REQUIREMENTS_BACKLOG.md](MASTER_REQUIREMENTS_BACKLOG.md) for all IDs and acceptance criteria, [PRODUCT_DECISIONS_BASELINE.md](PRODUCT_DECISIONS_BASELINE.md) for settled defaults, and [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) for repository-level findings.
 
 | Gate | Requirements | Status | Evidence / next action |
 |---|---|---|---|
 | G0 Product contract | Product decision baseline and requirements register | PARTIAL | Written baseline exists; manual consistency review only, no implementation. |
 | G1 Technical proof | FND-001–FND-015; GitHub issue #1 | BLOCKED | Prototype and measured Android evidence absent. Complete issue #1. |
 | G2 Domain kernel | FND-003,FND-009–FND-013,XSYS-001–012 | PLANNED | Headless deterministic tests for IDs, ticks, ledgers, replay, save and recovery. |
-| G3 Spatial playable | FND-004–FND-008,WRL-001–003,LAN-001–003,RDS-001 | PLANNED | Android spatial prototype with persistence/chunk-edge tests. |
+| G3 Spatial playable | FND-004–FND-008,WRL-001–003,LAN-001–002,RDS-001 | PLANNED | Android spatial prototype with persistence/chunk-edge tests. |
 | G4 Economic playable | ECO-001–005,POP-001–003,BLD-001–003,CNS-001–002,UTL-001 | PLANNED | Construction/material/household/utility integration tests. |
 | G5 Governed playable | GOV-001,DST-001,UI-001–002 | PLANNED | Authority tests, district invariants, audit and player intervention. |
 | G6 Offline proof | FND-012,OFF-001,QA-001 | PLANNED | Bounded catch-up, interruption, clock anomaly and device soak tests. |
@@ -99,4 +99,4 @@ See [MASTER_REQUIREMENTS_BACKLOG.md](MASTER_REQUIREMENTS_BACKLOG.md) for all IDs
 | G8 Regional/history | Phase 3 backlog | PLANNED | Multiple settlements, merger, heritage and transport regression tests. |
 | G9 Optional depth | Phase 4 backlog | DEFERRED | Require product benefit/performance review before scheduling. |
 
-No requirement is IMPLEMENTED, AUTOMATED TESTED, DEVICE TESTED or RELEASED by these documentation changes. The only current blocker is Phase 0 technical proof, issue #1.
+Documentation-quality validation is now part of CI: local Markdown targets and requirement references are checked. This validates repository consistency only. No gameplay requirement is IMPLEMENTED, AUTOMATED TESTED, DEVICE TESTED or RELEASED. The only current blocker is Phase 0 technical proof, issue #1.

@@ -16,7 +16,7 @@ Do not rely on saved memory, summaries, previous chats or another agent's claim 
 
 ## Work rules
 
-- Work on `development` or an explicitly approved child branch. Do not push to `main`, merge PRs, delete branches or rewrite history without explicit user approval.
+- Work on `development` or an explicitly approved child branch. `main` remains GitHub's default branch but is intentionally not the active development line; keep it untouched unless the user explicitly authorises a reviewed promotion. Do not change the default branch, push to `main`, merge PRs, delete branches or rewrite history without explicit user approval.
 - Make small, coherent, reviewable commits. Do not bundle unrelated changes.
 - Do not start implementation until Phase 0 decisions and dependencies for the proposed task are sufficiently resolved.
 - Prefer a small, working, testable vertical slice over broad scaffolding.

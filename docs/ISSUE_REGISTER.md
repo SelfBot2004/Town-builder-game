@@ -1,29 +1,32 @@
 # Issue Register
 
-Index of material unresolved work. GitHub issue threads are the full history; this file is the navigable summary. Search existing open and closed issues before creating duplicates.
+This file is the navigable index of material unresolved work. GitHub issue threads hold the full evidence and lifecycle history. Search open and closed issues before creating duplicates.
 
-## Open / planned blockers
+## Current open blockers
 
-No GitHub issues have been created for this repository at the initial baseline.
+- [#1 — Phase 0: prove engine, world geometry, persistence and offline simulation contracts](https://github.com/SelfBot2004/Town-builder-game/issues/1) — **OPEN / BLOCKED**. Requires reproducible Android prototype and measured target-device evidence before engine/architecture lock or broad gameplay implementation.
 
-### Phase 0 design decisions — planned
-- Status: PLANNED; not yet a defect.
-- Required before implementation: engine/renderer selection; world and parcel representation; district geometry; simulation time and offline catch-up; save model; first-slice scope; performance budgets based on prototype evidence.
-- Tracking: [Decisions and Open Questions](DECISIONS_AND_OPEN_QUESTIONS.md), [Development Roadmap](DEVELOPMENT_ROADMAP.md).
+## Repository audit
+
+See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch policy and remaining repository-level decisions.
+
+## Deferred decisions — not active blockers
+
+- Technical choices awaiting evidence are listed in [Decisions and Open Questions](DECISIONS_AND_OPEN_QUESTIONS.md).
+- Product-level choices deliberately deferred until later gates are listed in [Product Decisions Baseline](PRODUCT_DECISIONS_BASELINE.md).
+- Do not create separate issues for every planned backlog row. Use the backlog for planned scope and issues for active blockers/defects.
 
 ## Issue entry template
 
-For each issue record:
-- GitHub issue number and URL:
-- Status: OPEN / BLOCKED / FIXED-UNVERIFIED / RESOLVED:
+- Title / requirement IDs:
 - Affected system:
-- Evidence and exact commit/run:
+- Evidence and exact branch/commit/run:
 - Root cause or explicitly labelled hypotheses:
 - Impact:
+- Reproduction/context:
+- Next concrete actions:
+- Measurable acceptance criteria:
 - Fix commit and changed files:
 - Regression test and exact result:
 - Remaining acceptance criteria:
 - Next action:
-
-## Open GitHub issues
-- [#1 — Phase 0: prove engine, world geometry, persistence and offline simulation contracts](https://github.com/SelfBot2004/Town-builder-game/issues/1) — OPEN. Requires reproducible prototype and measured target-device evidence before architecture lock/full gameplay implementation.

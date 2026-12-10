@@ -1,4 +1,4 @@
-name: AI Handover Gate
+name: AI Handover and Documentation Gate
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   handover-check:
-    name: Require current AI handover
+    name: Require current AI handover and valid documentation
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -21,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Enforce handover and development records
+      - name: Enforce handover and development records for every commit
         shell: bash
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -42,7 +42,7 @@ jobs:
           check_commit() {
             local commit="$1"
             local changed
-            changed="$(git diff-tree --no-commit-id --name-only -r -m "$commit")"
+            changed="$(git diff-tree --root --no-commit-id --name-only -r -m "$commit")"
             echo "Checking commit $commit"
             printf '%s\n' "$changed"
             require_file "$changed" "docs/AI_HANDOVER.md"
@@ -50,7 +50,7 @@ jobs:
             local source_changed=false
             while IFS= read -r file; do
               case "$file" in
-                *.gd|*.cs|*.kt|*.java|*.ts|*.tsx|*.js|*.json|*.tscn|*.tres|*.res|*.png|*.webp|*.jpg|*.jpeg|*.svg|*.glsl|*.shader)
+                *.gd|*.cs|*.kt|*.java|*.py|*.ts|*.tsx|*.js|*.json|*.godot|*.cfg|*.tscn|*.tres|*.res|*.gdshader|*.glsl|*.shader|*.import|*.png|*.webp|*.jpg|*.jpeg|*.svg|*.ogg|*.wav|*.mp3|*.ttf|*.otf|*.glb|*.gltf|*.obj|*.fbx|*.csv|*.xml|*.toml)
                   source_changed=true
                   ;;
               esac
@@ -64,34 +64,85 @@ jobs:
           }
 
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            CHANGED="$(git diff --name-only "$PR_BASE_SHA...$PR_HEAD_SHA")"
-            require_file "$CHANGED" "docs/AI_HANDOVER.md"
-
-            SOURCE_CHANGED=false
-            while IFS= read -r file; do
-              case "$file" in
-                *.gd|*.cs|*.kt|*.java|*.ts|*.tsx|*.js|*.json|*.tscn|*.tres|*.res|*.png|*.webp|*.jpg|*.jpeg|*.svg|*.glsl|*.shader)
-                  SOURCE_CHANGED=true
-                  ;;
-              esac
-            done <<< "$CHANGED"
-
-            if [[ "$SOURCE_CHANGED" == "true" ]]; then
-              require_file "$CHANGED" "docs/DEVELOPMENT_LOG.md"
-              require_file "$CHANGED" "docs/QA_TEST_REGISTER.md"
-              require_file "$CHANGED" "docs/SYSTEM_COMPLETION_MATRIX.md"
-            fi
+            COMMITS="$(git rev-list --reverse "$PR_BASE_SHA..$PR_HEAD_SHA")"
+          elif [[ -z "$PUSH_BEFORE" || "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            COMMITS="$(git rev-list -n 1 "$GITHUB_SHA")"
           else
-            if [[ -z "$PUSH_BEFORE" || "$PUSH_BEFORE" =~ ^0+$ ]]; then
-              COMMITS="$(git rev-list -n 1 "$GITHUB_SHA")"
-            else
-              COMMITS="$(git rev-list "$PUSH_BEFORE..$GITHUB_SHA")"
-            fi
-            if [[ -z "$COMMITS" ]]; then
-              COMMITS="$GITHUB_SHA"
-            fi
-            while IFS= read -r commit; do
-              [[ -z "$commit" ]] && continue
-              check_commit "$commit"
-            done <<< "$COMMITS"
+            COMMITS="$(git rev-list --reverse "$PUSH_BEFORE..$GITHUB_SHA")"
           fi
+
+          if [[ -z "$COMMITS" ]]; then
+            COMMITS="$GITHUB_SHA"
+          fi
+
+          while IFS= read -r commit; do
+            [[ -z "$commit" ]] && continue
+            check_commit "$commit"
+          done <<< "$COMMITS"
+
+      - name: Validate Markdown links and requirement references
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.parse import unquote
+          import re
+          import sys
+
+          root = Path(".").resolve()
+          required = [
+              "AGENTS.md",
+              "README.md",
+              "docs/AI_HANDOVER.md",
+              "docs/AI_INSTRUCTIONS.md",
+              "docs/MASTER_REQUIREMENTS_BACKLOG.md",
+              "docs/PRODUCT_DECISIONS_BASELINE.md",
+              "docs/DEVELOPMENT_LOG.md",
+              "docs/QA_TEST_REGISTER.md",
+              "docs/SYSTEM_COMPLETION_MATRIX.md",
+              "docs/ISSUE_REGISTER.md",
+          ]
+          errors = []
+          for name in required:
+              if not (root / name).is_file():
+                  errors.append(f"Missing required project file: {name}")
+
+          markdown_files = sorted(root.rglob("*.md"))
+          link_pattern = re.compile(r"!?[[^]]*\]\(([^)]+)\)")
+          for md in markdown_files:
+              content = md.read_text(encoding="utf-8")
+              for match in link_pattern.finditer(content):
+                  target = match.group(1).strip()
+                  if target.startswith("<") and ">" in target:
+                      target = target[1:target.index(">")]
+                  if not target or target.startswith("#") or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target):
+                      continue
+                  target = unquote(target.split("#", 1)[0].split("?", 1)[0])
+                  if not target:
+                      continue
+                  resolved = (md.parent / target).resolve()
+                  if not resolved.exists():
+                      errors.append(f"Broken local Markdown link: {md.relative_to(root)} -> {target}")
+
+          backlog_path = root / "docs/MASTER_REQUIREMENTS_BACKLOG.md"
+          matrix_path = root / "docs/SYSTEM_COMPLETION_MATRIX.md"
+          ids = []
+          if backlog_path.is_file() and matrix_path.is_file():
+              backlog = backlog_path.read_text(encoding="utf-8")
+              matrix = matrix_path.read_text(encoding="utf-8")
+              ids = re.findall(r"^\|\s*([A-Z]{2,6}-\d{3})\s*\|", backlog, re.M)
+              duplicates = sorted({item for item in ids if ids.count(item) > 1})
+              if duplicates:
+                  errors.append("Duplicate requirement IDs in backlog: " + ", ".join(duplicates))
+              known = set(ids)
+              referenced = set(re.findall(r"\b([A-Z]{2,6}-\d{3})\b", matrix))
+              unknown = sorted(referenced - known)
+              if unknown:
+                  errors.append("System matrix references undefined backlog IDs: " + ", ".join(unknown))
+
+          if errors:
+              for error in errors:
+                  print(f"::error::{error}")
+              sys.exit(1)
+          print(f"Documentation checks passed: {len(markdown_files)} Markdown files, {len(ids)} requirement IDs.")
+          PY
