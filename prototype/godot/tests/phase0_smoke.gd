@@ -23,10 +23,18 @@ func _run() -> void:
 	world.world_seed = 123456
 
 	_check(world.world_to_chunk(Vector2i(-1, -1)) == Vector2i(-1, -1), "negative coordinates use floor-based chunk mapping")
-	_check(world.world_to_chunk(Vector2i(16, 16)) == Vector2i(1, 1), "positive chunk boundary mapping")
-	var terrain_a := world.terrain_value(Vector2i(31, -18))
-	var terrain_b := world.terrain_value(Vector2i(31, -18))
-	_check(terrain_a == terrain_b, "terrain generation is deterministic")
+	_check(world.world_to_chunk(Vector2i(-16, -16)) == Vector2i(-1, -1), "negative exact chunk boundary maps to owning chunk")
+	_check(world.world_to_chunk(Vector2i(-17, -17)) == Vector2i(-2, -2), "negative coordinate beyond chunk boundary maps correctly")
+	_check(world.world_to_chunk(Vector2i(15, 15)) == Vector2i(0, 0), "positive coordinate before chunk boundary maps correctly")
+	_check(world.world_to_chunk(Vector2i(16, 16)) == Vector2i(1, 1), "positive exact chunk boundary mapping")
+	_check(world.terrain_value(Vector2i(31, -18)) == world.terrain_value(Vector2i(31, -18)), "terrain generation is deterministic")
+	_check(world.terrain_value(Vector2i(-1000000, 999999)) == world.terrain_value(Vector2i(-1000000, 999999)), "large signed coordinates generate deterministically")
+
+	var left_chunk := world.load_chunk(Vector2i(0, 0))
+	var right_chunk := world.load_chunk(Vector2i(1, 0))
+	_check(left_chunk.has(world.stable_cell_id(Vector2i(15, 0))) and right_chunk.has(world.stable_cell_id(Vector2i(16, 0))), "adjacent chunks include their shared world boundary cells")
+	_check(left_chunk[world.stable_cell_id(Vector2i(15, 0))] == world.terrain_value(Vector2i(15, 0)), "left chunk border matches coordinate terrain")
+	_check(right_chunk[world.stable_cell_id(Vector2i(16, 0))] == world.terrain_value(Vector2i(16, 0)), "right chunk border matches coordinate terrain")
 
 	var edited_cell := Vector2i(-1, -1)
 	world.load_chunk(world.world_to_chunk(edited_cell))
@@ -34,32 +42,60 @@ func _run() -> void:
 	world.unload_chunk(world.world_to_chunk(edited_cell))
 	world.load_chunk(world.world_to_chunk(edited_cell))
 	_check(world.get_cell(edited_cell) == 99, "cell edit survives chunk unload and reload")
+	world.set_cell_edit(Vector2i(16, 0), 88)
+	world.unload_chunk(Vector2i(1, 0))
+	_check(world.get_cell(Vector2i(16, 0)) == 88, "edit at a chunk boundary survives cache eviction")
 
 	_check(world.add_parcel("parcel:alpha", [Vector2i(0, 0), Vector2i(1, 0)]), "stable parcel can be created")
 	_check(not world.add_parcel("parcel:alpha", [Vector2i(2, 0)]), "duplicate parcel ID is rejected")
+	_check(not world.add_parcel("", [Vector2i(2, 0)]), "empty parcel ID is rejected")
+	_check(not world.add_parcel("parcel:invalid", []), "empty parcel geometry is rejected")
 	_check(world.add_road_node("node:a", Vector2i(0, 0)), "road node can be created")
 	_check(world.add_road_node("node:b", Vector2i(1, 0)), "second road node can be created")
 	_check(world.add_road_edge("edge:a-b", "node:a", "node:b"), "road graph edge requires valid endpoint nodes")
 	_check(not world.add_road_edge("edge:invalid", "node:a", "node:missing"), "invalid cross-reference is rejected")
+	_check(not world.add_road_edge("edge:self", "node:a", "node:a"), "self-referencing road edge is rejected")
+	_check(not world.add_road_node("node:a", Vector2i(2, 0)), "duplicate road node ID is rejected")
 
 	var restored := WorldModelScript.new()
 	_check(restored.load_data(world.to_dict()), "world schema round-trip loads")
 	_check(restored.get_cell(edited_cell) == 99, "persistent edits survive world serialization")
 	_check(restored.parcels.has("parcel:alpha") and restored.road_edges.has("edge:a-b"), "parcel and road references survive serialization")
 
+	var invalid_roads: Dictionary = world.to_dict()
+	invalid_roads["road_edges"]["edge:dangling"] = {"from": "node:a", "to": "node:missing"}
+	var protected_world := WorldModelScript.new()
+	protected_world.world_seed = 777
+	_check(not protected_world.load_data(invalid_roads), "load rejects dangling road references")
+	_check(protected_world.world_seed == 777 and protected_world.road_edges.is_empty(), "rejected road payload leaves existing world unchanged")
+
+	var invalid_parcels: Dictionary = world.to_dict()
+	invalid_parcels["parcels"]["parcel:broken"] = {"cells": [[1, "not-an-integer"]]}
+	_check(not protected_world.load_data(invalid_parcels), "load rejects malformed parcel cell coordinates")
+	_check(protected_world.world_seed == 777 and protected_world.parcels.is_empty(), "rejected parcel payload leaves existing world unchanged")
+	var invalid_schema: Dictionary = world.to_dict()
+	invalid_schema["schema_version"] = 999
+	_check(not protected_world.load_data(invalid_schema), "load rejects unsupported schema version")
+	var missing_section: Dictionary = world.to_dict()
+	missing_section.erase("road_nodes")
+	_check(not protected_world.load_data(missing_section), "load rejects missing required save sections")
+
 	var sim := SimulationKernelScript.new()
+	_check(not sim.apply_treasury_delta("", 25), "empty command ID is rejected")
 	_check(sim.apply_treasury_delta("command:seed-grant", 25), "first command is applied")
 	_check(sim.apply_treasury_delta("command:seed-grant", 25), "duplicate command is acknowledged")
 	_check(sim.treasury == 25, "duplicate command cannot duplicate treasury")
+	sim.apply_treasury_delta("command:second-grant", 10)
+	_check(sim.snapshot().applied_command_ids == ["command:second-grant", "command:seed-grant"], "simulation snapshots sort command IDs deterministically")
 	sim.advance_tick()
 	_check(sim.snapshot().tick_index == 1, "logical tick advances independently of rendering")
 
 	var save_path := "user://phase0_smoke_world.json"
 	var first_data := world.to_dict()
 	_check(SaveStoreScript.save_atomic(save_path, first_data) == OK, "first atomic save succeeds")
-	var second_world := WorldModelScript.new()
-	second_world.world_seed = 999
-	_check(SaveStoreScript.save_atomic(save_path, second_world.to_dict()) == OK, "second save rotates backup")
+	var primary := SaveStoreScript.load_best(save_path)
+	_check(primary.ok and primary.source == "primary", "valid primary save is preferred")
+	_check(SaveStoreScript.save_atomic(save_path, {"schema_version": 1, "world_seed": 999}) == OK, "second save rotates backup")
 	var file := FileAccess.open(save_path, FileAccess.WRITE)
 	if file != null:
 		file.store_string("{broken json")
@@ -70,6 +106,11 @@ func _run() -> void:
 	_check(int(recovered.data.world_seed) == 123456, "backup contains previous committed world")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path + ".tmp"))
+
+	var failed_save_path := "user://phase0_missing_directory/save.json"
+	_check(SaveStoreScript.save_atomic(failed_save_path, first_data) != OK, "save reports failure when destination directory is unavailable")
+	_check(not FileAccess.file_exists(failed_save_path), "failed save does not create a false committed save")
 
 	print("Phase 0 smoke tests: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

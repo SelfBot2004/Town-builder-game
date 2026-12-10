@@ -126,3 +126,14 @@
 - Latest full Godot project-load/headless smoke evidence: run 48562256089 PASS (import, main scene launch, 21 checks / 0 failures) on implementation commit `6434629e534203c322d2c9369ce114c946c91ea0`.
 - Latest device handoff document: `docs/ANDROID_DEVICE_TEST_CHECKLIST.md`. Physical Android editor/import/export/install/performance test remains NOT RUN; it is the immediate blocker requiring the target phone.
 - Issue #1 remains OPEN. `main` and `development` remain untouched by this branch; no PR has been opened or merged.
+
+
+### QA hardening handover — 2026-12-10
+- Branch: `phase0/godot-prototype`. Starting HEAD for this checkpoint: `ba74550f787935b6bfe40ea75cb2ac10aa9da14c`. Main and development remain untouched; no PR opened or merged.
+- Baseline verification refreshed: Godot run 48562256089 attempt 2 PASS on implementation commit `6434629e534203c322d2c9369ce114c946c91ea0`. Exact job logs confirm import/global class registration, headless main scene launch and the original 21 assertions. This run predates the expanded patch.
+- New patch: atomic validation of nested world-save data; stronger chunk/coordinate/parcel/road/command/save regression tests; new bounded world-streaming/simulation stress suite; CI now executes both suites with explicit timeouts.
+- New source/test CI: PENDING at commit preparation. Inspect the exact new run and logs; fix any parser/runtime/assertion failure before status promotion.
+- New files: `prototype/godot/tests/phase0_stress.gd`. Updated: `prototype/godot/scripts/world_model.gd`, `prototype/godot/tests/phase0_smoke.gd`, `.github/workflows/godot-phase0.yml`, and required records.
+- Current limitation: stress workload is deterministic headless CI, not a phone benchmark. No Android APK export/install, target-device pause/resume, renderer comparison or FPS/RAM/thermal/battery evidence exists. Offline catch-up/event journal, polygon parcels, routing, migration and full write-boundary fault injection are not implemented.
+- Issue #1 remains OPEN / BLOCKED. Next exact action: inspect expanded CI logs, correct failures if any, then plan the next small proof slice around save fault injection and deterministic replay. Do not begin broad gameplay or lock the engine.
+- The commit SHA for this checkpoint is assigned by GitHub when the commit is created; refresh this handover immediately with that exact SHA and workflow run evidence.

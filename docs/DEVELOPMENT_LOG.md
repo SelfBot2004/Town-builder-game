@@ -64,3 +64,14 @@
 ### Android target-device handoff prepared
 - Added `docs/ANDROID_DEVICE_TEST_CHECKLIST.md` covering the official Android editor install, project ZIP import, in-editor launch, debug APK export/install, pause/resume, renderer comparison and measurements.
 - The checklist is procedural only. Android editor import, APK export/install and target-device profiling remain NOT RUN.
+
+
+### QA hardening and save-integrity regression work — 2026-12-10
+- Rechecked mandatory instructions, handover, active branch/HEAD, open issue #1, absence of open PRs, source, smoke tests, engine evaluation and Android checklist before changing the prototype.
+- Re-ran baseline Godot workflow 48562256089 (attempt 2): PASS on commit `6434629e534203c322d2c9369ce114c946c91ea0`; inspected job logs confirming editor import, main scene launch and 21/21 original assertions. This was a baseline rerun, not a test of the new patch.
+- Found and fixed a data-integrity hole in `WorldModel.load_data`: complete payload validation now happens before any live state mutation; required sections, integer cell edits, parcel coordinate pairs, road-node coordinate pairs and road-edge references are checked.
+- Expanded `phase0_smoke.gd` with negative boundary, adjacent chunk, large coordinate, malformed save, no-partial-mutation, command-ID and save failure-path assertions.
+- Added `phase0_stress.gd` for a signed 8×8 chunk / 16,384-cell streaming workload, edit persistence after eviction/reload, serialization parity, 10,000 duplicate command deliveries and 100,000 logical ticks.
+- Expanded the pinned Godot CI workflow with bounded timeouts for the stress suite. New patch CI is pending; do not claim it passes until logs are inspected.
+- Files changed in this checkpoint: world model, smoke tests, new stress test, Godot workflow and required QA/development/matrix/issue/handover records.
+- Not done: offline catch-up, event journal, polygon parcel operations, road routing, schema migration, full write/rename-boundary fault injection, Android APK export/install and physical device profiling. These remain separate acceptance tasks; no engine lock or broad gameplay start is authorised by this QA patch.

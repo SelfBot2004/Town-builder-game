@@ -52,3 +52,11 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Android test procedure prepared
 - Added a phone-first test checklist and measurement template. This is preparation only; no Android/device status is promoted. Use the checklist to complete FND-001, FND-002 and FND-014 evidence on the physical phone.
+
+
+### QA hardening checkpoint — 2026-12-10
+- World/save loading now validates all required record sections and their nested parcel, node and edge structures before mutating the live world. Regression assertions cover malformed records, dangling road references and preservation of prior in-memory state after rejection. Expanded-suite CI is PENDING.
+- World coordinates/chunking tests now include negative exact boundaries, large signed coordinates and adjacent chunk border cells. A separate bounded stress suite covers 64 chunks / 16,384 cells, eviction/reload, canonical serialization, 10,000 duplicate command replays and 100,000 logical ticks. This remains headless CI evidence only until the new workflow passes; it is not a mobile performance benchmark.
+- Save/load remains IN PROGRESS: primary preference, backup recovery and failed destination handling are covered, but crash injection at each temp-write/flush/rename boundary and schema migration remain outstanding.
+- Offline progression remains PLANNED / NOT IMPLEMENTED; no catch-up parity, resumable cursor or clock-anomaly acceptance is claimed.
+- Android application foundation and performance remain IN PROGRESS / NOT RUN for APK export, install, pause/resume, renderer comparison and target-device measurements.

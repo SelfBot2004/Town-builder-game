@@ -83,3 +83,14 @@
 ### Android device checklist added
 - Test status: NOT RUN. A reproducible manual procedure and measurement template now exist in `docs/ANDROID_DEVICE_TEST_CHECKLIST.md`.
 - Required evidence still outstanding: editor import, in-editor run, Android APK export, standalone install/launch, pause/resume, renderer comparison, frame-time/memory/thermal/storage/battery observations on the physical target phone.
+
+
+### QA rerun and expanded regression work — 2026-12-10
+- Re-ran the existing full project-load workflow (run 48562256089, attempt 2) on source commit `6434629e534203c322d2c9369ce114c946c91ea0`: PASS. Godot 4.7.2 editor import, main-scene launch and the original 21 assertions passed. This rerun validates the old baseline only; it does not validate the new regression suite below.
+- New source inspection identified a save-validation gap: `WorldModel.load_data` accepted structurally malformed parcel records and road edges with missing endpoints, despite the creation API rejecting invalid road references.
+- Added pre-mutation validation for required save sections, integer cell edits, parcel cell coordinate pairs, road-node coordinate pairs and road-edge endpoint integrity. Invalid payloads must leave the currently loaded world untouched.
+- Expanded `phase0_smoke.gd` to cover signed chunk boundaries, large signed coordinates, adjacent chunk borders, cache eviction edits, invalid IDs/references, malformed save rejection without partial mutation, command-ID validation/order, primary-save preference and failed destination handling.
+- Added `phase0_stress.gd`: 64 chunks / 16,384 cells across negative and positive coordinates, cache eviction/reload with persistent edits, canonical serialization round-trip, 10,000 duplicate command replays and 100,000 logical ticks. This is a bounded headless stress test, not a representative Android performance benchmark or full economic simulation.
+- Updated Godot CI to run import, main scene, expanded domain/persistence suite and bounded stress suite with explicit timeouts and summary-line checks.
+- New expanded suite result: PENDING until GitHub Actions completes and logs are inspected. No new source/test status is promoted yet.
+- Android export/install, device pause/resume, renderer comparison, memory/frame-time/thermal/battery measurements remain NOT RUN. Offline catch-up and event journal remain NOT IMPLEMENTED. Issue #1 stays OPEN.

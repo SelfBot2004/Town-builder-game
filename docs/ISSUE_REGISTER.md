@@ -55,3 +55,10 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Android validation handoff — 2026-12-10
 - Added `docs/ANDROID_DEVICE_TEST_CHECKLIST.md` with exact target-device steps and an evidence template.
 - No Android/device acceptance has been performed. Issue #1 remains OPEN / BLOCKED until the checklist evidence and remaining Phase 0 requirements are completed.
+
+
+### QA hardening update — 2026-12-10
+- Baseline rerun: Godot workflow 48562256089 attempt 2 PASS on `6434629e534203c322d2c9369ce114c946c91ea0`, including project import, main scene and original 21 checks. This is not evidence for the newly expanded tests.
+- A save-validation defect was found during source review: malformed nested parcel data and dangling road edges could pass top-level schema validation. The current patch validates nested data before mutating live state and adds regression coverage for rejection/no partial mutation.
+- Added broader chunk-boundary/persistence/save tests and a bounded 16,384-cell / 100,000-tick headless stress suite. New CI outcome pending.
+- Issue #1 remains OPEN. Android APK export/install and target-device performance, offline catch-up, event journaling, full geometry, graph routing, migration and full save fault injection remain unverified or unimplemented.
