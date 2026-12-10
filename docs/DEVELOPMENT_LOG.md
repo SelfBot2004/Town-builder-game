@@ -59,3 +59,8 @@
 - Godot 4.7.2 run 48562256089 PASS on commit `6434629e534203c322d2c9369ce114c946c91ea0`. Inspected logs confirm: headless editor import completed, global classes registered, main scene launched without script/parser/runtime errors, and all 21 domain smoke checks passed with 0 failures.
 - Handover/documentation gate run 48562256232 PASS on the same commit.
 - The result is desktop/Linux headless CI evidence only. Android export/install, renderer comparison, touch UX, device performance/thermal profiling and offline progression remain unverified.
+
+
+### Android target-device handoff prepared
+- Added `docs/ANDROID_DEVICE_TEST_CHECKLIST.md` covering the official Android editor install, project ZIP import, in-editor launch, debug APK export/install, pause/resume, renderer comparison and measurements.
+- The checklist is procedural only. Android editor import, APK export/install and target-device profiling remain NOT RUN.

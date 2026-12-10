@@ -79,3 +79,7 @@ The current cell-based parcel membership is a harness, not a final geometry deci
 
 **PROVISIONAL:** Godot 4.7.2 + GDScript + Compatibility renderer for the first prototype only.
 **FINAL ENGINE SELECTION:** OPEN / BLOCKED on issue #1 until the same project is exported, installed, launched and measured on the target phone.
+
+
+## Target-device execution procedure
+Use [ANDROID_DEVICE_TEST_CHECKLIST.md](ANDROID_DEVICE_TEST_CHECKLIST.md) for the phone-first import, run, APK export/install, renderer comparison and measurement procedure. The checklist is not evidence of execution. The current CI pass is headless Linux only.

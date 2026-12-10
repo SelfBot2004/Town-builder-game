@@ -50,3 +50,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Latest verified implementation/workflow commit: `6434629e534203c322d2c9369ce114c946c91ea0` on `phase0/godot-prototype`.
 - Godot run 48562256089 PASS: project import, global class registration, main scene headless launch and 21 domain smoke assertions (0 failures). Handover gate run 48562256232 PASS.
 - Issue #1 remains OPEN. Android editor workflow, APK export/install/launch/pause/resume, renderer comparison, target-device profiling, offline catch-up and full spatial/save acceptance are still outstanding.
+
+
+### Android validation handoff — 2026-12-10
+- Added `docs/ANDROID_DEVICE_TEST_CHECKLIST.md` with exact target-device steps and an evidence template.
+- No Android/device acceptance has been performed. Issue #1 remains OPEN / BLOCKED until the checklist evidence and remaining Phase 0 requirements are completed.

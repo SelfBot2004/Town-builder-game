@@ -100,3 +100,11 @@
 - Handover gate on implementation commit 6434629e534203c322d2c9369ce114c946c91ea0: PASS, run 48562256232.
 - Handover gate for current documentation HEAD, run 48562407096: IN PROGRESS at refresh; verify before next checkpoint.
 - No Android export/install/device test has been performed. Issue #1 remains OPEN.
+
+
+### Android device-test handoff prepared
+- Current branch HEAD before this checklist commit: `56edd811705e6ecaff40ca9fb2f136e785fd018c`.
+- Handover gate run 48562481988: PASS on that HEAD.
+- Added `docs/ANDROID_DEVICE_TEST_CHECKLIST.md` with phone-first Godot editor import, in-editor run, Android APK export/install, renderer comparison and a measurement log template. The user must perform the physical-device steps; no device result is claimed.
+- Godot 4.7.2 project import, headless main-scene launch and 21 assertions passed in run 48562256089. This is CI-only evidence.
+- Next action: target-phone test using the checklist. If the Android editor's footprint/memory use is unacceptable, stop and move to a remote build pipeline rather than forcing the phone.

@@ -78,3 +78,8 @@
 - Steps passed: Godot download; headless editor import and global-class registration; main scene launch with no parser/runtime errors; 21 domain assertions, 0 failures. Exact logs inspected.
 - Handover/documentation gate run 48562256232: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562256232.
 - Limitations: Linux CI only. No Android export/install, target-device launch, Compatibility/Mobile renderer comparison, touch interaction, CPU/GPU/RAM/thermal/battery measurements or offline catch-up tests.
+
+
+### Android device checklist added
+- Test status: NOT RUN. A reproducible manual procedure and measurement template now exist in `docs/ANDROID_DEVICE_TEST_CHECKLIST.md`.
+- Required evidence still outstanding: editor import, in-editor run, Android APK export, standalone install/launch, pause/resume, renderer comparison, frame-time/memory/thermal/storage/battery observations on the physical target phone.
