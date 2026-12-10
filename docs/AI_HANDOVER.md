@@ -387,3 +387,12 @@
 - Added `SimulationEventJournal` with sequenced stable-ID events, tick order, duplicate payload checks, snapshot restore and bounded treasury-delta replay. Replay preflights whole batch against kernel tick and command ledger to avoid partial mutation.
 - Tests cover duplicate/conflicting events, ordering, snapshot restore, bounded replay, idempotent replay, malformed sequence atomic rejection and future-tick preflight. CI pending.
 - Journal not yet persisted in save envelope; only treasury event supported. Next: inspect CI then persist journal + replay cursor in same atomic envelope and test restore/replay.
+
+
+### Latest verified event journal checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `2c69a0d50576bd64848fd1a0844b30b999163e3e`.
+- Godot run 48576068933 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576068933. Exact logs inspected: import + main scene; 164/164 domain/persistence; 10/10 stress.
+- Handover gate run 48576068827 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576068827.
+- SimulationEventJournal supports stable sequenced event records, duplicate/conflict validation, tick ordering, JSON snapshots and bounded treasury-delta replay. Replay preflights full batch against kernel tick and command idempotency before applying; repeated replay is safe.
+- Scope: only treasury-delta event; journal not persisted in combined save envelope; no other domain event consumers/offline economic simulation. Trusted clock adapters are tested but not wired into main scene lifecycle.
+- Next exact task: persist journal snapshot and replay cursor in the same atomic envelope, test restart replay, then wire runtime clock/catch-up into main scene. Issue #1 remains OPEN / BLOCKED for Android export/device profiling, full offline domain simulation, parcel/routing, migrations and real power-loss durability.

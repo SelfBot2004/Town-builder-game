@@ -220,3 +220,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Event journal foundation — CI pending — 2026-12-10
 - Added deterministic append-only journal and bounded treasury event replay with duplicate/conflict handling, tick ordering and no-partial-mutation preflight. Await CI. Journal not yet persisted in combined envelope.
+
+
+### Event journal QA passed — 2026-12-10
+- Commit `2c69a0d50576bd64848fd1a0844b30b999163e3e` passed run 48576068933 (164 domain/persistence + 10 stress; import/scene) and gate 48576068827.
+- Issue #1 comment updated. Issue remains OPEN: journal currently treasury-only and not persisted in game-save; offline domain processing, Android/device, migration, spatial/routing and real power-loss durability remain open.

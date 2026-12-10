@@ -270,3 +270,9 @@
 - Added append-only journal records with sequence, event ID, tick, event type and validated payload. Identical event retries are acknowledged; conflicting ID reuse and tick regression are rejected.
 - Implemented bounded treasury-delta replay with whole-batch preflight against kernel tick and idempotency ledger, preventing partial mutation on an unready/future/conflicting batch.
 - Added JSON snapshot restoration and tests for append order, duplicates, conflicts, bounded replay, replay idempotency, malformed sequence atomic rejection and future tick preflight. CI pending. Journal not yet embedded in game-save envelope.
+
+
+### Deterministic event journal foundation verified — 2026-12-10
+- Added append-only sequence journal with stable event IDs, tick ordering, duplicate/conflict handling, validated snapshot restore and bounded treasury-delta replay. Replay preflights full batch against kernel tick and idempotency ledger to prevent partial mutation.
+- Commit `2c69a0d50576bd64848fd1a0844b30b999163e3e` passed run 48576068933: import + scene; 164/164 domain/persistence assertions; 10/10 stress. Handover gate 48576068827 PASS.
+- Updated issue #1. Journal currently supports treasury delta only and is not persisted in game-save envelope. Cross-domain consumers and offline event simulation remain unimplemented.

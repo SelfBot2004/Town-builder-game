@@ -312,3 +312,11 @@
 - Added append-only `SimulationEventJournal` with monotonically sequenced records, stable event IDs, tick ordering, payload validation, identical duplicate acknowledgement and conflicting duplicate rejection.
 - Initial supported event type is treasury delta. Replay preflights a complete bounded batch for tick readiness and command-ledger conflicts before mutating the kernel, then uses the kernel's idempotent command ledger. Cursor sequence is caller-owned and replay is safe to repeat.
 - Tests cover append/order/duplicate semantics, JSON snapshot restore, bounded replay, idempotent full replay, malformed sequence rejection without journal mutation, and future-tick batch rejection without partial treasury mutation. CI pending.
+
+
+### Deterministic treasury event journal passed — 2026-12-10
+- Source/test commit `2c69a0d50576bd64848fd1a0844b30b999163e3e`; Godot run 48576068933 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576068933.
+- Exact logs inspected: import + main scene; domain/persistence suite 164 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Journal tests cover stable sequence/IDs, identical duplicate acknowledgement, conflicting duplicate rejection, tick order, JSON snapshot restore, bounded replay, idempotent replay against kernel ledger, malformed sequence atomic rejection and future-tick batch preflight with zero partial mutation.
+- Handover gate run 48576068827 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576068827.
+- Scope: treasury-delta event only; journal not yet in game-save envelope; no cross-domain event consumers or offline domain simulation.
