@@ -5,6 +5,7 @@ const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
 const SaveStoreScript = preload("res://scripts/save_store.gd")
 const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
+const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
 
 var failures: int = 0
 var checks: int = 0
@@ -168,6 +169,11 @@ func _run() -> void:
 	invalid_clock["carry_milliseconds"] = 1000
 	_check(not restored_clock.load_snapshot(invalid_clock), "trusted clock rejects invalid sub-second carry")
 	_check(restored_clock.trusted_unix_seconds == 1129, "invalid clock snapshot leaves trusted time unchanged")
+	var system_clock := TrustedClockScript.new()
+	var system_plan := system_clock.plan_system_offline_window(60)
+	_check(system_plan.ok, "Godot system wall clock adapter returns a valid offline plan")
+	_check(system_clock.activate_system_session(system_plan, true), "Godot monotonic clock adapter activates a session")
+	_check(system_clock.sample_system_active_elapsed() >= 0, "Godot monotonic clock adapter samples active elapsed time")
 
 	var game_save_path := "user://phase0_game_state.json"
 	for suffix in ["", ".bak", ".tmp"]:
@@ -177,7 +183,7 @@ func _run() -> void:
 	var save_cursor := OfflineCatchUpScript.new()
 	_check(save_cursor.begin(sim, 1000, 1060, 10, 3600), "save cursor starts from current simulation tick")
 	_check(save_cursor.process_batch(sim, 2) == 2, "save cursor advances a partial batch before persistence")
-	_check(SaveStoreScript.save_game_state(game_save_path, world.to_dict(), sim.snapshot(), save_cursor.snapshot()) == OK, "combined world, simulation and offline cursor envelope saves atomically")
+	_check(SaveStoreScript.save_game_state(game_save_path, world.to_dict(), sim.snapshot(), save_cursor.snapshot(), trusted_clock.snapshot()) == OK, "combined world, simulation, cursor and trusted clock envelope saves atomically")
 	var loaded_game := SaveStoreScript.load_game_state(game_save_path)
 	_check(loaded_game.ok and not loaded_game.legacy_world_only, "combined game save loads as current envelope")
 	_check(int(loaded_game.world.world_seed) == 123456, "combined game save restores world data")
@@ -188,6 +194,9 @@ func _run() -> void:
 	_check(loaded_offline_cursor.load_snapshot(loaded_game.offline_catchup), "combined game save restores offline catch-up cursor")
 	_check(loaded_offline_cursor.processed_ticks == 2 and not loaded_offline_cursor.complete, "combined game save preserves partial catch-up progress")
 	_check(loaded_offline_cursor.process_batch(loaded_game_sim, 10) == 4 and loaded_offline_cursor.complete, "restored on-disk cursor resumes remaining catch-up ticks")
+	var loaded_trusted_clock := TrustedClockScript.new()
+	_check(loaded_trusted_clock.load_snapshot(loaded_game.trusted_clock), "combined game save restores trusted clock snapshot")
+	_check(loaded_trusted_clock.trusted_unix_seconds == 1128 and loaded_trusted_clock.carry_milliseconds == 500, "combined game save preserves trusted time and sub-second carry")
 	_check(loaded_game_sim.tick_index == 7 and loaded_offline_cursor.trusted_timestamp == 1060, "resumed disk cursor completes exact target and commits timestamp")
 	_check(loaded_game_sim.apply_treasury_delta("command:seed-grant", 25), "combined game save preserves command replay identity")
 	_check(loaded_game_sim.treasury == 35, "combined save reload cannot reapply an existing command")
@@ -198,14 +207,20 @@ func _run() -> void:
 	var second_offline_cursor := OfflineCatchUpScript.new()
 	_check(second_offline_cursor.begin(second_game_sim, 2000, 2040, 10, 3600), "second generation offline cursor begins")
 	_check(second_offline_cursor.process_batch(second_game_sim, 1) == 1, "second generation offline cursor has partial progress")
-	_check(SaveStoreScript.save_game_state(game_save_path, second_game_world.to_dict(), second_game_sim.snapshot(), second_offline_cursor.snapshot()) == OK, "second combined save rotates a complete world/simulation/cursor envelope")
+	var second_trusted_clock := TrustedClockScript.new()
+	_check(second_trusted_clock.load_snapshot({"schema_version": 1, "trusted_unix_seconds": 2000, "carry_milliseconds": 250}), "second trusted clock generation loads")
+	_check(SaveStoreScript.save_game_state(game_save_path, second_game_world.to_dict(), second_game_sim.snapshot(), second_offline_cursor.snapshot(), second_trusted_clock.snapshot()) == OK, "second combined save rotates a complete world/simulation/cursor/clock envelope")
 	var game_file := FileAccess.open(game_save_path, FileAccess.READ)
 	var broken_game_primary: Variant = {}
 	if game_file != null:
 		broken_game_primary = JSON.parse_string(game_file.get_as_text())
 		game_file.close()
 	if broken_game_primary is Dictionary:
-		broken_game_primary["offline_catchup"]["processed_ticks"] = 999
+		var invalid_cursor_envelope: Dictionary = broken_game_primary.duplicate(true)
+	invalid_cursor_envelope["offline_catchup"]["processed_ticks"] = 999
+	_check(not SaveStoreScript._is_valid_payload(invalid_cursor_envelope), "combined save rejects an invalid offline cursor")
+	broken_game_primary["trusted_clock"]["carry_milliseconds"] = 1000
+	_check(not SaveStoreScript._is_valid_payload(broken_game_primary), "combined save rejects an invalid trusted clock")
 	game_file = FileAccess.open(game_save_path, FileAccess.WRITE)
 	if game_file != null:
 		game_file.store_string(JSON.stringify(broken_game_primary))
@@ -218,6 +233,8 @@ func _run() -> void:
 	_check(backup_sim.load_snapshot(game_backup_recovery.simulation) and backup_sim.treasury == 35 and backup_sim.tick_index == 3, "combined backup restores matching simulation generation")
 	var backup_cursor := OfflineCatchUpScript.new()
 	_check(backup_cursor.load_snapshot(game_backup_recovery.offline_catchup), "combined backup restores matching offline cursor")
+	var backup_clock := TrustedClockScript.new()
+	_check(backup_clock.load_snapshot(game_backup_recovery.trusted_clock) and backup_clock.trusted_unix_seconds == 1128, "combined backup restores matching trusted clock")
 	_check(backup_cursor.process_batch(backup_sim, 10) == 4 and backup_cursor.complete, "backup cursor resumes from the same simulation generation")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(game_save_path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(game_save_path + ".bak"))

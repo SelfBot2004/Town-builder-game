@@ -195,3 +195,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - Clock abstraction passed run 48574002649 on `0f5bf5cd7116a6f5f0bd6b9ee49f1a9b03d7f8b6`: 141 domain/persistence checks, 10 stress checks; import/scene pass. Gate 48574002653 PASS.
 - Tested capped offline wall-time plan, catch-up-before-activation, monotonic active elapsed, sub-second carry, monotonic and wall-clock rollback handling, JSON restore and invalid snapshot rejection.
 - Not yet connected to runtime clock source or saved envelope; offline domain/event processing remains not implemented.
+
+
+### Trusted clock adapter + save envelope integration — implementation added, CI pending — 2026-12-10
+- Godot Time wall/monotonic adapters added. Trusted clock snapshot is optionally stored/validated with world, simulation and offline cursor as one generation. Tests cover adapter, save/load, invalid clock and matching backup recovery. CI pending.

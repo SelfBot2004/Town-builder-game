@@ -351,3 +351,10 @@
 - Preserved failed run 48573797338: two test expected values ignored 500ms carry; corrected assertions passed in 48574002649.
 - Next exact task: add TrustedClock snapshot to atomic game-save envelope and a runtime adapter using Godot's wall/monotonic Time methods. Then implement a minimal deterministic event journal/replay path. No economic offline simulation yet.
 - Issue #1 remains OPEN / BLOCKED for Android export/device profiling, event journal and domain offline progression, parcel/routing, schema migration and genuine process/power-loss durability testing.
+
+
+### Trusted clock runtime + envelope integration — WIP — 2026-12-10
+- Starting HEAD `0104e2b5076c46f5b083a320082bb1aca03388a3`; trusted clock deterministic tests passed 141 smoke + 10 stress in run 48574002649; gate 48574002653 PASS.
+- Added isolated Godot Time adapter methods: wall Unix time for offline planning, monotonic ticks_msec for active sampling. Added optional trusted clock snapshot to atomic save envelope with validation and backup recovery.
+- Tests cover runtime adapter calls, clock persistence including sub-second carry, invalid clock rejection and matching four-part backup recovery. CI pending.
+- Next: inspect tests/gate; then define minimal event journal and one treasury event replay test. Clock is still caller-invoked, not yet wired into main scene/runtime lifecycle.

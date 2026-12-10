@@ -276,3 +276,9 @@
 - Preserved first attempt 48573797338: 141 checks / 2 failures due to test expectations ignoring persisted 500ms carry. Corrected expected arithmetic; implementation unchanged. Full rerun passed.
 - Handover gate run 48574002653 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48574002653.
 - Clock abstraction not yet connected to Godot Time singleton or persisted in game-save envelope. No Android/device acceptance.
+
+
+### Trusted clock runtime adapter and envelope persistence added — CI pending — 2026-12-10
+- TrustedClock now has isolated Godot runtime adapters using `Time.get_unix_time_from_system()` for offline observation and `Time.get_ticks_msec()` for active monotonic sampling. Injected-value methods remain available for deterministic tests.
+- Combined save envelope now optionally stores and validates trusted clock snapshot alongside world, simulation and offline cursor. Invalid clock data invalidates the whole candidate; legacy loads return an empty clock snapshot.
+- Tests cover runtime adapter smoke, clock snapshot save/load, sub-second carry preservation, invalid clock rejection, and backup restoration of matching world/simulation/cursor/clock generation. CI pending.

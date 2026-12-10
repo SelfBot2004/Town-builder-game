@@ -4,6 +4,8 @@ extends RefCounted
 const WorldModelScript = preload("res://scripts/world_model.gd")
 const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
 const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
+const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
+const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 const GAME_SAVE_FORMAT_VERSION := 1
 
 static func _is_valid_world(data: Dictionary) -> bool:
@@ -33,13 +35,18 @@ static func _is_valid_payload(data: Dictionary) -> bool:
 		var offline_data: Variant = data["offline_catchup"]
 		if not (offline_data is Dictionary) or not OfflineCatchUpScript.new().load_snapshot(offline_data):
 			return false
+	if data.has("trusted_clock"):
+		var clock_data: Variant = data["trusted_clock"]
+		if not (clock_data is Dictionary) or not TrustedClockScript.new().load_snapshot(clock_data):
+			return false
 	return true
 
 static func save_game_state(
 	path: String,
 	world_data: Dictionary,
 	simulation_data: Dictionary,
-	offline_catchup_data: Dictionary = {}
+	offline_catchup_data: Dictionary = {},
+	trusted_clock_data: Dictionary = {}
 ) -> Error:
 	var envelope := {
 		"save_format_version": GAME_SAVE_FORMAT_VERSION,
@@ -48,6 +55,8 @@ static func save_game_state(
 	}
 	if not offline_catchup_data.is_empty():
 		envelope["offline_catchup"] = offline_catchup_data.duplicate(true)
+	if not trusted_clock_data.is_empty():
+		envelope["trusted_clock"] = trusted_clock_data.duplicate(true)
 	return _save_atomic(path, envelope, "")
 
 static func load_game_state(path: String) -> Dictionary:
@@ -62,6 +71,7 @@ static func load_game_state(path: String) -> Dictionary:
 			"world": payload["world"],
 			"simulation": payload["simulation"],
 			"offline_catchup": payload.get("offline_catchup", {}),
+			"trusted_clock": payload.get("trusted_clock", TrustedClockScript.new().snapshot()),
 			"legacy_world_only": false
 		}
 	# Legacy Phase 0 saves had no simulation state. Preserve the world and
@@ -73,6 +83,7 @@ static func load_game_state(path: String) -> Dictionary:
 		"world": payload,
 		"simulation": empty_simulation.snapshot(),
 		"offline_catchup": {},
+		"trusted_clock": TrustedClockScript.new().snapshot(),
 		"legacy_world_only": true
 	}
 

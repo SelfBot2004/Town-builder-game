@@ -195,3 +195,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Trusted clock tests verified — 2026-12-10
 - Commit `0f5bf5cd7116a6f5f0bd6b9ee49f1a9b03d7f8b6` passed run 48574002649 (141 domain/persistence + 10 stress; import/scene) and gate 48574002653.
 - Issue #1 comment updated. Clock abstraction still needs runtime Time adapter and envelope persistence; event journal/offline domain systems, Android/device and real power-loss acceptance remain open.
+
+
+### Trusted clock runtime and save integration — CI pending — 2026-12-10
+- Added Godot Time singleton adapters (wall time for offline plan; monotonic ticks for active session) and optional TrustedClock snapshot in atomic game-save envelope. Tests cover persistence and recovery. Await CI.

@@ -9,6 +9,16 @@ var carry_milliseconds: int = 0
 var active: bool = false
 var last_monotonic_msec: int = -1
 
+# Runtime adapters are isolated here; deterministic tests use injected-value methods below.
+func plan_system_offline_window(maximum_elapsed_seconds: int) -> Dictionary:
+	return plan_offline_window(int(Time.get_unix_time_from_system()), maximum_elapsed_seconds)
+
+func activate_system_session(plan: Dictionary, catchup_complete: bool) -> bool:
+	return activate_session(plan, int(Time.get_ticks_msec()), catchup_complete)
+
+func sample_system_active_elapsed() -> int:
+	return sample_active_elapsed(int(Time.get_ticks_msec()))
+
 func plan_offline_window(observed_wall_seconds: int, maximum_elapsed_seconds: int) -> Dictionary:
 	if observed_wall_seconds < 0 or maximum_elapsed_seconds <= 0:
 		return {"ok": false}

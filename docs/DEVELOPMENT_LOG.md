@@ -239,3 +239,9 @@
 - Commit `0f5bf5cd7116a6f5f0bd6b9ee49f1a9b03d7f8b6` passed run 48574002649: 141/141 domain/persistence and 10/10 stress; import + scene pass. Handover gate 48574002653 PASS.
 - Initial run 48573797338 had two test expected-value errors because 500ms persisted carry plus 500ms active delta yields one second. Corrected test expectations; no implementation change; failure preserved.
 - Issue #1 updated. Remaining: wire platform clock adapter, persist TrustedClock in envelope, event journal/replay, actual offline domain simulation, Android/device and real crash durability evidence.
+
+
+### Trusted clock runtime adapter and atomic save integration — 2026-12-10
+- Added isolated runtime adapter methods around Godot Time singleton: wall-clock Unix seconds are sampled only for offline planning; active elapsed time uses monotonic ticks_msec. Deterministic injected clock API remains for tests.
+- Save envelope now optionally persists/validates TrustedClock snapshot with world, kernel and offline cursor. Invalid clock rejects whole generation; backup recovery returns matching four-part state. Legacy saves receive empty clock snapshot.
+- Tests cover runtime adapter invocation, persistence of trusted timestamp and millisecond carry, invalid clock rejection and backup restoration. CI pending.
