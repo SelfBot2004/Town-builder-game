@@ -207,3 +207,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Trusted clock integration parse failure — correction pending — 2026-12-10
 - Run 48575050720 failed due to duplicate preload constant and test variable scope; corrected. Await rerun.
+
+
+### Trusted clock save preload failure persists — correction pending — 2026-12-10
+- Run 48575314640 failed smoke parse because SaveStore still had duplicate OfflineCatchUpScript preload. Correcting the later declaration; await CI.

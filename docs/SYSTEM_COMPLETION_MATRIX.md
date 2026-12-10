@@ -207,3 +207,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Trusted clock integration compile correction — CI pending — 2026-12-10
 - Run 48575050720: import/scene pass; smoke parse failed from duplicate SaveStore preload and test variable scope. Corrected; rerun pending.
+
+
+### Trusted clock save preload correction — CI pending — 2026-12-10
+- Run 48575314640: import/scene passed; smoke parse still failed due to duplicate OfflineCatchUpScript preload in SaveStore (not adjacent). Removing the later declaration; rerun pending.

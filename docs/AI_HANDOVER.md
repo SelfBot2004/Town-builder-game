@@ -366,3 +366,7 @@
 
 ### Trusted clock integration parse fixes — WIP — 2026-12-10
 - Starting HEAD `ec9e0b9cd22198882868f541fb7ef662e9801f20`; gate 48575050564 PASS. Godot run 48575050720: import/scene passed, smoke parse failed. Exact source inspection found duplicate OfflineCatchUpScript preload in SaveStore and invalid_cursor_envelope declared inside if then used outside. Both fixed; rerun pending.
+
+
+### Trusted clock save preload correction — WIP — 2026-12-10
+- Starting HEAD `06480dc8c6f9236b4fa70007995089d3001ca6f8`; docs gate 48575314685 PASS. Run 48575314640 still failed parse: SaveStore had OfflineCatchUpScript declared before TrustedClockScript and again after it. Previous adjacent-only cleanup missed this. Removing second declaration explicitly; rerun pending.

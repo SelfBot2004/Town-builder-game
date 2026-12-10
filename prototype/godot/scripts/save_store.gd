@@ -5,7 +5,6 @@ const WorldModelScript = preload("res://scripts/world_model.gd")
 const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
 const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 const TrustedClockScript = preload("res://scripts/trusted_clock.gd")
-const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 const GAME_SAVE_FORMAT_VERSION := 1
 
 static func _is_valid_world(data: Dictionary) -> bool:

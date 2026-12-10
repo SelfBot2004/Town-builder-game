@@ -292,3 +292,8 @@
 ### Trusted clock integration parse failure and correction — 2026-12-10
 - Godot run 48575050720 on commit `ec9e0b9cd22198882868f541fb7ef662e9801f20`: import/scene passed; smoke script failed to parse. Root causes found by inspecting exact branch source: duplicate `OfflineCatchUpScript` preload in SaveStore, plus an invalid-cursor test variable declared inside an `if` then referenced outside its scope. Additional inferred-type errors cascaded from SaveStore preload failure. Both source/test issues corrected; rerun pending.
 - Handover gate run 48575050564 PASS on failed-test commit.
+
+
+### Trusted clock save integration preload failure preserved — 2026-12-10
+- Corrective run 48575314640 on commit `06480dc8c6f9236b4fa70007995089d3001ca6f8` still failed smoke parse. Exact source inspection found the duplicate OfflineCatchUpScript preload had been reintroduced in SaveStore after TrustedClockScript; the prior patch only removed adjacent duplicates and missed this ordering. Remove the second declaration. Project import and scene launch pass; smoke did not execute; stress skipped.
+- Handover gate 48575314685 PASS. Rerun pending.

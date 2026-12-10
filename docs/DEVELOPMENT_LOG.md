@@ -253,3 +253,7 @@
 
 ### Trusted clock integration parse fixes — 2026-12-10
 - First run 48575050720 failed smoke script parse. Source inspection found duplicate OfflineCatchUpScript preload in SaveStore; test inspection found invalid_cursor_envelope declared in an if block then used outside it. Removed duplicate and fixed scope. Rerun pending.
+
+
+### Trusted clock save integration duplicate preload remains — 2026-12-10
+- Run 48575314640 still failed because SaveStore contained OfflineCatchUpScript preload twice, separated by TrustedClockScript. Previous cleanup targeted adjacent duplicates only. Remove the second occurrence explicitly; no tests executed.
