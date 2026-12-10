@@ -197,3 +197,8 @@
 - Clock rollback yields zero ticks and does not advance trusted timestamp. Over-cap absence is bounded, marked as capped and consumes observed timestamp only after completion. Completion cannot be replayed.
 - Added tests for partial batches, JSON resume, final bounded batch, exact target, no duplicate processing, cap, rollback, mismatched kernel and invalid snapshot atomicity. CI pending.
 - Scope limit: generic logical ticks only; no economic side effects, real clock integration, offline event journal or combined-save persistence of the cursor yet.
+
+
+### Offline cursor mismatch test and snapshot invariant correction — 2026-12-10
+- First run 48572459108 failed one assertion because the test passed a completed cursor to a mismatched kernel; completed cursors correctly return zero without resuming. Corrected test now uses the saved partial cursor to exercise kernel tick mismatch rejection.
+- Strengthened cursor restoration to recompute elapsed seconds, cap status, target ticks and carry, and validate rollback/trusted-timestamp invariants rather than trusting internally consistent-looking fields. Rerun pending.

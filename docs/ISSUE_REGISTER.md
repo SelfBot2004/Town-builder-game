@@ -162,3 +162,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Offline catch-up cursor foundation — CI pending — 2026-12-10
 - Added a bounded, resumable tick cursor with explicit timestamps, tick duration, maximum elapsed cap, sub-tick carry, snapshot restore, rollback protection and kernel tick consistency checks. Await CI.
 - Generic ticks only: no actual economic simulation, wall-clock integration, event journal or cursor-in-envelope persistence yet.
+
+
+### Offline cursor test correction and stricter validation — CI pending — 2026-12-10
+- First run 48572459108 failed one test because mismatch guard was tested on an already completed cursor. Test now uses partial cursor; cursor restore now checks arithmetic consistency and rollback invariants. Await rerun.

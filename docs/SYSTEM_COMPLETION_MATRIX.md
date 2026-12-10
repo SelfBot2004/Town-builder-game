@@ -159,3 +159,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Offline catch-up cursor — implementation added, CI pending — 2026-12-10
 - Bounded deterministic cursor converts elapsed time/carry into target ticks, processes per-batch budget, resumes from validated snapshot and checks kernel tick consistency. Clock rollback gives zero ticks; excessive elapsed time is capped; trusted timestamp advances only on completion.
 - Tests cover partial/resumed batches, cap, rollback, mismatch and invalid snapshot. CI pending. Full offline simulation and persisted catch-up cursor are not implemented.
+
+
+### Offline cursor invariant correction — CI pending — 2026-12-10
+- First run 48572459108: import/scene pass; 112 smoke checks / 1 failure due to a test using a completed cursor for mismatch validation. Test now uses partial cursor. Cursor loader also validates recomputed time/tick/carry invariants. Rerun pending.

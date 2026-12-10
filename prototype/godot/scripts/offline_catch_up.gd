@@ -152,14 +152,30 @@ func load_snapshot(data: Dictionary) -> bool:
 		return false
 	if candidate_complete != (candidate_processed == candidate_target):
 		return false
-	if candidate_rollback and (candidate_observed >= candidate_saved or candidate_target != 0 or not candidate_complete):
-		return false
-	if not candidate_rollback and candidate_observed < candidate_saved:
-		return false
-	if candidate_complete and not candidate_rollback and candidate_trusted != candidate_observed:
-		return false
-	if not candidate_complete and candidate_trusted != candidate_saved:
-		return false
+	if candidate_rollback:
+		if candidate_observed >= candidate_saved or candidate_target != 0 or not candidate_complete:
+			return false
+		if candidate_elapsed != 0 or candidate_carry_out != candidate_carry_in:
+			return false
+		if candidate_trusted != candidate_saved or bool(data["capped"]):
+			return false
+	else:
+		if candidate_observed < candidate_saved:
+			return false
+		var raw_elapsed: int = candidate_observed - candidate_saved
+		var expected_capped: bool = raw_elapsed > candidate_max_elapsed
+		var expected_elapsed: int = mini(raw_elapsed, candidate_max_elapsed)
+		var expected_total: int = expected_elapsed + candidate_carry_in
+		var expected_ticks: int = floori(float(expected_total) / float(candidate_tick_seconds))
+		var expected_carry: int = expected_total % candidate_tick_seconds
+		if bool(data["capped"]) != expected_capped or candidate_elapsed != expected_elapsed:
+			return false
+		if candidate_target != expected_ticks or candidate_carry_out != expected_carry:
+			return false
+		if candidate_complete and candidate_trusted != candidate_observed:
+			return false
+		if not candidate_complete and candidate_trusted != candidate_saved:
+			return false
 
 	base_tick = candidate_base
 	target_ticks = candidate_target

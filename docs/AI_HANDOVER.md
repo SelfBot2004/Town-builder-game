@@ -299,3 +299,8 @@
 - Tests cover partial progress, JSON restore/resume, exact final batch, completion idempotency, cap, rollback, mismatched kernel and invalid cursor atomicity. New CI pending.
 - Scope: generic logical ticks only; no production/economic systems, trusted monotonic clock integration, event journal, or cursor persisted in game-save envelope. Do not claim full offline progression.
 - Next: inspect Godot and docs gate; if passing, persist catch-up cursor inside same game-save envelope and test interrupted/resumed catch-up from disk.
+
+
+### Offline catch-up correction checkpoint — WIP — 2026-12-10
+- Starting HEAD `55003d3caf3ee044297d74223b9f473fdfe41713`; docs gate 48572459026 PASS. Godot run 48572459108: import/scene pass, 112 smoke checks / 1 failure, stress skipped. Test incorrectly used a completed cursor for kernel mismatch; completed cursor correctly returns 0. Corrected to use partial cursor.
+- Strengthened `load_snapshot` to recompute elapsed cap, tick target and carry and enforce rollback/trusted timestamp invariants. Rerun pending.

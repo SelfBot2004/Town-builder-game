@@ -227,3 +227,9 @@
 - Added a deterministic OfflineCatchUp cursor that converts elapsed seconds + sub-tick carry into a bounded target tick count; processes only caller-supplied per-batch budget; snapshots/restores progress; advances trusted timestamp only on completion.
 - Defensive cases: clock rollback grants zero ticks and preserves trusted timestamp; elapsed time above configured cap is bounded and marked; mismatched kernel tick rejects resume; invalid cursor payload is rejected without mutation.
 - Tests cover partial processing, JSON cursor restore/resume, exact final batch, no duplicate completion, elapsed cap, rollback and invalid cursor. CI pending. This advances only the generic kernel tick; no economy/construction/population systems or wall-clock source are integrated.
+
+
+### Offline catch-up first CI failure and correction — 2026-12-10
+- Godot run 48572459108 on commit `55003d3caf3ee044297d74223b9f473fdfe41713`: import/scene passed; smoke suite ran 112 checks with 1 failure; stress stage skipped. The mismatch test incorrectly invoked a completed cursor against a different kernel; completed cursors correctly return 0 without needing a kernel. Corrected test now checks the partial restored cursor against the mismatched kernel. The scheduler's intended guard remains unchanged.
+- Snapshot validation also strengthened to recompute elapsed cap, target tick count and carry from the saved timestamps/configuration, and to enforce rollback-specific invariants. Rerun pending.
+- Handover gate 48572459026 PASS on the failed-test commit.
