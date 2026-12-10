@@ -339,3 +339,8 @@
 - Preserved first run 48576574173: 176 checks / 2 failures from stale expected tick/treasury values after fixture moved to partial journal checkpoint. Corrected in `aa1911e`; full suite passed.
 - Handover gate run 48576781503 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48576781503.
 - Journal remains treasury-only; no broad domain event model or offline economic processing.
+
+
+### Event journal checkpoint cross-validation added — CI pending — 2026-12-10
+- Additional integrity review found a cross-domain gap: a save could contain a valid journal cursor that advanced beyond events actually reflected in the simulation kernel's applied-command ledger. That would silently skip an event after restart.
+- Save validation now loads candidate kernel+journal and verifies every event up to the persisted cursor is represented by the same immutable event ID/amount in the kernel ledger and is not from a future tick. Added regression for a cursor that is within journal tail but ahead of kernel application state. CI pending.

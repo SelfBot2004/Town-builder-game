@@ -111,3 +111,18 @@ func load_snapshot(data: Dictionary) -> bool:
 	events = normalized_events
 	event_ids = normalized_ids
 	return true
+
+func is_checkpoint_consistent(kernel: SimulationKernel, cursor_sequence: int) -> bool:
+	if cursor_sequence < 0 or cursor_sequence > events.size():
+		return false
+	for index in range(cursor_sequence):
+		var record: Dictionary = events[index]
+		if int(record.tick_index) > kernel.tick_index:
+			return false
+		var event_id: String = str(record.event_id)
+		var amount: int = int(record.payload.amount)
+		if not kernel.can_apply_treasury_delta(event_id, amount):
+			return false
+		if not kernel.applied_command_ids.has(event_id):
+			return false
+	return true

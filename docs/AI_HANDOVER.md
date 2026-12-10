@@ -417,3 +417,9 @@
 - Journal currently treasury-delta only; no economy/construction/population event consumers. TrustedClock adapters are tested but not yet wired into main scene lifecycle. Offline cursor advances generic ticks only.
 - Next exact task: wire trusted clock + offline catch-up orchestration into main scene in a safe opt-in path, with startup recovery before simulation resumes; keep no default progression changes until device validation. Then extend journal event contracts only when a real domain system exists.
 - Issue #1 remains OPEN / BLOCKED for Android export/install/device profiling, real offline domain simulation, spatial/routing, migration and genuine power-loss durability.
+
+
+### Event cursor cross-domain integrity hardening — WIP — 2026-12-10
+- Starting HEAD `e6b06da55541c795f4b0b4344051ebaa35941f5d`; journal envelope passed 176 smoke + 10 stress in run 48576781477; docs gate 48576781503 PASS.
+- Found that cursor range validation alone could accept a cursor ahead of events reflected in the simulation state. SaveStore now validates every journal event before cursor against candidate kernel applied-command ledger and tick. Added regression for in-range but unapplied event.
+- CI pending. Next inspect logs and update docs/issue evidence.

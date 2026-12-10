@@ -45,7 +45,16 @@ static func _is_valid_payload(data: Dictionary) -> bool:
 			return false
 		if not WorldModelScript.new()._is_integer_number(data.get("event_cursor", null)):
 			return false
-		if int(data["event_cursor"]) < 0 or int(data["event_cursor"]) > int(journal_data["last_sequence"]):
+		var cursor_sequence := int(data["event_cursor"])
+		if cursor_sequence < 0 or cursor_sequence > int(journal_data["last_sequence"]):
+			return false
+		var kernel_candidate = SimulationKernelScript.new()
+		if not kernel_candidate.load_snapshot(simulation_data):
+			return false
+		var journal_candidate = SimulationEventJournalScript.new()
+		if not journal_candidate.load_snapshot(journal_data):
+			return false
+		if not journal_candidate.is_checkpoint_consistent(kernel_candidate, cursor_sequence):
 			return false
 	elif data.has("event_cursor"):
 		return false

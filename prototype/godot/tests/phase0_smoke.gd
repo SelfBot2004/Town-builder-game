@@ -260,6 +260,9 @@ func _run() -> void:
 	var invalid_event_cursor: Dictionary = broken_game_primary.duplicate(true)
 	invalid_event_cursor["event_cursor"] = 999
 	_check(not SaveStoreScript._is_valid_payload(invalid_event_cursor), "combined save rejects an event cursor beyond journal tail")
+	var inconsistent_event_checkpoint: Dictionary = broken_game_primary.duplicate(true)
+	inconsistent_event_checkpoint["event_cursor"] = 1
+	_check(not SaveStoreScript._is_valid_payload(inconsistent_event_checkpoint), "combined save rejects cursor that skips an event absent from simulation ledger")
 	broken_game_primary["event_cursor"] = 999
 	game_file = FileAccess.open(game_save_path, FileAccess.WRITE)
 	if game_file != null:

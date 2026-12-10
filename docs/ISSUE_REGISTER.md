@@ -238,3 +238,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Event journal save integration verified — 2026-12-10
 - Commit `aa1911e69103fc3eebe81bad1d73187fcd78309e` passed run 48576781477 (176 domain/persistence + 10 stress; import/scene) and gate 48576781503.
 - Issue #1 comment updated. Issue remains OPEN for broader event types/domain simulation, Android/device, parcel/routing, migrations and genuine crash/power-loss durability acceptance.
+
+
+### Event cursor/kernel cross-validation gap closed in code — CI pending — 2026-12-10
+- Added cross-domain check so persisted event cursor cannot skip an event absent from the simulation's applied-command ledger. Await regression CI.

@@ -238,3 +238,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Event journal + cursor in atomic save — AUTOMATED TESTED
 - Combined save envelope with optional journal/cursor passed run 48576781477 on `aa1911e69103fc3eebe81bad1d73187fcd78309e`: 176/176 domain/persistence and 10/10 stress; import/scene pass. Gate 48576781503 PASS.
 - Tests cover restart replay continuation, idempotent replay, invalid cursor rejection and matching backup recovery. Journal currently treasury-only.
+
+
+### Event cursor cross-domain consistency — implementation added, CI pending — 2026-12-10
+- Save validation now checks cursor is not only in journal range but every event before it is committed in the simulation command ledger with matching payload. Regression added for in-range but unapplied event. CI pending.

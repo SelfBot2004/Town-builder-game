@@ -292,3 +292,8 @@
 - Commit `aa1911e69103fc3eebe81bad1d73187fcd78309e` passed run 48576781477: import + scene; 176/176 domain/persistence checks; 10/10 stress. Gate 48576781503 PASS.
 - Tests verify event replay continuation after reload, replay-from-zero idempotency and matching backup recovery. Initial run 48576574173 had two stale fixture expectations; preserved and corrected.
 - Updated issue #1. Event journal still supports treasury delta only; broader domain events/offline systems not implemented.
+
+
+### Event journal cursor/kernel consistency guard — 2026-12-10
+- Found cross-domain integrity hole: range-valid event cursor could claim an event was committed when the simulation snapshot had not applied it. Added journal checkpoint consistency validation: every event before cursor must exist in the kernel command ledger with matching amount and tick not beyond kernel tick.
+- SaveStore now validates journal+cursor against candidate simulation snapshot. Added regression for cursor-in-range but unapplied event. CI pending.
