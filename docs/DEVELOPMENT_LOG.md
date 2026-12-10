@@ -94,3 +94,9 @@
 ### Save rotation failure-path regression added — 2026-12-10
 - Added a controlled backup-path collision test to force `save_atomic` to fail while moving the existing primary into backup position. The test verifies the existing primary remains valid and unchanged after the failure, and cleans up the fixture.
 - This improves write-path failure coverage but does not replace crash injection at temp-write, flush, rename and recovery boundaries. CI pending.
+
+
+### Save backup-rotation failure path verified — 2026-12-10
+- Added the backup destination collision regression to verify a failed primary-to-backup rename leaves the previous primary readable. Godot run 48568247404 PASS on commit `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0`: 48/48 domain/persistence checks and 10/10 bounded stress checks; project import and scene launch also passed.
+- Handover gate run 48568246891 PASS. Exact job logs inspected.
+- Save/load remains IN PROGRESS: this tests one controlled rename failure, not every process interruption boundary or schema migration. No Android/device or offline progression acceptance is claimed.

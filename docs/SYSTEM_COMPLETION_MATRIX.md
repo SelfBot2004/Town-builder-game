@@ -76,3 +76,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Save rotation failure-path test — 2026-12-10
 - Added a controlled backup destination collision regression: save must report rotation failure while preserving the existing primary save. CI pending.
 - Full process-crash injection at every filesystem boundary and schema migration remain outstanding; save/load stays IN PROGRESS.
+
+
+### Save backup-rotation regression verified — 2026-12-10
+- Controlled backup destination collision test passed: failed backup rotation returns an error and preserves the previous primary save. Godot pipeline run 48568247404 PASS on `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0`; 48 domain/persistence assertions and 10 stress assertions passed, plus import/scene launch.
+- Save/load remains IN PROGRESS pending crash interruption at all filesystem boundaries and schema migration. Android/device and offline progression remain outstanding.

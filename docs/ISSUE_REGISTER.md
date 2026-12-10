@@ -78,3 +78,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Save rotation regression pending — 2026-12-10
 - Added a backup-path collision fixture to verify that a failed primary-to-backup rename returns an error without losing the previous valid primary. Await CI before considering this regression passed.
+
+
+### Save rotation QA result — 2026-12-10
+- Commit `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0` passed run 48568247404: 48 domain/persistence checks and 10 bounded stress checks, with project import and scene launch passing. Handover gate 48568246891 passed.
+- The added backup-path collision regression proves a failed backup rename preserves the prior primary. Issue #1 remains OPEN / BLOCKED for all remaining Phase 0 acceptance, including Android export/device profiling and offline catch-up.

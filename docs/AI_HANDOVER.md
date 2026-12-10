@@ -162,3 +162,14 @@
 - Current verified source: `5a98f3cb14147aabdc464a4bd392ff33c35be176`; documentation checkpoint `f8d650e51898a35113538f1c088b3e463477b000` and its handover gate 48568054930 PASS.
 - Added one more targeted save regression: a backup destination collision forces backup rotation failure and verifies the previous primary remains readable. New CI is pending.
 - This is not exhaustive crash fault injection; keep save/load IN PROGRESS until temp-write, flush, rename and recovery interruption boundaries plus migrations are tested.
+
+
+### Latest Phase 0 QA handover — 2026-12-10
+- Active branch: `phase0/godot-prototype`; latest source/test commit: `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0`. The immediately preceding implementation is `5a98f3cb14147aabdc464a4bd392ff33c35be176`; documentation refresh parent is `f8d650e51898a35113538f1c088b3e463477b000`. Main and development remain untouched; no PR opened or merged.
+- Latest Godot 4.7.2 pipeline run 48568247404: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48568247404. Project import and main-scene launch passed; expanded domain/persistence suite 48 checks / 0 failures; bounded stress suite 10 checks / 0 failures. Exact logs inspected.
+- Latest handover gate run 48568246891: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48568246891.
+- Save loading validates nested records and cross-references before state mutation. Save tests now include primary preference, corrupt-primary backup recovery, failed destination, and forced backup-rename failure with proof that the previous primary is preserved.
+- Stress coverage: 64 chunks / 16,384 cells, edit persistence through cache eviction/reload, canonical serialization, 10,000 duplicate command deliveries and 100,000 logical ticks. This is headless CI, not a phone benchmark or full game simulation.
+- Preserved failed attempt: run 48567577615 on `172acf21e87aeb55401dbfba8fb42b23da017d6c` failed 5/44 due to missing nested validation; fixed and fully passed in later runs. Do not erase that history.
+- Issue #1 remains OPEN / BLOCKED. Outstanding: Android export/install and physical measurements; offline catch-up and event journal; final parcel geometry; road routing/connectivity; schema migration; crash interruption at every save write/flush/rename boundary. No broad gameplay or engine lock yet.
+- Next exact action: define save transaction fault-injection seam and deterministic event journal/replay contract, then test crash recovery across every boundary. Keep Phase 0 scope; physical Android checks remain separate.

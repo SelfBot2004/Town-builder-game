@@ -117,3 +117,11 @@
 ### Save backup-rotation failure-path coverage added — 2026-12-10
 - Added a filesystem collision fixture to force the backup rename stage to fail while an existing primary save is present. The regression asserts the operation returns an error and the previous primary remains readable and unchanged, then removes the fixture.
 - This is a targeted rename-failure test, not exhaustive process-crash injection at every write/flush/rename boundary. CI result pending.
+
+
+### Save backup-rotation failure-path regression verified — 2026-12-10
+- Branch/commit: `phase0/godot-prototype` / `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0`.
+- Godot 4.7.2 pipeline run 48568247404: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48568247404. Project import and main-scene launch passed; expanded domain/persistence suite: 48 checks, 0 failures; bounded stress suite: 10 checks, 0 failures. Exact logs inspected.
+- New failure-path assertion creates a directory at the backup destination to force primary-to-backup rename failure; save reports failure and the previous primary remains valid and unchanged. Fixture cleanup also passed.
+- Handover gate run 48568246891: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48568246891.
+- This is still not process-crash injection at each temp-write/flush/rename boundary or schema migration. Android export/install/device profiling, offline catch-up and event journaling remain NOT RUN / NOT IMPLEMENTED.
