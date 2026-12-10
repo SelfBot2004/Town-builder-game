@@ -6,7 +6,7 @@ Mandatory start gate: read AGENTS.md, this file, then docs/AI_INSTRUCTIONS.md in
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Branch: development (main untouched).
 - Starting HEAD for this checkpoint: 7b02952c6725e8da230f05b9d3b9d86d56062dd6.
-- This checkpoint establishes the canonical requirements and product-default baseline; resolve the resulting commit SHA from the branch ref after commit.
+- Requirements baseline commit: 585ce4af51bcf7725d263505ae807a71c0806470 (https://github.com/SelfBot2004/Town-builder-game/commit/585ce4af51bcf7725d263505ae807a71c0806470).
 - State: PLANNED — specification only. No gameplay code or tests exist.
 - Canonical task register: docs/MASTER_REQUIREMENTS_BACKLOG.md.
 - Product defaults: docs/PRODUCT_DECISIONS_BASELINE.md.
@@ -43,7 +43,7 @@ Issue #1 remains OPEN. Complete a minimal engine/render/export spike and headles
 - Gameplay/unit/integration/soak/offline tests: NOT RUN.
 - Android build/export/install: NOT RUN.
 - Save/load and physical-device performance: NOT RUN.
-- New checkpoint CI: pending until exact workflow run is fetched. A handover-gate pass validates the checkpoint rule only.
+- New checkpoint CI: run 48557661438 (run 34), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557661438. This validates the handover gate only, not game design correctness, gameplay, Android build or device runtime.
 
 ## Session rules
 During active work, check in every 10 minutes with concrete task/status, changed files, actual tests, blockers and next action. Commit coherent work with handover/log/QA/matrix records. Never claim background execution after session closure. If two actions yield no new information, change diagnostic approach.

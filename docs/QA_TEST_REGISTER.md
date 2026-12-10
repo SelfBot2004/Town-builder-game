@@ -132,3 +132,16 @@ For each actual check append:
 - Branch/commit: development / 777e5b6725646b5f813a6b32af9a81b62d35c2c3.
 - Result: PASS.
 - Evidence: Require current AI handover job completed successfully. This verifies the handover/QA evidence refresh only; it does not test gameplay, Android build/export or device runtime.
+
+
+## 2026-12-10 — Requirements baseline checkpoint
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Branch/commit: development / 585ce4af51bcf7725d263505ae807a71c0806470.
+- Run 48557661438 (run 34), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557661438.
+- Result: PASS.
+- Evidence: AI Handover Gate completed successfully for the requirements baseline commit. This proves the checkpoint policy only.
+- Documentation review: MANUAL organisation/consistency review only; markdown/link lint NOT RUN.
+- Gameplay/unit/integration/soak/offline tests: NOT RUN — no gameplay implementation or harness exists.
+- Android build/export/install, save/load, offline simulation and physical-device profiling: NOT RUN.
+- The passing workflow does not validate the design, implementation, runtime or Android performance.
