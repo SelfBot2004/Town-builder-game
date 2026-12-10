@@ -87,3 +87,9 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Latest repository documentation gate — 2026-12-10
 - Handover/documentation gate run 48568433172 PASS. Current records and Markdown/backlog-reference checks passed. Issue #1 remains OPEN / BLOCKED for the remaining technical and Android acceptance.
+
+
+### Additional save integrity gap found — 2026-12-10
+- Source review found `SaveStore._read_valid` only checked JSON dictionary + schema version, not complete world structure. A malformed but parseable primary could therefore be selected and prevent fallback to a valid backup.
+- Patch applies full WorldModel validation to both save writes and candidate reads, checks write error after flush, and adds invalid-primary fallback regressions. CI pending.
+- Issue #1 remains OPEN / BLOCKED until complete save interruption, migration, offline and Android acceptance are met.

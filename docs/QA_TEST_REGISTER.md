@@ -131,3 +131,10 @@
 - Documentation-only checkpoint parent/source HEAD: `e17dc71e51fbbb3ea3d97fd569a6fb67c2c2a83a`.
 - Handover/documentation gate run 48568433172: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48568433172. Required records and Markdown/reference checks passed.
 - Latest source/test pipeline remains run 48568247404 PASS on `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0` (48 domain/persistence + 10 stress assertions, zero failures).
+
+
+### Save payload validation regression added — 2026-12-10
+- New source/test checkpoint parent: `e7734ae749d44329ebb8625107bc3c69f1f932d0`; commit and CI result pending.
+- Added validation of complete world payloads on both save and load. Invalid save payloads must be rejected before disk mutation; invalid primary JSON structures must be ignored in favour of a valid backup. The write path checks FileAccess error after flush and removes a failed temp file.
+- Added regression assertions for incomplete save rejection, preservation of existing primary, structurally invalid primary fallback, and valid replacement payload under backup-collision failure.
+- NOT RUN at checkpoint preparation: Godot CI for this patch, Android export/device tests, actual power-loss/process termination at write boundaries, and durable fsync behaviour.

@@ -105,3 +105,10 @@
 ### Final handover gate verification — 2026-12-10
 - Documentation checkpoint parent HEAD: `e17dc71e51fbbb3ea3d97fd569a6fb67c2c2a83a`.
 - Handover/documentation gate run 48568433172 PASS. Latest source/test run 48568247404 remains PASS (48 domain/persistence checks, 10 stress checks). Main and development remain unchanged.
+
+
+### Save payload integrity hardening — 2026-12-10
+- Found a second save-validation gap: `SaveStore._read_valid` previously treated any JSON dictionary with the current schema number as a valid world, even if required sections or nested references were absent. This could make a structurally broken primary block recovery from a good backup.
+- Save writes now validate the complete world through `WorldModel.load_data` before touching disk. Save reads apply the same validation before selecting primary or backup. The write path also checks the FileAccess error after flush and removes a failed temporary file.
+- Expanded smoke assertions cover rejecting incomplete payloads without replacing the committed primary, forced backup-rotation failure with a valid replacement payload, and fallback from valid-JSON-but-invalid-world primary to a valid backup.
+- CI result pending. Full process-kill/power-loss injection and durable fsync semantics remain unproven; this patch is not a claim of complete crash consistency.

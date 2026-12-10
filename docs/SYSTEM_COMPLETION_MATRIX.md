@@ -85,3 +85,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Documentation gate evidence — 2026-12-10
 - Handover/documentation gate run 48568433172 PASS for the latest records checkpoint. Source QA remains run 48568247404 PASS; no feature status promoted beyond the narrow tested contracts.
+
+
+### Save payload validation — implementation added, CI pending — 2026-12-10
+- SaveStore now shares WorldModel's full nested validation for writes and primary/backup candidate reads. Invalid payloads are rejected before disk mutation; a schema-number-only JSON dictionary cannot mask a known-good backup.
+- Added regression coverage for invalid write rejection, preservation of primary, and structurally invalid primary fallback. CI pending; save/load remains IN PROGRESS.
+- Process interruption at each write/flush/rename boundary, filesystem durability/fsync and schema migration remain unverified.

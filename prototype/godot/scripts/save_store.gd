@@ -3,7 +3,16 @@ extends RefCounted
 
 const WorldModelScript = preload("res://scripts/world_model.gd")
 
+static func _is_valid_world(data: Dictionary) -> bool:
+	# A schema number alone is not proof of a usable save. Validate the full
+	# authoritative world structure using the same contract as normal loading.
+	var candidate = WorldModelScript.new()
+	return candidate.load_data(data)
+
 static func save_atomic(path: String, data: Dictionary) -> Error:
+	if not _is_valid_world(data):
+		return ERR_INVALID_DATA
+
 	var temp_path := path + ".tmp"
 	var backup_path := path + ".bak"
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
@@ -11,7 +20,11 @@ static func save_atomic(path: String, data: Dictionary) -> Error:
 		return FileAccess.get_open_error()
 	file.store_string(JSON.stringify(data))
 	file.flush()
+	var write_error := file.get_error()
 	file.close()
+	if write_error != OK:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(temp_path))
+		return write_error
 
 	var absolute_path := ProjectSettings.globalize_path(path)
 	var absolute_temp := ProjectSettings.globalize_path(temp_path)
@@ -56,6 +69,6 @@ static func _read_valid(path: String) -> Variant:
 	var value: Variant = parser.data
 	if not (value is Dictionary):
 		return null
-	if int(value.get("schema_version", -1)) != WorldModelScript.SCHEMA_VERSION:
+	if not _is_valid_world(value):
 		return null
 	return value

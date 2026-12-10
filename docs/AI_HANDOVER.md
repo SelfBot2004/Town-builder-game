@@ -181,3 +181,14 @@
 - Latest documentation gate before this refresh: run 48568433172 PASS. This refresh only records that evidence; it does not change source.
 - `main` remains `31372814864766dc5057bc3b30452c9f05e9b43a`; `development` remains `88259b8beb4627e3d17042b3a6ff832863931c57`. Neither was changed. No PR opened or merged.
 - Issue #1 remains OPEN / BLOCKED. Next technical work remains save crash-boundary fault injection and deterministic event-journal/replay design, alongside separately required Android export/install and target-device measurement.
+
+
+### Save payload validation hardening — WIP checkpoint — 2026-12-10
+- Starting branch: `phase0/godot-prototype`; starting HEAD: `e7734ae749d44329ebb8625107bc3c69f1f932d0`.
+- Re-read mandatory agent instructions, current branch/HEAD, latest CI, issue #1 and PR list. Current HEAD matched the last handover. Latest source/test pipeline: run 48568247404 PASS on `8cac547ec3faedfa1a1f9c2865a2f7dff3fadfc0`; latest docs gate: run 48568649320 PASS on `e7734ae749d44329ebb8625107bc3c69f1f932d0`. No PRs; issue #1 only and remains OPEN.
+- Found save-integrity defect: `SaveStore._read_valid` only checked JSON shape/schema version. A parseable but structurally invalid primary could be preferred over a valid backup. Writes also accepted incomplete world dictionaries.
+- Changed `prototype/godot/scripts/save_store.gd`: shared full-world validation via `WorldModel.load_data` for writes and reads; reject invalid writes before touching disk; check FileAccess error after flush and remove failed temp file.
+- Changed `prototype/godot/tests/phase0_smoke.gd`: assert invalid writes preserve primary; force backup rotation failure with valid payload; assert structurally invalid primary falls back to known-good backup.
+- Updated development log, QA register, completion matrix, issue register and this handover in the same checkpoint. Source CI pending; do not claim tests pass until logs are inspected.
+- Remaining limitations: no actual process-kill/power-loss injection, no proven fsync/durable-write semantics, no schema migration, no offline catch-up/event journal, no Android export/install/device profiling. Issue #1 remains OPEN / BLOCKED.
+- Next: inspect Godot pipeline and handover gate results; fix any errors; then add a controlled temp/rename interruption test if safe.
