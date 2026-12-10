@@ -93,3 +93,20 @@ This document separates confirmed requirements from choices that must not be sil
 9. Detailed balance, content scope and optional advanced systems.
 
 Do not lock numeric performance budgets, world dimensions, economic prices or time scales until a prototype or simulation model provides evidence.
+
+## 4. Provisional specification defaults (not engine locks)
+| Topic | Default | Still open |
+|---|---|---|
+| Geography | World coordinates + streamed terrain chunks + persistent parcels + explicit network graphs + district-to-parcel membership | Projection, units, chunk dimensions, parcel tessellation |
+| Districts | Whole-parcel assignment by default; explicit parcel split transaction | Geometry algorithm, multipart UX |
+| Settlement | Separate identity, built-up footprint, jurisdiction and service catchments | Continuity threshold/width/duration |
+| Leadership | Deterministic utility scoring, finite project/proposal slots, hard authority constraints | Numeric weights/thresholds |
+| Economy | Separate ledgers, unique transaction IDs, inventory reservations, limited imports | Currency, rates, price curves |
+| Time | Shared deterministic online/offline phase order | Time scale and maximum catch-up |
+| Persistence | Versioned schema, staged atomic save, backups, resumable cursor | Storage format/checkpoint interval |
+| Eras | Overlapping capability/style layers; no forced conversion | Trigger weighting and calendar |
+| First slice | One settlement, one district/admin, one executive, aggregate household/labour, one material chain and utility | Content counts and workload |
+| UI | Map-first phone interface, contextual inspectors and grouped reports | Visual style/navigation detail |
+
+## 5. Decisions requiring prototype or user approval
+Engine/renderer and visual representation; coordinate units/chunk size/parcel geometry/map bounds; district geometry/multipart policy; exact urban continuity rule; time scale/catch-up cap/aggregation limits; save format/atomic commit/backup retention; measured A15 performance budgets; era triggers/starting era; first-slice asset scope. Defaults are guidance, not silently approved numeric choices.

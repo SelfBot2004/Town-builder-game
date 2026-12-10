@@ -24,3 +24,6 @@ For each issue record:
 - Regression test and exact result:
 - Remaining acceptance criteria:
 - Next action:
+
+## Open GitHub issues
+- [#1 — Phase 0: prove engine, world geometry, persistence and offline simulation contracts](https://github.com/SelfBot2004/Town-builder-game/issues/1) — OPEN. Requires reproducible prototype and measured target-device evidence before architecture lock/full gameplay implementation.

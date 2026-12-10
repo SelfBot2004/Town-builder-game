@@ -19,3 +19,12 @@ Chronological project record. Append new entries; do not erase historical outcom
 - The research dossier includes official engine documentation, peer-reviewed cellular-automata/agent-based urban-growth research and Historic England references for medieval plots, Victorian terraces, industrial mills, regional materials and post-war planning.
 - CI history: run 48554209472 (run 17) failed on research commit 21c77c07dcb16d3d974849123e3142a6f2e60d70 because that individual commit did not update docs/AI_HANDOVER.md. This is a valid handover-gate enforcement result. The subsequent handover update is commit 4164f0685e282541bc665448e77eb6336ef74c64; its workflow result must be inspected separately.
 - No gameplay source, test harness, Android build, export, installation or device test was created or run.
+
+
+## 2026-12-10 — Cross-system logic gap closure
+- Inspected live development branch and mandatory agent documents.
+- Confirmed run 29 failure from exact log: QA-register-only commit omitted AI_HANDOVER.md. Preserved result; no gate weakening.
+- Specified separation of settlement identity, urban footprint, jurisdiction and service catchments; finite leader authority/capacity; online/offline parity; parcel-safe districts; layered eras; import/labour bootstrap; idempotent ledgers; workforce exclusivity; relocation before redevelopment; resource reservation and cancellation accounting.
+- Added detailed cross-system rules and corrected first-slice sequencing.
+- Created GitHub issue #1 for remaining Phase 0 prototype and target-device evidence.
+- Project remains PLANNED. No gameplay source, gameplay tests, Android build or device test performed.

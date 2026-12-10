@@ -72,3 +72,11 @@ The slice proves one small settlement can be created, expanded, economically act
 - A subsystem can be PARTIAL while individual subfeatures pass.
 - Record dependencies and blockers explicitly.
 - Never promote all rows based on a successful build or a single vertical-slice test.
+
+
+## Specification hardening checkpoint
+Cross-system rules are documented in CROSS_SYSTEM_LOGIC_AND_RULES.md but remain PLANNED (documentation is not implementation): simulation invariants; governance mandates/audit; settlement identity/merger; ledgers/labour/inventory/trade; land/property/displacement; persistent geography/chunks; building lifecycle/heritage; offline transaction/catch-up; balance/era pacing; phone UI.
+
+New dependency gates: before gameplay, stable IDs/tick order/idempotency/save/ledger; before construction, parcel ownership/access/labour/material/import/project reservation; before leadership, mandate/finite slots/commitments/objective keys; before offline progress, parity/bounded catch-up/resumable cursor/fault injection; before district editor, parcel snap/explicit subdivision/stable references.
+
+Issue #1 tracks remaining prototype/device validation. No system status is promoted by this documentation work.

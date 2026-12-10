@@ -104,3 +104,6 @@ Create explicit budgets during prototype for resident chunks, visible buildings,
 ## 9. Engine and implementation decision
 
 Engine, renderer, language, map projection and asset pipeline are not locked. Evaluate candidates against Android export reliability, low-memory performance, world streaming, 2D/isometric/3D presentation, UI tooling, save support, automated testing and phone-first development workflow. Choose based on a tested prototype.
+
+## 10. Additional authoritative contracts
+See [CROSS_SYSTEM_LOGIC_AND_RULES.md](CROSS_SYSTEM_LOGIC_AND_RULES.md). Add explicit ownership for property registry, labour market, external trade interface, heritage registry, project/commitment registry, event journal, settlement identity/built-up footprint and service catchments. Commands are requests; owning domains validate permissions, preconditions, idempotency and reservations before mutation. Events record committed facts. Persist parcel provenance, settlement graph, ownership/leases/easements, ledgers, inventory reservations, leader mandates, project commitments, event cursor and offline cursor. Chunks are streaming units, not authoritative owners. District membership is a parcel relation; roads/utilities are explicit graphs.

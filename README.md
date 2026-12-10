@@ -30,3 +30,6 @@ A persistent, autonomous, historically evolving town and regional city-builder. 
 15. A feature is not complete until tested, documented and verified.
 
 See the linked documents for the full specification.
+
+## Cross-system rules
+- [Cross-System Logic and Detailed Rules](docs/CROSS_SYSTEM_LOGIC_AND_RULES.md) — authoritative design rules for simulation, governance, settlements, land, economy, world geography, building lifecycle, offline progression, pacing, UI and first-slice scope.

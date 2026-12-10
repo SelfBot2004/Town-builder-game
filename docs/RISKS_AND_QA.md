@@ -63,3 +63,23 @@ A system is complete only when intended behaviour/data ownership are documented;
 
 ## 7. First-slice acceptance
 A persistent settlement can be created/saved/loaded; expansion/reload preserves terrain/buildings; roads provide valid access; construction consumes resources and respects blockers; economy/population respond to conditions; an autonomous leader makes bounded useful decisions; one district can be edited safely; offline progress is bounded; player can inspect events while away; app remains stable on target Android class.
+
+## 8. Additional logic hazards and mandatory controls
+| Hazard | Required control |
+|---|---|
+| Urban merger erases government/history | Separate settlement identity, built-up footprint, jurisdiction and service catchments |
+| Leader project feedback loop | Finite proposal/project slots, forecasts, budget commitments, objective keys and outcome review |
+| Budget ignores liabilities | Reserve commitments and recurring costs, not only cash paid |
+| Offline action explosion | Same online/offline rules, finite decision cadence and catch-up cap |
+| Parcel boundary corruption | Whole-parcel snap; explicit subdivision transaction |
+| Era reset | Technology/style unlocks separate from building-instance age; explicit lifecycle transitions |
+| Bootstrap deadlock | Limited priced imports, substitutions and external labour |
+| Duplicate transactions | Stable command/event IDs and idempotent ledgers |
+| Double-booked workforce | Exclusive job allocation |
+| Hidden capacity overload | Reserve utility/transport capacity before approval |
+| Displacement without destination | Relocation/compensation before clearance |
+| Cancellation accounting | Separate committed, delivered, consumed and recoverable resources |
+| Merger oscillation | Persistence threshold, minimum width and history record |
+| Opaque blockers | Show exact rule, responsible owner and recovery path |
+
+Additional QA: duplicate command replay; duplicate leader proposals; shared network arbitration; offline completion with interrupted return report; leader replacement with commitments; district line through occupied parcel/easement; occupied redevelopment; bootstrap import during supplier outage; era advancement with protected heritage; road/bridge without developed continuity; chunk-edge merger; utility capacity contested by proposals; cancellation after staged delivery.
