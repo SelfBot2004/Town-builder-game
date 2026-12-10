@@ -1,0 +1,1 @@
+docs: initialise append-only development log
