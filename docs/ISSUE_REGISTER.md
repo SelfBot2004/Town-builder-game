@@ -137,3 +137,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Simulation snapshot stress assertion failure — correction pending — 2026-12-10
 - Run 48570937828 passed import, scene and 78 domain assertions but stress stage failed due to one stale test reference to the old snapshot field. The new snapshot stores ID/amount records; test corrected and awaiting rerun.
+
+
+### Restorable simulation snapshot verified — 2026-12-10
+- Commit `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42` passed Godot run 48571140280 (78 domain/persistence, 10 stress, import and scene launch); gate 48571140192 passed.
+- Snapshot preserves tick, treasury and command ID/payload records; replay after restore remains idempotent and conflicting IDs are rejected. Issue #1 comment updated. Issue remains OPEN pending integration into save envelope and all remaining Phase 0 acceptance.

@@ -164,3 +164,10 @@
 ### Simulation snapshot stress assertion correction — 2026-12-10
 - First run 48570937828 on `cda7e5bef9e09c5ed5e4c20445b6450ef18eea78`: import/scene and 78/78 smoke assertions passed; stress suite failed because one final assertion still referenced the old `applied_command_ids` snapshot field. The kernel now exposes `applied_commands` records with ID + amount.
 - Updated the stress assertion to validate the new deterministic record and amount. Failure preserved in QA register; corrected CI pending.
+
+
+### Restorable simulation snapshot verified — 2026-12-10
+- SimulationKernel now snapshots schema version, tick, treasury and sorted immutable command ID/amount records, with complete pre-mutation restore validation.
+- Commit `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42` passed run 48571140280: import + scene launch, 78/78 domain/persistence checks and 10/10 stress checks. Handover gate 48571140192 PASS.
+- First run 48570937828 failed only in stress because its last assertion still referenced the previous snapshot field. Preserved in QA; updated assertion and rerun passed.
+- Updated issue #1 with evidence. Next step is to integrate world and simulation snapshots in one validated save envelope so restart recovery preserves command deduplication state. This is not yet implemented.

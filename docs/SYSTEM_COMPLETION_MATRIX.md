@@ -134,3 +134,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Simulation snapshot stress compatibility — correction pending CI — 2026-12-10
 - Snapshot restore/domain tests passed in run 48570937828 (78/78), but stress stage failed on a stale field reference to the old snapshot schema. Stress assertion updated to inspect sorted command records and payload amount; rerun pending.
+
+
+### Simulation snapshot restoration — automated tested
+- Restorable kernel snapshot (tick, treasury, immutable sorted command payload ledger) passed JSON round-trip and atomic validation tests in run 48571140280 on `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42`: smoke 78/78, stress 10/10; import and scene launch pass.
+- Handover gate 48571140192 PASS. Kernel snapshot remains separate from SaveStore; full world+simulation envelope integration remains IN PROGRESS.

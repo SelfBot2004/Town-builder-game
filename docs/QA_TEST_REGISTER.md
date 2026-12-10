@@ -192,3 +192,12 @@
 ### Simulation snapshot stress-test compatibility failure — 2026-12-10
 - Godot run 48570937828 on source/test commit `cda7e5bef9e09c5ed5e4c20445b6450ef18eea78`: project import, scene launch and domain/persistence suite passed (78 checks / 0 failures); bounded stress stage FAILED because its final assertion still accessed the removed `applied_command_ids` snapshot field. New snapshot schema uses sorted `applied_commands` records containing ID and amount. The stale assertion caused a script error; it is corrected to verify the new record shape and payload. Preserve this failure; rerun required.
 - Handover gate run 48570937861 PASS on the failed-test commit. No stress pass is claimed until the corrected run completes.
+
+
+### Restorable simulation snapshot suite passed — 2026-12-10
+- Source/test commit `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42`; Godot run 48571140280 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571140280.
+- Exact logs inspected: project import + main scene; domain/persistence suite 78 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- Snapshot round-trip tests prove schema/tick/treasury/command payload ledger survive JSON encode/decode and restore; identical command replay after restore is a no-op; conflicting replay is rejected; malformed duplicate command records are rejected without mutation.
+- Preserved first run 48570937828 failure: smoke 78/78 passed, stress failed on one stale field reference after snapshot schema changed. Corrected assertion in commit `fb9602a`; full run passed.
+- Handover gate run 48571140192 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571140192.
+- Snapshot is not yet integrated into the world save envelope; no offline catch-up or Android/device acceptance is claimed.

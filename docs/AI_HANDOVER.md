@@ -258,3 +258,13 @@
 ### Simulation snapshot stress-test correction — WIP — 2026-12-10
 - Starting HEAD `cda7e5bef9e09c5ed5e4c20445b6450ef18eea78`; docs gate 48570937861 PASS. Godot run 48570937828: import/scene passed, smoke 78/78, stress FAILED on stale assertion expecting `applied_command_ids` after snapshot schema changed to `applied_commands` records.
 - Corrected `prototype/godot/tests/phase0_stress.gd` to assert command record ID and amount. Failure retained in QA register; rerun pending.
+
+
+### Latest verified kernel snapshot checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42`.
+- Godot run 48571140280 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571140280. Exact logs inspected: import + main scene; 78/78 domain/persistence; 10/10 stress.
+- Handover gate run 48571140192 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571140192.
+- SimulationKernel snapshots now persist tick, treasury and deterministic sorted command ID/amount records; load validates the complete snapshot before state mutation. JSON round-trip and replay-after-restore regressions pass.
+- Preserved failure run 48570937828: smoke passed 78/78; stress failed on stale snapshot-field assertion. Corrected in `fb9602a88c1c3816dae8ff1b73a6f28811f0ad42`; full run 48571140280 passed.
+- Snapshot is not yet integrated into SaveStore's world save envelope. Next exact task: add a versioned game-save envelope that atomically validates/persists both world and simulation snapshots, with recovery tests proving command deduplication survives save/load. Then define the offline catch-up cursor; no actual offline progression yet.
+- Issue #1 remains OPEN / BLOCKED for Android export/install/device profiling, event journal/offline catch-up, parcel/routing, migration and true process/power-loss durability tests.
