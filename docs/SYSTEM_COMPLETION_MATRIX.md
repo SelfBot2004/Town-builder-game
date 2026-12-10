@@ -31,3 +31,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Godot 4.7.2 smoke-test result — 2026-12-10
 - Run 48561693470 FAILED on commit `a7efe0ee14d967f0e4abd7f4662ec60dfca0509f` due to SaveStore script compile errors (unresolved global class reference and warnings-as-errors for inferred Variant values). Sixteen earlier non-save assertions printed PASS, but the suite as a whole failed.
 - Save/load/recovery remains IN PROGRESS and is not validated. A targeted compile fix has been prepared; wait for the next full suite result.
+
+
+### First passing Godot smoke suite — 2026-12-10
+- Godot 4.7.2 run 48561848953 PASS, 21 checks / 0 failures on commit `5052f17273f3be8554791cddd881c03e230b7c15`; log inspected.
+- Initial coordinate/chunk, cell-edit persistence, parcel ID, road-reference, world serialization, command idempotency, tick, save rotation and corrupt-primary backup assertions pass.
+- Statuses remain IN PROGRESS because this is a narrow prototype harness, not complete acceptance. No Android/device, polygon geometry, routing, migration, full fault-injection or offline evidence exists.

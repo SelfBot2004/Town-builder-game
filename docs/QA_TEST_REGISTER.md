@@ -49,3 +49,18 @@
 - Exact errors: `Identifier "WorldModel" not declared in the current scope` at `save_store.gd:57`; two warnings about inferred Variant values treated as errors at lines 35 and 38; subsequent `save_atomic` call unavailable because the dependent script failed compilation.
 - Partial output: 16 earlier assertions passed for negative/positive chunk mapping, deterministic terrain, chunk edit persistence, parcel ID uniqueness, road graph reference validation, world serialization, idempotent treasury command and logical tick. The save/backup assertions did not execute successfully; overall suite FAILED.
 - Fix committed in the next source checkpoint: preload WorldModel explicitly and annotate Variant values. Regression result pending.
+
+
+## 2026-12-10 — Passing Godot Phase 0 smoke suite
+- Check type: Godot 4.7.2 stable headless technical smoke tests.
+- Branch/commit: `phase0/godot-prototype` / `5052f17273f3be8554791cddd881c03e230b7c15`.
+- Run 48561848953: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48561848953.
+- Exact output: 21 checks, 0 failures. Passed: negative/positive chunk mapping; deterministic terrain; cell edit persistence across chunk unload/reload; stable parcel create and duplicate rejection; road-node creation; road-edge valid endpoint and invalid reference rejection; world schema load; edit/parcel/road serialization; idempotent treasury command; logical tick; first save; backup rotation; corrupt-primary recovery; previous committed world restored from backup.
+- Handover/documentation gate run 48561849107: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48561849107.
+- Limitations: no Android build/export/install, target device, renderer comparison, chunk-edge seam test, polygon parcel split/merge, graph routing, event journal, schema migration, full write-boundary fault injection or offline catch-up.
+
+## Preserved earlier Godot failures
+- Run 48561693470, commit `a7efe0ee14d967f0e4abd7f4662ec60dfca0509f`: FAILED. SaveStore could not compile because `WorldModel` was not declared in scope and two Variant inference warnings were errors; subsequent save method call was unavailable. Fix is in commit `5052f17273f3be8554791cddd881c03e230b7c15` and verified by run 48561848953.
+- Run 48561362272, commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2`: FAILED. Same SaveStore compile errors; the smoke step then timed out after two minutes because the earlier runner had no quit guard.
+- Run 48560881058, commit `3bd54b6ecdc72b024be66e84fd17eca0d2f3ffdd`: still IN PROGRESS at last check; no result or logs available. Superseded by bounded passing run 48561848953; leave its original state recorded rather than inventing a conclusion.
+- Run 48561362173, commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2`: handover gate FAILED because source commit omitted `docs/SYSTEM_COMPLETION_MATRIX.md`. Corrected in subsequent checkpoint; failure preserved.

@@ -54,3 +54,16 @@
 - Fix: preload the world model script explicitly in SaveStore and use its schema constant; annotate parsed save candidates as Variant. Full suite must rerun before any status promotion.
 - Handover gate run 48561693422 for commit `a7efe0ee14d967f0e4abd7f4662ec60dfca0509f` was queued at inspection; refresh its result.
 - Next exact action: run the complete headless suite on the fixed save-store script and inspect all output.
+
+
+## Verified Godot smoke checkpoint — 2026-12-10
+- Current branch: `phase0/godot-prototype`.
+- Current HEAD: `5052f17273f3be8554791cddd881c03e230b7c15`.
+- Base development HEAD: `88259b8beb4627e3d17042b3a6ff832863931c57`; main remains untouched.
+- Godot 4.7.2 headless smoke run 48561848953: PASS, 21 checks / 0 failures — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48561848953. Logs inspected; all 21 assertions printed PASS and the required summary line was present.
+- Handover/documentation gate run 48561849107: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48561849107.
+- Preserved failures: run 48561693470 (SaveStore compile errors before fix); run 48561362272 (same compile errors, then 2-minute timeout); run 48561362173 (missing system matrix in source commit). These are historical failures and are not erased by the later passing run.
+- Initial smoke run 48560881058 remains IN PROGRESS on the earlier commit with no accessible logs; it is superseded by the bounded and successful run 48561848953, but its workflow state is still unresolved.
+- Scope of the passing suite: negative/positive chunk mapping; deterministic terrain; edit persistence across chunk unload/reload; parcel ID uniqueness; road graph endpoint validation; world serialization; idempotent treasury command; logical tick; first/second save; backup rotation; corrupt-primary recovery. It does not test polygon geometry, road routing, event journaling, migrations, interrupted writes at every boundary, offline catch-up or Android runtime.
+- Current status: initial prototype smoke suite AUTOMATED TESTED; broader Phase 0 and all Android/device acceptance remain IN PROGRESS / NOT RUN. Do not lock engine or begin broad gameplay.
+- Next exact action: test the project in Godot Android editor on the target phone; establish APK export/install/launch/pause/resume; then compare Compatibility vs Mobile renderer and collect actual memory/frame-time/thermal/storage observations. After device proof, expand chunk seams and save fault-injection tests.

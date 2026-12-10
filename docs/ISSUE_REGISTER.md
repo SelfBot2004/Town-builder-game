@@ -37,3 +37,10 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Godot candidate project and initial headless suite have been added. Engine remains provisional; issue #1 stays OPEN until Android export/install and target-device proof are complete.
 - Handover gate run 48561362173 failed because a source-changing diagnostic commit omitted the system matrix. This process failure is recorded in `QA_TEST_REGISTER.md`; correction is in the next checkpoint.
 - Godot smoke runs 48560881058 and 48561362272 were still in progress at the last check. Do not treat them as passed.
+
+
+### Phase 0 progress update — 2026-12-10
+- Current branch: `phase0/godot-prototype`; latest verified implementation commit: `5052f17273f3be8554791cddd881c03e230b7c15`.
+- Godot 4.7.2 smoke suite passed run 48561848953 (21 checks, 0 failures); handover gate passed run 48561849107. Exact evidence is in `QA_TEST_REGISTER.md`.
+- SaveStore compile defects found in earlier runs are fixed and regression-tested. Earlier CI failures remain preserved in the QA register.
+- Issue #1 remains OPEN / BLOCKED for Android editor/export/install/device validation, renderer/performance measurements, full geometry/persistence contracts and offline catch-up. Do not close based on the headless smoke suite.

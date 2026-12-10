@@ -40,3 +40,11 @@
 - Godot 4.7.2 run 48561693470 FAILED at compile/runtime: `WorldModel` was not visible in the save-store script, and two Variant inference warnings were treated as errors. The save test could not call the static save method after dependent-script compilation failed.
 - The preceding 16 assertions for coordinate mapping, deterministic terrain, chunk edit persistence, parcel/road references, serialization and command/tick behavior printed PASS. The overall suite did not pass because save tests were blocked.
 - Corrected SaveStore by preloading the world model script and explicitly typing parsed candidates as Variant. Await the next run before claiming the fix.
+
+
+## 2026-12-10 — First passing Godot Phase 0 smoke suite
+- Fixed SaveStore compilation by preloading WorldModel explicitly and typing nullable parsed save values as Variant.
+- Godot 4.7.2 headless run 48561848953 PASS on commit `5052f17273f3be8554791cddd881c03e230b7c15`: 21 checks, 0 failures. Exact log inspected; all assertions passed, including backup recovery after corrupting the primary save.
+- Handover/documentation gate run 48561849107 PASS on the same commit.
+- Earlier failures preserved: 48561693470 SaveStore compile failure; 48561362272 same compile failure and 2-minute timeout; 48561362173 missing system matrix in a source commit. Corrections and evidence are recorded in QA_TEST_REGISTER.md.
+- This is a narrow automated prototype result only. Android export/install/device profiling, renderer comparison, polygon parcels, event journal, migrations, full fault injection and offline catch-up remain NOT RUN / NOT IMPLEMENTED.
