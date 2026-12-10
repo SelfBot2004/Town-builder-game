@@ -95,3 +95,16 @@ For each actual check append:
 - Branch/commit: development / c112dd70227c60885d6001043f7a6514257a8df3.
 - Result: PASS.
 - Evidence: the final research/CI handover update passed the AI Handover Gate. This validates the handover checkpoint only; it does not test game implementation, build/export, simulation or Android runtime.
+
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554670119 (run 27), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554670119
+- Branch/commit: development / 5b904743ce3ab6205ffe5ec9dfc250d1335f0acc.
+- Result: FAIL.
+- Evidence: the QA-register-only commit did not update docs/AI_HANDOVER.md, so the configured per-commit gate rejected it.
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554698490 (run 28), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554698490
+- Branch/commit: development / 5933201014fca75398b12a4435be23abd8c2f4ce.
+- Result: PASS.
+- Evidence: the subsequent handover refresh passed the AI Handover Gate. This verifies the handover checkpoint only; it does not test gameplay or Android runtime.
