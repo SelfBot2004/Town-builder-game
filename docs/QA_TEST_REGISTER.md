@@ -167,3 +167,9 @@
 - Preserved failure: run 48569237162 failed 4 save assertions because JSON numeric values were parsed as floats and the validator required integer Variants. Corrected in `73da1b12ded5ac827b472aa00b8cdcdc00a734ba`; run 48569526489 passed 52/52 smoke + 10/10 stress.
 - Preserved docs-gate false positives: 48569527054 and 48569782543 failed because the matrix mentioned a numeric representation label that matched the backlog-ID regex. The wording was removed; latest gate 48569960640 PASS.
 - No Android export/device tests or actual process-crash/power-loss injection were run. Filesystem flush/rename durability remains unproven.
+
+
+### Save transaction interruption-stage tests added — 2026-12-10
+- Added an internal fault seam to stop the save transaction at four deterministic on-disk boundaries: temporary file opened, temporary payload flushed, primary rotated to backup, and new primary committed.
+- Each test starts with a known-good generation, injects the stop, then runs normal recovery and asserts selected source plus expected world seed. The tests model transaction-stage disk states; they do not emulate actual kernel cache loss, physical power failure or fsync durability.
+- New Godot CI pending. Preserve the prior passing baseline: run 48569782331 on source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed 54 smoke + 10 stress checks; docs gate 48570191071 passed for the previous documentation checkpoint.

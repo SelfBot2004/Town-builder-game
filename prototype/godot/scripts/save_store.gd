@@ -10,6 +10,12 @@ static func _is_valid_world(data: Dictionary) -> bool:
 	return candidate.load_data(data)
 
 static func save_atomic(path: String, data: Dictionary) -> Error:
+	return _save_atomic(path, data, "")
+
+# Internal fault seam used by headless tests to stop at durable transaction
+# boundaries. This simulates the on-disk state after interruption; it does not
+# emulate actual kernel cache loss or device power failure.
+static func _save_atomic(path: String, data: Dictionary, fault_stage: String = "") -> Error:
 	if not _is_valid_world(data):
 		return ERR_INVALID_DATA
 
@@ -18,6 +24,10 @@ static func save_atomic(path: String, data: Dictionary) -> Error:
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
+	if fault_stage == "after_temp_open":
+		file.close()
+		return FAILED
+
 	file.store_string(JSON.stringify(data))
 	file.flush()
 	var write_error := file.get_error()
@@ -25,6 +35,8 @@ static func save_atomic(path: String, data: Dictionary) -> Error:
 	if write_error != OK:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(temp_path))
 		return write_error
+	if fault_stage == "after_temp_flush":
+		return FAILED
 
 	var absolute_path := ProjectSettings.globalize_path(path)
 	var absolute_temp := ProjectSettings.globalize_path(temp_path)
@@ -38,12 +50,16 @@ static func save_atomic(path: String, data: Dictionary) -> Error:
 		var backup_error := DirAccess.rename_absolute(absolute_path, absolute_backup)
 		if backup_error != OK:
 			return backup_error
+	if fault_stage == "after_backup_rotation":
+		return FAILED
 
 	var replace_error := DirAccess.rename_absolute(absolute_temp, absolute_path)
 	if replace_error != OK:
 		if FileAccess.file_exists(backup_path) and not FileAccess.file_exists(path):
 			DirAccess.rename_absolute(absolute_backup, absolute_path)
 		return replace_error
+	if fault_stage == "after_primary_commit":
+		return FAILED
 	return OK
 
 static func load_best(path: String) -> Dictionary:

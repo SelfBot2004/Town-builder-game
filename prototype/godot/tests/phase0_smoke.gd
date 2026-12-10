@@ -132,5 +132,30 @@ func _run() -> void:
 	_check(SaveStoreScript.save_atomic(failed_save_path, first_data) != OK, "save reports failure when destination directory is unavailable")
 	_check(not FileAccess.file_exists(failed_save_path), "failed save does not create a false committed save")
 
+	_test_interrupted_save("after_temp_open", "primary", 100)
+	_test_interrupted_save("after_temp_flush", "primary", 100)
+	_test_interrupted_save("after_backup_rotation", "backup", 100)
+	_test_interrupted_save("after_primary_commit", "primary", 200)
+
 	print("Phase 0 smoke tests: %d checks, %d failures" % [checks, failures])
+
+func _test_interrupted_save(stage: String, expected_source: String, expected_seed: int) -> void:
+	var path := "user://phase0_fault_" + stage + ".json"
+	for suffix in ["", ".bak", ".tmp"]:
+		var absolute := ProjectSettings.globalize_path(path + suffix)
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(absolute)
+	var original := WorldModelScript.new()
+	original.world_seed = 100
+	_check(SaveStoreScript.save_atomic(path, original.to_dict()) == OK, stage + ": baseline save commits")
+	var replacement := WorldModelScript.new()
+	replacement.world_seed = 200
+	_check(SaveStoreScript._save_atomic(path, replacement.to_dict(), stage) != OK, stage + ": injected interruption is reported")
+	var recovered := SaveStoreScript.load_best(path)
+	_check(recovered.ok and recovered.source == expected_source, stage + ": recovery selects expected committed generation")
+	_check(recovered.ok and int(recovered.data.get("world_seed", -1)) == expected_seed, stage + ": recovered world seed matches commit boundary")
+	for suffix in ["", ".bak", ".tmp"]:
+		var absolute := ProjectSettings.globalize_path(path + suffix)
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(absolute)
 	quit(1 if failures > 0 else 0)

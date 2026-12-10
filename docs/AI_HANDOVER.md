@@ -228,3 +228,10 @@
 - Preserved test failure: run 48569237162 failed 4 save assertions due to JSON numeric types; fixed in commit `73da1b12ded5ac827b472aa00b8cdcdc00a734ba`, run 48569526489 PASS (52 smoke + 10 stress). Preserved docs-gate failures 48569527054 and 48569782543 due to requirement-regex false positive; wording corrected and gate 48569960640 passed.
 - Issue #1 remains OPEN / BLOCKED. Outstanding: actual power-loss/process termination at every write/flush/rename boundary; filesystem durability guarantees; schema migration; event journal/offline catch-up; polygon parcels/road routing; Android export/install and physical device performance/thermal/battery evidence.
 - Exact next task: design an explicit persistence transaction/fault-injection seam and test recovery after each simulated write/flush/rename boundary. Keep engine provisional; do not start broad gameplay until Phase 0 acceptance is met.
+
+
+### Save transaction stage recovery tests — WIP — 2026-12-10
+- Starting HEAD: `f209102596099ac2d19ef4ba196bddebaef7aa2f`; previous source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed 54 smoke + 10 stress checks; docs gate 48570191071 PASS.
+- Added internal save fault seam and four simulated interruption states: after temp open, after temp flush, after primary-to-backup rotation, and after new primary commit. Each recovery test checks selected source and world seed.
+- Important scope: deterministic simulation of on-disk transaction stages only; not real process termination, kernel cache loss, power failure or fsync durability proof.
+- New CI pending. Next inspect Godot and docs gate runs, preserve any failure, and only then record exact result.

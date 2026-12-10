@@ -118,3 +118,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Verified full-world validation on save writes and primary/backup reads; invalid JSON-world payloads cannot displace a valid backup. Treasury command ID conflicts with a different amount are rejected without mutation.
 - Handover gate run 48569960640 PASS. Earlier docs-gate regex false positives remain in QA history.
 - Issue #1 remains OPEN / BLOCKED for Android, offline catch-up/event journal, full spatial/routing, migration and actual process-crash/power-loss acceptance.
+
+
+### Save transaction stage fault injection added — CI pending — 2026-12-10
+- Added deterministic stage-interruption seam and recovery assertions for temp open, temp flush, primary backup rotation and new primary commit. Tests verify correct generation is selected after each simulated stop.
+- This does not simulate actual power loss, kernel cache loss or durable filesystem barriers. Await CI; keep issue open pending remaining Phase 0 work.

@@ -140,3 +140,9 @@
 - Docs gate failures 48569527054 and 48569782543 were caused by a false-positive backlog-ID regex match in the matrix; wording was corrected. Latest gate 48569960640 PASS.
 - Updated issue #1 with exact source/test commit and CI evidence; issue remains OPEN / BLOCKED for remaining Phase 0 acceptance.
 - Remaining: true process-crash/power-loss injection at temp-write/flush/rename boundaries, filesystem durability guarantees, schema migration, event journal/offline catch-up, parcel polygon/routing contracts and Android export/install/device profiling.
+
+
+### Save transaction interruption-stage fault seam — 2026-12-10
+- Added internal `_save_atomic` fault seam and four recovery tests at temp-open, temp-flush, primary-to-backup rotation and new-primary commit boundaries. Each simulates the on-disk state left at that stage and verifies `load_best` chooses the expected committed generation.
+- This is deterministic transaction-state fault injection, not a real process kill, kernel cache loss, physical power interruption or proof of fsync durability. Keep those limitations explicit.
+- Prior source baseline commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed run 48569782331 (54 smoke, 10 stress); docs gate 48570191071 passed. New source CI pending.

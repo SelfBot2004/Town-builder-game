@@ -115,3 +115,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - SimulationKernel command IDs are immutable payload identities: identical retries are no-ops; conflicting amount reuse is rejected. Source/test commit `f1e5d0fcb9fdfcb79fbf7b17f26ae69144866c3d` passed run 48569782331 (54 smoke assertions, 10 stress assertions, 0 failures; import/scene pass).
 - Handover gate run 48569960640 PASS. Earlier gate false positives are preserved in QA register; matrix wording corrected.
 - Persistence remains IN PROGRESS; command kernel remains IN PROGRESS. No feature status promoted beyond the tested contracts. Crash/power-loss, migration, offline, spatial and Android acceptance remain outstanding.
+
+
+### Save transaction boundary simulation tests — implementation added, CI pending — 2026-12-10
+- Internal test seam now simulates four interrupted on-disk stages and verifies recovery from primary or backup as appropriate. CI pending.
+- This is not physical power-loss/kernel-cache testing and does not establish fsync durability. Save/load remains IN PROGRESS until real interruption evidence and migration coverage are addressed.
