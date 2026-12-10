@@ -151,3 +151,9 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Combined save envelope smoke parse failure — correction pending — 2026-12-10
 - Run 48571641762 passed project import and scene launch but smoke script failed to parse because the new envelope test referenced variables before declaration and had an inferred Variant warning. Corrected with scoped typed variables and a separate legacy fixture; await rerun.
+
+
+### Combined world/simulation save envelope verified — 2026-12-10
+- Commit `3378d4324307f309649762a15182be8757e96d51` passed run 48571871751: 92 domain/persistence checks, 10 stress checks, project import and scene launch. Handover gate 48571871766 passed.
+- Combined envelope preserves command identity across reload and rejects the entire primary when either world or simulation payload is invalid; backup restores a matching pair. Legacy world-only compatibility is tested.
+- Issue #1 comment updated with exact evidence. Issue remains OPEN for offline catch-up/event journal, Android/device, geometry/routing, migration and actual power-loss durability acceptance.

@@ -212,3 +212,12 @@
 ### Combined save envelope test compile failure — 2026-12-10
 - Godot run 48571641762 on commit `23ec1d4c31f4635e239b0efa466d0d42acfe4ac5`: project import and main-scene launch passed; smoke script failed to parse. Exact errors: test block referenced `file` and `save_path` before their declarations, and inferred an untyped Variant from JSON.parse_string. Stress stage skipped. This is a test-code scope/type issue, not a runtime envelope assertion.
 - Corrective test patch uses a dedicated `game_file` variable with explicit Variant type and creates a separate legacy-save fixture instead of referencing the later world-only test path. Rerun pending.
+
+
+### Combined world/simulation envelope verified — 2026-12-10
+- Source/test commit `3378d4324307f309649762a15182be8757e96d51`; Godot run 48571871751 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571871751.
+- Exact logs inspected: project import + main scene; domain/persistence suite 92 checks / 0 failures; bounded stress suite 10 checks / 0 failures.
+- New tests prove world + simulation are committed as one versioned envelope; command ID/payload dedupe survives combined save/load; invalid simulation state rejects the entire primary and recovers the matching world+simulation backup; legacy world-only saves remain readable with explicit legacy flag/default empty kernel snapshot.
+- Preserved failed attempt run 48571641762: import and scene passed, smoke script failed to parse due to test variable scope and Variant inference; corrected in commit `3378d432` and full pipeline passed.
+- Handover gate run 48571871766 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571871766.
+- This is still not a complete event journal, offline catch-up or physical power-loss durability proof. Android export/device acceptance remains NOT RUN.

@@ -280,3 +280,14 @@
 ### Combined save envelope test parse correction — WIP — 2026-12-10
 - Starting HEAD `23ec1d4c31f4635e239b0efa466d0d42acfe4ac5`; docs gate 48571641612 PASS. Godot run 48571641762: import and scene passed, smoke script parse failed because envelope test referenced variables before declaration and inferred Variant under warnings-as-errors; stress skipped.
 - Corrected test variable scope and explicit JSON parse Variant typing; legacy compatibility test now uses a dedicated legacy save fixture. Rerun pending.
+
+
+### Latest verified combined save checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD for this docs refresh: `3378d4324307f309649762a15182be8757e96d51`.
+- Godot run 48571871751 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571871751. Exact logs inspected: project import + main scene; domain/persistence 92/92; bounded stress 10/10.
+- Handover gate run 48571871766 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571871766.
+- SaveStore now supports versioned world+simulation envelope; both components validate before writing and recovery candidate selection. Invalid simulation state rejects the whole primary, and backup restores the matching pair. Legacy world-only saves remain readable with explicit flag/default empty kernel state.
+- Command ID/payload ledger survives JSON snapshot restoration and combined save/load, preventing duplicate treasury application after restart.
+- Preserved failure run 48571641762: test script parse error from variable scope/type; corrected in `3378d432`, run 48571871751 passed 92 smoke + 10 stress.
+- Next exact task: design and implement bounded offline catch-up cursor with deterministic resumable ticks, clock rollback/future timestamp handling, and interruption-safe checkpoints. Current kernel has deterministic ticks/snapshot but no elapsed-time scheduler or event journal.
+- Issue #1 remains OPEN / BLOCKED for Android export/install and device profiling, offline catch-up/event journal, parcel geometry/road routing, migration and real process/power-loss durability tests. Engine remains provisional.

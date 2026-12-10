@@ -182,3 +182,11 @@
 ### Combined save envelope test scope correction — 2026-12-10
 - First CI run 48571641762 failed at smoke-script parse: combined envelope tests referenced local `file` / `save_path` variables before declaration and inferred JSON parse output as Variant under warnings-as-errors. Project import and main scene passed; stress skipped.
 - Fixed by using a dedicated explicitly typed game-file variable and a standalone legacy-world fixture. Preserve the parse failure; rerun pending.
+
+
+### Combined game-save envelope verified — 2026-12-10
+- SaveStore now supports a versioned atomic envelope for world + simulation state, validating both domains before commit and before choosing primary/backup. Invalid simulation data invalidates the whole save candidate, preventing mismatched world and kernel generations.
+- Legacy world-only Phase 0 saves remain readable through an explicit compatibility path that returns a fresh empty simulation snapshot and a legacy flag.
+- Commit `3378d4324307f309649762a15182be8757e96d51` passed run 48571871751: import + scene launch; 92/92 domain/persistence assertions; 10/10 stress assertions. Handover gate 48571871766 PASS.
+- First envelope test attempt run 48571641762 failed at script parse due to local variable scope/type; failure preserved and corrected in `3378d432`.
+- Issue #1 updated with evidence. Next step: define offline catch-up cursor semantics and bounded deterministic tick processing; kernel snapshot is now restorable and persisted together with the world, but no offline catch-up is implemented.

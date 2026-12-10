@@ -148,3 +148,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Combined save envelope test compile correction — CI pending — 2026-12-10
 - Run 48571641762 import/scene passed but smoke script failed to parse due to test variable scope and inferred Variant warnings. Test variables were corrected; rerun pending. No save-envelope test result is claimed.
+
+
+### Combined game-save envelope — AUTOMATED TESTED
+- Versioned world+simulation envelope passed run 48571871751 on `3378d4324307f309649762a15182be8757e96d51`: 92/92 domain/persistence checks, 10/10 stress checks; project import and scene launch pass.
+- Tests prove command dedupe survives combined save/load, invalid simulation section rejects the entire primary, backup restores matching world+simulation generation, and legacy world-only save remains readable. Gate 48571871766 PASS.
+- Offline catch-up/event journal and physical Android/power-loss acceptance remain NOT IMPLEMENTED / NOT RUN. Save system remains IN PROGRESS overall.
