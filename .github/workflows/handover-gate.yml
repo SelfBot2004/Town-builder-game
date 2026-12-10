@@ -26,38 +26,72 @@ jobs:
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            CHANGED="$(git diff --name-only "$PR_BASE_SHA...$PR_HEAD_SHA")"
-          else
-            CHANGED="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
-          fi
-
-          echo "Changed files:"
-          printf '%s\n' "$CHANGED"
 
           require_file() {
-            local required="$1"
-            if ! grep -Fxq "$required" <<< "$CHANGED"; then
+            local changed_files="$1"
+            local required="$2"
+            if ! grep -Fxq "$required" <<< "$changed_files"; then
               echo "::error::Required checkpoint file was not updated: $required"
               exit 1
             fi
           }
 
-          require_file "docs/AI_HANDOVER.md"
+          check_commit() {
+            local commit="$1"
+            local changed
+            changed="$(git diff-tree --no-commit-id --name-only -r -m "$commit")"
+            echo "Checking commit $commit"
+            printf '%s\n' "$changed"
+            require_file "$changed" "docs/AI_HANDOVER.md"
 
-          SOURCE_CHANGED=false
-          while IFS= read -r file; do
-            case "$file" in
-              *.gd|*.cs|*.kt|*.java|*.ts|*.tsx|*.js|*.json|*.tscn|*.tres|*.res|*.png|*.webp|*.jpg|*.jpeg|*.svg|*.glsl|*.shader)
-                SOURCE_CHANGED=true
-                ;;
-            esac
-          done <<< "$CHANGED"
+            local source_changed=false
+            while IFS= read -r file; do
+              case "$file" in
+                *.gd|*.cs|*.kt|*.java|*.ts|*.tsx|*.js|*.json|*.tscn|*.tres|*.res|*.png|*.webp|*.jpg|*.jpeg|*.svg|*.glsl|*.shader)
+                  source_changed=true
+                  ;;
+              esac
+            done <<< "$changed"
 
-          if [[ "$SOURCE_CHANGED" == "true" ]]; then
-            require_file "docs/DEVELOPMENT_LOG.md"
-            require_file "docs/QA_TEST_REGISTER.md"
-            require_file "docs/SYSTEM_COMPLETION_MATRIX.md"
+            if [[ "$source_changed" == "true" ]]; then
+              require_file "$changed" "docs/DEVELOPMENT_LOG.md"
+              require_file "$changed" "docs/QA_TEST_REGISTER.md"
+              require_file "$changed" "docs/SYSTEM_COMPLETION_MATRIX.md"
+            fi
+          }
+
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            CHANGED="$(git diff --name-only "$PR_BASE_SHA...$PR_HEAD_SHA")"
+            require_file "$CHANGED" "docs/AI_HANDOVER.md"
+
+            SOURCE_CHANGED=false
+            while IFS= read -r file; do
+              case "$file" in
+                *.gd|*.cs|*.kt|*.java|*.ts|*.tsx|*.js|*.json|*.tscn|*.tres|*.res|*.png|*.webp|*.jpg|*.jpeg|*.svg|*.glsl|*.shader)
+                  SOURCE_CHANGED=true
+                  ;;
+              esac
+            done <<< "$CHANGED"
+
+            if [[ "$SOURCE_CHANGED" == "true" ]]; then
+              require_file "$CHANGED" "docs/DEVELOPMENT_LOG.md"
+              require_file "$CHANGED" "docs/QA_TEST_REGISTER.md"
+              require_file "$CHANGED" "docs/SYSTEM_COMPLETION_MATRIX.md"
+            fi
+          else
+            if [[ -z "$PUSH_BEFORE" || "$PUSH_BEFORE" =~ ^0+$ ]]; then
+              COMMITS="$(git rev-list -n 1 "$GITHUB_SHA")"
+            else
+              COMMITS="$(git rev-list "$PUSH_BEFORE..$GITHUB_SHA")"
+            fi
+            if [[ -z "$COMMITS" ]]; then
+              COMMITS="$GITHUB_SHA"
+            fi
+            while IFS= read -r commit; do
+              [[ -z "$commit" ]] && continue
+              check_commit "$commit"
+            done <<< "$COMMITS"
           fi
