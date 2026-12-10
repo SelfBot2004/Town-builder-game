@@ -10,8 +10,10 @@ func apply_treasury_delta(command_id: String, amount: int) -> bool:
 		return false
 	# Repeated delivery is an acknowledged no-op, not a second transaction.
 	if applied_command_ids.has(command_id):
-		return true
-	applied_command_ids[command_id] = true
+		# A command ID identifies one immutable payload. Replays are safe, but
+		# reusing an ID for a different amount is a conflict, not a duplicate.
+		return int(applied_command_ids[command_id]) == amount
+	applied_command_ids[command_id] = amount
 	treasury += amount
 	return true
 

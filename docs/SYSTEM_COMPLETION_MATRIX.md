@@ -95,5 +95,11 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### JSON numeric normalization correction — 2026-12-10
 - First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
-- Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
+- Corrective change now accepts finite, exactly integral JSON numbers within the JSON exact-integer precision range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
 - Full regression suite must rerun; no passing result claimed yet.
+
+
+### Save validation and command identity follow-up — 2026-12-10
+- SaveStore's complete-world validation and JSON numeric normalization passed run 48569526489: 52/52 domain/persistence checks and 10/10 stress checks, with import and scene launch passing.
+- Handover gate 48569527054 failed only in the Markdown requirement-reference validator: the text `IEEE-754` matched the backlog-ID pattern. Correct the wording and preserve this gate failure in QA history.
+- SimulationKernel command IDs are now being hardened so a duplicate ID with a conflicting amount is rejected, rather than incorrectly acknowledged as a replay. New regression test and CI pending.

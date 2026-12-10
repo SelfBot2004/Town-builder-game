@@ -144,3 +144,10 @@
 - First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
 - Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
 - Full regression suite must rerun; no passing result claimed yet.
+
+
+### Save validation correction passed; documentation gate defect preserved — 2026-12-10
+- Corrected commit `73da1b12ded5ac827b472aa00b8cdcdc00a734ba` passed Godot 4.7.2 run 48569526489: project import and main-scene launch passed; domain/persistence suite 52 checks / 0 failures; bounded stress suite 10 checks / 0 failures. Exact logs inspected: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48569526489.
+- The previous attempt run 48569237162 failed 4 save assertions because JSON numeric values were parsed as floats while the world validator required integer Variants. The validator now accepts finite exactly integral JSON numeric values within the safe exact-integer range and normalizes them to integers before committing state. The full regression suite then passed.
+- Handover gate run 48569527054 FAILED because the documentation validator interpreted the phrase `IEEE-754` in the system matrix as an undefined backlog requirement ID. This is a documentation wording/regex false positive, not a source or Godot failure. The exact failure is preserved here; wording is being corrected.
+- Current save evidence is headless CI only; no physical-device or process-crash/power-loss proof.

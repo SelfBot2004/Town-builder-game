@@ -198,3 +198,13 @@
 - First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
 - Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
 - Full regression suite must rerun; no passing result claimed yet.
+
+
+### Save validation pass and command-payload idempotency fix — active checkpoint — 2026-12-10
+- Branch `phase0/godot-prototype`; starting HEAD `73da1b12ded5ac827b472aa00b8cdcdc00a734ba`.
+- Save validation correction passed Godot run 48569526489: project import + main scene, smoke 52/52, stress 10/10. Logs inspected.
+- Preserved first attempt run 48569237162 failure: four save assertions failed because parsed JSON integral values were represented as floats; fixed by exact-integral numeric acceptance and normalization.
+- Handover gate run 48569527054 failed only because wording `IEEE-754` was matched by the requirement-ID regex. QA history updated and wording changed to avoid false positive.
+- Additional source audit found conflicting payloads under the same treasury command ID were silently acknowledged. Updated SimulationKernel so only an identical command payload is idempotently acknowledged; same ID/different amount is rejected. Added regression assertions. CI pending.
+- Files changed this checkpoint: `prototype/godot/scripts/simulation_kernel.gd`, `prototype/godot/tests/phase0_smoke.gd`, plus QA/development/matrix/issue/handover records.
+- Next: inspect new Godot and docs gate runs. Do not promote any system beyond the narrow tests passed.

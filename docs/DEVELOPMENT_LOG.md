@@ -118,3 +118,10 @@
 - First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
 - Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
 - Full regression suite must rerun; no passing result claimed yet.
+
+
+### Save validation JSON normalization verified; follow-up idempotency hardening — 2026-12-10
+- SaveStore now validates complete world data before writing and before selecting primary/backup candidates. WorldModel accepts only finite integral JSON numeric values within exact precision limits and normalizes them back to integer state.
+- Godot run 48569526489 PASS on `73da1b12ded5ac827b472aa00b8cdcdc00a734ba`: project import + scene launch; 52 domain/persistence assertions, 0 failures; 10 stress assertions, 0 failures. The earlier save-validation attempt failed 4 assertions due to JSON numeric type handling; failure and correction retained in QA register.
+- Documentation gate run 48569527054 FAILED because the phrase `IEEE-754` was misread by the backlog-ID regex as an undefined requirement. This is recorded in QA; wording is corrected in this checkpoint.
+- Additional logic review found command IDs were treated as duplicate even when a retry reused the ID with a different treasury amount. Kernel now treats command ID as an immutable payload identity: same ID/same amount is an idempotent acknowledgement; same ID/different amount is rejected without mutation. Regression assertions added; CI pending.

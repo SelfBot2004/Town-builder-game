@@ -99,3 +99,10 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - First save-integrity patch CI run 48569237162 FAILED: project import and scene launch passed, but save smoke assertions failed because parsed JSON numeric values were represented as floats while `WorldModel.load_data` accepted only TYPE_INT. The failure and skipped stress step are preserved.
 - Corrective change now accepts finite, exactly integral JSON numbers within the IEEE-754 exact integer range, then normalizes seed, cell edits, parcel coordinates and road-node coordinates back to integers before assigning state. Non-integral, non-finite and out-of-safe-range numeric values remain rejected.
 - Full regression suite must rerun; no passing result claimed yet.
+
+
+### Save validator pass and command payload collision found — 2026-12-10
+- Save integrity patch commit `73da1b12ded5ac827b472aa00b8cdcdc00a734ba` passed Godot run 48569526489 (52 domain/persistence checks, 10 stress checks; import and scene launch pass). Earlier failed attempt due to JSON number typing is preserved in QA history.
+- Docs gate 48569527054 failed on a false-positive requirement ID match for the phrase `IEEE-754`; correcting wording.
+- Further source review found `apply_treasury_delta` acknowledged any repeated command ID, even if the replay carried a different amount. This could silently hide command-ID collisions. The kernel is being changed to reject conflicting payloads; regression test pending.
+- Issue #1 remains OPEN / BLOCKED pending Android, offline, spatial, migration and full crash-interruption acceptance.

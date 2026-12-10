@@ -85,6 +85,8 @@ func _run() -> void:
 	_check(sim.apply_treasury_delta("command:seed-grant", 25), "first command is applied")
 	_check(sim.apply_treasury_delta("command:seed-grant", 25), "duplicate command is acknowledged")
 	_check(sim.treasury == 25, "duplicate command cannot duplicate treasury")
+	_check(not sim.apply_treasury_delta("command:seed-grant", 100), "reused command ID with a different payload is rejected")
+	_check(sim.treasury == 25, "conflicting command replay cannot mutate treasury")
 	sim.apply_treasury_delta("command:second-grant", 10)
 	_check(sim.snapshot().applied_command_ids == ["command:second-grant", "command:seed-grant"], "simulation snapshots sort command IDs deterministically")
 	sim.advance_tick()
