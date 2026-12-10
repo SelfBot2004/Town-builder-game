@@ -28,3 +28,12 @@
 - Godot run 48560881058 remained IN PROGRESS with the smoke-test step active and no downloadable job logs exposed by GitHub at the time checked. This is unresolved, not a pass or failure.
 - Changed the smoke runner to execute directly from SceneTree initialization and explicitly close save files; added a 120-second process timeout and reduced the job timeout to five minutes. This bounds a possible stuck runner without changing test assertions.
 - Next: verify the new run and inspect logs from both attempts. Do not mark tests passing until the exact run concludes successfully.
+
+
+### Repository gate failure and corrective checkpoint
+- Current branch HEAD before this correction: `36bc8cbc3e13b09c94e736dd088a83243676f1a2`.
+- Handover gate run 48561362173: FAILED. Exact log: commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2` changed Godot source and QA/handover/development records but omitted `docs/SYSTEM_COMPLETION_MATRIX.md`. The workflow correctly rejected the commit. This is a process-record omission, not a Godot runtime result.
+- Corrective action: update the system matrix in this checkpoint and preserve the failed run in QA history. Future source/code commits must include all four records required by AGENTS.md.
+- Previous handover gate run 48561172379 on commit `e00b2d05ed0131d3ff19b1e544ad1cf13ec8b213`: PASS.
+- Godot smoke run 48561362272 on commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2`: IN PROGRESS at this checkpoint; no test outcome claimed. Earlier run 48560881058 also remains IN PROGRESS and has not exposed logs.
+- Next action: verify whether either Godot run completes; inspect logs; if the process remains stuck, replace the runner mechanism rather than repeating the same invocation.

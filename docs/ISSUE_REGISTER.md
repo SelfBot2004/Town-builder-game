@@ -30,3 +30,10 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Regression test and exact result:
 - Remaining acceptance criteria:
 - Next action:
+
+
+## Phase 0 implementation checkpoint — 2026-12-10
+- Branch: `phase0/godot-prototype`; latest inspected HEAD before this record correction: `36bc8cbc3e13b09c94e736dd088a83243676f1a2`.
+- Godot candidate project and initial headless suite have been added. Engine remains provisional; issue #1 stays OPEN until Android export/install and target-device proof are complete.
+- Handover gate run 48561362173 failed because a source-changing diagnostic commit omitted the system matrix. This process failure is recorded in `QA_TEST_REGISTER.md`; correction is in the next checkpoint.
+- Godot smoke runs 48560881058 and 48561362272 were still in progress at the last check. Do not treat them as passed.

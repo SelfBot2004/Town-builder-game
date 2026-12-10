@@ -23,3 +23,9 @@
 ### Smoke-run diagnostic adjustment
 - Godot run 48560881058 remained IN PROGRESS with its test step active; no job logs were yet available. No result is inferred.
 - Updated test runner to execute synchronously during SceneTree initialization, explicitly close files and bound the process to 120 seconds (job timeout five minutes). This is a diagnostic change, not evidence of a fix; verify the subsequent run.
+
+
+### Handover-gate failure preserved
+- Run 48561362173 FAILED on commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2` because `docs/SYSTEM_COMPLETION_MATRIX.md` was omitted from a source-changing commit. Exact workflow log confirmed the missing required file. The gate behaved as designed.
+- Corrective checkpoint adds the missing matrix update and records this failure; do not rewrite the prior result.
+- Godot headless runs 48560881058 and 48561362272 remain IN PROGRESS at this check; no smoke-test result is claimed.

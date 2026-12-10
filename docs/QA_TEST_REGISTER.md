@@ -25,3 +25,12 @@
 - Observed status: IN PROGRESS beyond the expected short smoke-test duration; test step active, job logs not yet available from GitHub's log endpoint.
 - Result: UNRESOLVED. Do not classify as pass, failure or timeout until GitHub reports completion and logs are inspected.
 - Follow-up change: direct SceneTree initialization and explicit 120-second command timeout; a new CI run will provide the next result.
+
+
+### Preserved handover-gate failure — 2026-12-10
+- Check type: AI Handover and Documentation Gate.
+- Branch/commit: `phase0/godot-prototype` / `36bc8cbc3e13b09c94e736dd088a83243676f1a2`.
+- Run 48561362173: FAILED — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48561362173.
+- Exact failure: source-changing commit omitted required `docs/SYSTEM_COMPLETION_MATRIX.md`; gate step exited 1 before Markdown/reference checks. This is a repository process failure, not a Godot test failure.
+- Corrective action: matrix updated in the next checkpoint; prior failure remains recorded.
+- Godot smoke runs 48560881058 and 48561362272: IN PROGRESS at this update; no result claimed.

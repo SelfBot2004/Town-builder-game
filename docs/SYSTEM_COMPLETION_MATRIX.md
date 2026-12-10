@@ -16,3 +16,9 @@
 | Android performance / thermal acceptance | PLANNED | No device build or measurements. | Export and profile a named workload on target phone. |
 
 No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype code and unexecuted tests are not evidence of runtime correctness.
+
+
+### Phase 0 CI record correction — 2026-12-10
+- The diagnostic source commit `36bc8cbc3e13b09c94e736dd088a83243676f1a2` omitted this matrix and failed handover gate run 48561362173. The gate log identified the missing file exactly.
+- This entry corrects the project record. No system status is promoted based on the failed process gate.
+- Godot smoke runs 48560881058 and 48561362272 remain unresolved/in progress; the smoke suite is not yet AUTOMATED TESTED.
