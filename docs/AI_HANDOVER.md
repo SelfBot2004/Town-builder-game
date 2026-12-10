@@ -91,3 +91,12 @@
 - Handover/documentation gate run 48562256232: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48562256232.
 - This validates project import, headless main-scene launch and the narrow deterministic/save smoke suite on a GitHub Linux runner. It does not validate Android export, GPU renderer behaviour, touch input, target-device performance or offline progression.
 - Next exact action remains Android editor/import/export/install on the target phone, then renderer and performance measurement. Issue #1 remains OPEN.
+
+
+### Current HEAD refresh after project-load evidence
+- Current branch: `phase0/godot-prototype`.
+- Current HEAD: `525d68d566c19294a7c2f2a8ad698eddd3492942` (documentation-only evidence refresh; source/workflow implementation is at parent `6434629e534203c322d2c9369ce114c946c91ea0`).
+- Godot project import + main-scene launch + 21-check smoke suite: PASS, run 48562256089.
+- Handover gate on implementation commit 6434629e534203c322d2c9369ce114c946c91ea0: PASS, run 48562256232.
+- Handover gate for current documentation HEAD, run 48562407096: IN PROGRESS at refresh; verify before next checkpoint.
+- No Android export/install/device test has been performed. Issue #1 remains OPEN.
