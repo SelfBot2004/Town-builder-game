@@ -21,3 +21,10 @@
 - Issue #1 comment added (comment ID 7588228206) with scope and current evidence. Issue remains OPEN.
 - Local execution attempt was unavailable because the authoring container could not resolve github.com to download the pinned Godot executable. This is an environment limitation, not a test failure.
 - Immediate next action: retrieve the exact Godot CI result/logs, fix any parser/runtime issue in a new checkpoint, then proceed to Android import/export/device validation.
+
+
+### Bounded smoke-run diagnostic checkpoint
+- Current branch HEAD before this diagnostic patch: `e00b2d05ed0131d3ff19b1e544ad1cf13ec8b213`.
+- Godot run 48560881058 remained IN PROGRESS with the smoke-test step active and no downloadable job logs exposed by GitHub at the time checked. This is unresolved, not a pass or failure.
+- Changed the smoke runner to execute directly from SceneTree initialization and explicitly close save files; added a 120-second process timeout and reduced the job timeout to five minutes. This bounds a possible stuck runner without changing test assertions.
+- Next: verify the new run and inspect logs from both attempts. Do not mark tests passing until the exact run concludes successfully.

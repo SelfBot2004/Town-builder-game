@@ -8,7 +8,7 @@ var failures: int = 0
 var checks: int = 0
 
 func _initialize() -> void:
-	call_deferred("_run")
+	_run()
 
 func _check(condition: bool, label: String) -> void:
 	checks += 1
@@ -64,7 +64,7 @@ func _run() -> void:
 	if file != null:
 		file.store_string("{broken json")
 		file.flush()
-	file = null
+		file.close()
 	var recovered := SaveStoreScript.load_best(save_path)
 	_check(recovered.ok and recovered.source == "backup", "corrupt primary recovers from last known-good backup")
 	_check(int(recovered.data.world_seed) == 123456, "backup contains previous committed world")

@@ -9,7 +9,7 @@ static func save_atomic(path: String, data: Dictionary) -> Error:
 		return FileAccess.get_open_error()
 	file.store_string(JSON.stringify(data))
 	file.flush()
-	file = null
+	file.close()
 
 	var absolute_path := ProjectSettings.globalize_path(path)
 	var absolute_temp := ProjectSettings.globalize_path(temp_path)
@@ -46,8 +46,10 @@ static func _read_valid(path: String) -> Variant:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return null
+	var contents := file.get_as_text()
+	file.close()
 	var parser := JSON.new()
-	if parser.parse(file.get_as_text()) != OK:
+	if parser.parse(contents) != OK:
 		return null
 	var value: Variant = parser.data
 	if not (value is Dictionary):

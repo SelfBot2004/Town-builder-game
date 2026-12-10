@@ -18,3 +18,8 @@
 - Godot headless smoke run 48560881058: IN PROGRESS at refresh; outcome not yet available, so no pass is claimed.
 - Local Godot execution was not possible because the container could not resolve github.com to retrieve the pinned executable. CI is the active execution environment.
 - Issue #1 remains open; no Android or device evidence exists.
+
+
+### Smoke-run diagnostic adjustment
+- Godot run 48560881058 remained IN PROGRESS with its test step active; no job logs were yet available. No result is inferred.
+- Updated test runner to execute synchronously during SceneTree initialization, explicitly close files and bound the process to 120 seconds (job timeout five minutes). This is a diagnostic change, not evidence of a fix; verify the subsequent run.

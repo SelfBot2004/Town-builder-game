@@ -19,3 +19,9 @@
 - Branch/commit: `phase0/godot-prototype` / `3bd54b6ecdc72b024be66e84fd17eca0d2f3ffdd`.
 - Run 48560881058: IN PROGRESS at this refresh — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48560881058. Do not record a pass/failure until the workflow completes and its logs are inspected.
 - Local execution unavailable: authoring container DNS could not resolve github.com to download Godot; this is not a test result.
+
+
+### Diagnostic note — Godot smoke run 48560881058
+- Observed status: IN PROGRESS beyond the expected short smoke-test duration; test step active, job logs not yet available from GitHub's log endpoint.
+- Result: UNRESOLVED. Do not classify as pass, failure or timeout until GitHub reports completion and logs are inspected.
+- Follow-up change: direct SceneTree initialization and explicit 120-second command timeout; a new CI run will provide the next result.
