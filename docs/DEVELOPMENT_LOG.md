@@ -34,3 +34,9 @@
 ### Smoke runner bounded-execution update
 - The previous smoke workflow (run 48561362272) remained in progress at its test step after the direct-initialization patch; no log output was available. Root cause remains unknown.
 - Updated the workflow to use Godot `--quit-after 5`, a 120-second process timeout and a required summary-line grep. This is a guard against a hung or uninvoked runner, not a claim that tests pass.
+
+
+### Godot save-store compile defect
+- Godot 4.7.2 run 48561693470 FAILED at compile/runtime: `WorldModel` was not visible in the save-store script, and two Variant inference warnings were treated as errors. The save test could not call the static save method after dependent-script compilation failed.
+- The preceding 16 assertions for coordinate mapping, deterministic terrain, chunk edit persistence, parcel/road references, serialization and command/tick behavior printed PASS. The overall suite did not pass because save tests were blocked.
+- Corrected SaveStore by preloading the world model script and explicitly typing parsed candidates as Variant. Await the next run before claiming the fix.

@@ -40,3 +40,12 @@
 - Observed: still IN PROGRESS at the test step after the direct SceneTree initialization update; no logs returned by the job-log endpoint at time of inspection.
 - Result remains UNRESOLVED; no pass/failure inferred.
 - New workflow command includes a five-frame quit guard and requires the test summary line, so a runner that exits without executing tests will fail visibly. New run pending.
+
+
+### Godot smoke test failure — 2026-12-10
+- Check type: Godot 4.7.2 headless smoke tests.
+- Branch/commit: `phase0/godot-prototype` / `a7efe0ee14d967f0e4abd7f4662ec60dfca0509f`.
+- Run 48561693470: FAILED — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48561693470.
+- Exact errors: `Identifier "WorldModel" not declared in the current scope` at `save_store.gd:57`; two warnings about inferred Variant values treated as errors at lines 35 and 38; subsequent `save_atomic` call unavailable because the dependent script failed compilation.
+- Partial output: 16 earlier assertions passed for negative/positive chunk mapping, deterministic terrain, chunk edit persistence, parcel ID uniqueness, road graph reference validation, world serialization, idempotent treasury command and logical tick. The save/backup assertions did not execute successfully; overall suite FAILED.
+- Fix committed in the next source checkpoint: preload WorldModel explicitly and annotate Variant values. Regression result pending.

@@ -45,3 +45,12 @@
 - Added a five-frame Godot quit guard and a required summary-line check to the CI command. The process now has both a 120-second shell timeout and a five-minute job timeout. This prevents an unattended CI hang and makes a missing test-runner invocation fail rather than silently pass.
 - Handover gate run 48561538081 for commit `c3c9680bdd772600e3a044150a551957531a0365` was QUEUED at this patch preparation; inspect its exact outcome.
 - Next: inspect the new smoke workflow run and preserve the exact output/result.
+
+
+### First Godot compile failure and fix checkpoint
+- Current branch HEAD before this fix: `a7efe0ee14d967f0e4abd7f4662ec60dfca0509f`.
+- Godot 4.7.2 run 48561693470 FAILED. Exact log showed: `WorldModel` was not declared in `save_store.gd`; two local variables inferred from Variant triggered warnings-as-errors; the save smoke test then could not call `save_atomic` because the dependent script failed to compile.
+- Earlier world/terrain/chunk/parcel/road/simulation assertions did execute and printed PASS (16 assertions before save-store call); this is partial test execution, not a passing suite.
+- Fix: preload the world model script explicitly in SaveStore and use its schema constant; annotate parsed save candidates as Variant. Full suite must rerun before any status promotion.
+- Handover gate run 48561693422 for commit `a7efe0ee14d967f0e4abd7f4662ec60dfca0509f` was queued at inspection; refresh its result.
+- Next exact action: run the complete headless suite on the fixed save-store script and inspect all output.

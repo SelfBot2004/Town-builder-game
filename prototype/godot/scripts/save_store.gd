@@ -1,6 +1,8 @@
 class_name SaveStore
 extends RefCounted
 
+const WorldModelScript = preload("res://scripts/world_model.gd")
+
 static func save_atomic(path: String, data: Dictionary) -> Error:
 	var temp_path := path + ".tmp"
 	var backup_path := path + ".bak"
@@ -32,10 +34,10 @@ static func save_atomic(path: String, data: Dictionary) -> Error:
 	return OK
 
 static func load_best(path: String) -> Dictionary:
-	var primary := _read_valid(path)
+	var primary: Variant = _read_valid(path)
 	if primary != null:
 		return {"ok": true, "data": primary, "source": "primary"}
-	var backup := _read_valid(path + ".bak")
+	var backup: Variant = _read_valid(path + ".bak")
 	if backup != null:
 		return {"ok": true, "data": backup, "source": "backup"}
 	return {"ok": false, "data": {}, "source": "none"}
@@ -54,6 +56,6 @@ static func _read_valid(path: String) -> Variant:
 	var value: Variant = parser.data
 	if not (value is Dictionary):
 		return null
-	if int(value.get("schema_version", -1)) != WorldModel.SCHEMA_VERSION:
+	if int(value.get("schema_version", -1)) != WorldModelScript.SCHEMA_VERSION:
 		return null
 	return value

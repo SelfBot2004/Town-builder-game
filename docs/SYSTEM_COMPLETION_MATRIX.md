@@ -26,3 +26,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Smoke runner diagnostic status
 - Smoke run 48561362272 remained unresolved/in progress. Workflow now includes a bounded quit guard and requires an explicit test summary line; no test status promotion is justified until the new run completes successfully.
+
+
+### Godot 4.7.2 smoke-test result — 2026-12-10
+- Run 48561693470 FAILED on commit `a7efe0ee14d967f0e4abd7f4662ec60dfca0509f` due to SaveStore script compile errors (unresolved global class reference and warnings-as-errors for inferred Variant values). Sixteen earlier non-save assertions printed PASS, but the suite as a whole failed.
+- Save/load/recovery remains IN PROGRESS and is not validated. A targeted compile fix has been prepared; wait for the next full suite result.
