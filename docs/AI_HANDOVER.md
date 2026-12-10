@@ -5,8 +5,8 @@ Mandatory start gate: read AGENTS.md, this file, then docs/AI_INSTRUCTIONS.md in
 ## Current checkpoint
 - Repository: https://github.com/SelfBot2004/Town-builder-game
 - Branch: development (main untouched).
-- Starting HEAD for this coordinated specification checkpoint: fba6d8724edb5b7de567eaed4143dbca582aaff1.
-- This commit updates this handover and all relevant records together. Refresh the branch ref for the resulting exact HEAD.
+- Current development HEAD: dabbaf7bde1c713bc0f455da5cbe82078de6803b.
+- Coordinated specification checkpoint commit: dabbaf7bde1c713bc0f455da5cbe82078de6803b.
 - State: PLANNED — research/specification only. No gameplay code or tests exist.
 - New detailed rules: docs/CROSS_SYSTEM_LOGIC_AND_RULES.md.
 - GitHub blocker: issue #1, OPEN — https://github.com/SelfBot2004/Town-builder-game/issues/1.
@@ -14,7 +14,7 @@ Mandatory start gate: read AGENTS.md, this file, then docs/AI_INSTRUCTIONS.md in
 ## Verified CI history
 - Latest pre-work run 48554756160 (run 29): FAIL. Exact job log says commit acc9e462e12be4b52875e2e906487f870c7a2dc9 changed only docs/QA_TEST_REGISTER.md and failed because docs/AI_HANDOVER.md was not updated. This is a checkpoint-process failure, not a gameplay test.
 - Earlier successful handover-gate runs 26 and 28 are recorded in the previous handover/QA history. Historical failures remain preserved.
-- New coordinated commit's gate result is pending inspection. Never infer pass from workflow creation or commit success.
+- Run 48555973345 (run 31), commit dabbaf7bde1c713bc0f455da5cbe82078de6803b: PASS. Exact run: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48555973345. This verifies the documentation handover gate only, not gameplay or Android runtime.
 
 ## What this checkpoint changes
 - Adds docs/CROSS_SYSTEM_LOGIC_AND_RULES.md: simulation tick/invariants, autonomous leader mandates and anti-runaway limits, settlement identity versus built-up footprint versus jurisdiction, merger transaction, parcel/property rules, ledgers/labour/trade, world/chunk persistence, building lifecycle/heritage, offline catch-up, balance and phone UI.
@@ -34,8 +34,7 @@ Verified: branch and starting HEAD inspected; mandatory documents read; run 29 e
 Not verified: automated documentation lint/link validation, gameplay/unit/integration tests, engine prototype, Android export/install, device performance, save/load or offline simulation. Do not claim any of these passed.
 
 ## Exact next actions
-1. Inspect Actions run for the coordinated commit and its exact job log; record result in QA register and handover.
-2. If gate passes, proceed with issue #1: minimal engine/world/persistence/offline prototype plan and measurable device test. If it fails, diagnose actual log and fix in a new coordinated commit.
+1. Proceed with issue #1: minimal engine/world/persistence/offline prototype plan and measurable device test.
 3. Do not start broad gameplay implementation until Phase 0 decisions are supported by prototype evidence.
 4. Keep issue #1 open until its acceptance criteria are verified.
 
