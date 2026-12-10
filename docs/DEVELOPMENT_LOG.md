@@ -28,3 +28,12 @@ Chronological project record. Append new entries; do not erase historical outcom
 - Added detailed cross-system rules and corrected first-slice sequencing.
 - Created GitHub issue #1 for remaining Phase 0 prototype and target-device evidence.
 - Project remains PLANNED. No gameplay source, gameplay tests, Android build or device test performed.
+
+
+## 2026-12-10 — Requirements baseline operationalised
+
+- Added canonical backlog and product decision baseline in commit 585ce4af51bcf7725d263505ae807a71c0806470.
+- Requirements baseline handover/QA refresh committed as 14a26ee941581bee0c82010a34a126ede963a2f1; run 48557764667 (run 35) PASS for the handover gate only.
+- Updated GitHub issue #1 with the concrete FND-001–FND-015 technical proof tasks and measurable acceptance criteria in commit e97fb50f84137d00d22c382774fd425c457ef868. Its workflow result was not returned by the commit-run query at time of recording.
+- Aligned this log and system matrix with the canonical requirement phases. No gameplay source or tests were created.
+- Manual documentation review only. Markdown/link lint, gameplay tests, Android build/export/install, save/load, offline simulation and device profiling NOT RUN.

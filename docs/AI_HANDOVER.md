@@ -45,7 +45,15 @@ Issue #1 remains OPEN. Complete a minimal engine/render/export spike and headles
 - Save/load and physical-device performance: NOT RUN.
 - Requirements baseline commit 585ce4af51bcf7725d263505ae807a71c0806470: run 48557661438 (run 34), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557661438.
 - Handover/QA evidence refresh 14a26ee941581bee0c82010a34a126ede963a2f1: run 48557764667 (run 35), PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48557764667.
-- Both runs validate the handover gate only, not game design correctness, gameplay, Android build or device runtime.
+- Issue #1 scope/acceptance refreshed in commit e97fb50f84137d00d22c382774fd425c457ef868. Workflow result was not returned by the commit-run query; do not assume it passed.
+- Handover-gate passes validate checkpoint policy only, not design correctness, gameplay, Android build or device runtime.
 
 ## Session rules
 During active work, check in every 10 minutes with concrete task/status, changed files, actual tests, blockers and next action. Commit coherent work with handover/log/QA/matrix records. Never claim background execution after session closure. If two actions yield no new information, change diagnostic approach.
+
+
+## Requirements alignment checkpoint
+- Development HEAD before this checkpoint: e97fb50f84137d00d22c382774fd425c457ef868.
+- Updated DEVELOPMENT_LOG.md and SYSTEM_COMPLETION_MATRIX.md to reference the canonical requirement IDs and delivery gates.
+- Issue #1 remains OPEN and now carries the concrete FND-001–FND-015 work and acceptance criteria.
+- No gameplay implementation or test evidence exists.
