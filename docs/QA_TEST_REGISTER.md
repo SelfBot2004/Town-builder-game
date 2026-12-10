@@ -101,3 +101,14 @@
 - Exact failing assertions: dangling road references were accepted; malformed parcel cell coordinates were accepted; the existing world was mutated after those rejected-payload expectations; missing required save sections were accepted. The intended validation code was not present in the committed `world_model.gd` despite the QA/test patch; inspection of the exact branch file confirmed it still contained the old top-level-only checks. Treat this as a patch omission, not a Godot engine failure.
 - Corrective patch now replaces `WorldModel.load_data` directly with full nested validation before any state mutation. Re-run the full pipeline; do not promote status until logs show all assertions pass.
 - Handover/documentation gate run 48567577669: PASS on commit `172acf21e87aeb55401dbfba8fb42b23da017d6c`.
+
+
+### Corrected expanded QA pass — 2026-12-10
+- Check: Godot 4.7.2 project import, main-scene launch, expanded domain/persistence tests and bounded stress tests.
+- Branch/commit: `phase0/godot-prototype` / `5a98f3cb14147aabdc464a4bd392ff33c35be176`.
+- Run 48567820821: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48567820821. Exact job logs inspected.
+- Domain/persistence suite: 44 checks, 0 failures. Includes negative chunk boundaries, large signed coordinates, adjacent chunk seams, persistent edits, malformed nested save rejection without partial mutation, dangling road rejection, command idempotency/order, primary preference, corrupt-primary backup recovery and failed destination handling.
+- Bounded stress suite: 10 checks, 0 failures. Includes 64 chunks / 16,384 cells, chunk eviction/reload, persistent edit restoration, canonical serialization, 10,000 duplicate command replays and 100,000 logical ticks.
+- Handover/documentation gate run 48567820853: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48567820853.
+- Preserved preceding regression failure: run 48567577615 on commit `172acf21e87aeb55401dbfba8fb42b23da017d6c` FAILED with 5/44 assertions; root cause and correction are documented above. It is not erased by this passing run.
+- Scope limits: headless Linux CI only. The stress workload is not a target-device performance test or full economic simulation. Android export/install, physical-device performance/thermal/battery, offline catch-up, event journal, polygon geometry, routing, migration and crash injection at each save boundary remain NOT RUN / NOT IMPLEMENTED.

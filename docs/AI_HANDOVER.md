@@ -146,3 +146,13 @@
 - Corrective change in this checkpoint: replace the complete `WorldModel.load_data` implementation directly. It validates all required sections, value types, parcel coordinate pairs, road node positions and edge endpoints before assigning any live state.
 - Handover gate on failed-test commit 172acf21e87aeb55401dbfba8fb42b23da017d6c: run 48567577669 PASS. New corrective Godot CI pending.
 - Existing stress test remains unexecuted because the previous smoke stage failed. Next action: run the corrected full pipeline, inspect both smoke and stress logs, and only then update statuses. Main/development untouched; issue #1 remains OPEN.
+
+
+### Latest verified QA handover — 2026-12-10
+- Active branch: `phase0/godot-prototype`; latest verified implementation HEAD: `5a98f3cb14147aabdc464a4bd392ff33c35be176`. This checkpoint descends from `172acf21e87aeb55401dbfba8fb42b23da017d6c`. Main and development remain untouched; no PR opened or merged.
+- Godot 4.7.2 workflow run 48567820821: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48567820821. Import and main-scene launch passed; expanded domain/persistence suite 44/44; bounded stress suite 10/10. Exact job logs inspected.
+- Handover/documentation gate run 48567820853: PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48567820853.
+- Corrected `WorldModel.load_data` now validates required save sections, types, parcel cell pairs, road-node positions and road-edge endpoints before mutating the live world. Regression tests prove invalid payloads are rejected without partial state mutation.
+- Earlier expanded run 48567577615 failed 5/44 because that validation was absent from the first patch. The failure and exact cause remain preserved in QA history. Corrective source commit 5a98f3cb passed the full suite.
+- Issue #1 remains OPEN / BLOCKED. Outstanding: Android APK export/install and physical target-device measurements; offline catch-up and event journal; final parcel geometry; road routing/connectivity; schema migration; crash injection at each save write/flush/rename boundary. The headless stress suite is not a phone performance benchmark.
+- Next exact action: design and test save fault injection plus deterministic command replay/event-journal contract. Keep scope to Phase 0; do not start broad gameplay or lock the engine until issue #1 acceptance is met.

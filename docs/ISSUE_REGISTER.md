@@ -67,3 +67,10 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Expanded QA failure — 2026-12-10
 - Run 48567577615 on `172acf21e87aeb55401dbfba8fb42b23da017d6c` FAILED after 44 smoke checks / 5 failures; import and scene launch passed, stress suite skipped. Failure cause: the committed world model still contained the old top-level-only `load_data` validation. Actual source inspection confirmed the intended replacement had not been applied.
 - Corrective full-function replacement is now prepared in the next checkpoint. Issue #1 remains OPEN / BLOCKED; this defect does not change the Android or offline acceptance requirements.
+
+
+### QA hardening result — 2026-12-10
+- Corrective commit: `5a98f3cb14147aabdc464a4bd392ff33c35be176` on `phase0/godot-prototype`.
+- Godot run 48567820821 PASS: import and scene launch; expanded domain/persistence 44 checks / 0 failures; bounded stress 10 checks / 0 failures. Handover gate run 48567820853 PASS.
+- The earlier expanded run 48567577615 failed 5/44 because nested save validation was absent from the source; the failure and correction are retained in `QA_TEST_REGISTER.md`.
+- Issue #1 remains OPEN / BLOCKED. No Android export/install, device performance/thermal/battery, offline catch-up, event journal, polygon parcel, road routing, schema migration or complete save crash-fault-injection acceptance is claimed.

@@ -81,3 +81,11 @@
 - New CI run 48567577615 FAILED on commit `172acf21e87aeb55401dbfba8fb42b23da017d6c`. Import and scene launch passed; expanded smoke test ran 44 assertions with 5 failures; stress test was skipped. The failing cases exposed that the intended nested-save validation was absent from the committed world model. Inspected the actual branch file and confirmed it still had only top-level dictionary checks.
 - Preserved the failure in `QA_TEST_REGISTER.md`. Corrective patch now replaces the full `load_data` implementation directly and validates required sections, typed cell edits, parcel coordinate arrays, road-node positions and road-edge endpoint references before mutating live state.
 - Handover gate run 48567577669 PASS. Corrective source patch CI pending. No claim of test pass until rerun.
+
+
+### Expanded QA correction verified — 2026-12-10
+- First expanded attempt run 48567577615 failed with 5/44 assertions. Inspection found the intended validation code had not been included in the committed source. Failure preserved in QA register; handover gate itself passed.
+- Replaced the complete `WorldModel.load_data` implementation in commit `5a98f3cb14147aabdc464a4bd392ff33c35be176`, validating required sections, typed edit values, parcel cell pairs, road-node coordinate pairs and road-edge endpoint references before any state mutation.
+- Corrected expanded CI run 48567820821 PASS: import and scene launch passed; domain/persistence suite 44/44; bounded stress suite 10/10. Exact logs inspected. Handover gate 48567820853 PASS.
+- GitHub issue #1 updated with the failure, correction, exact commit and test evidence; issue remains OPEN because Android and remaining Phase 0 acceptance are outstanding.
+- No Android APK, device, offline catch-up, event-journal, polygon, routing, migration or full save-boundary fault-injection results are claimed.

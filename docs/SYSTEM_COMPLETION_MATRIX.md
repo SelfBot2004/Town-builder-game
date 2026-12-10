@@ -65,3 +65,9 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 ### Expanded QA run failure and fix pending — 2026-12-10
 - Godot run 48567577615 FAILED on commit `172acf21e87aeb55401dbfba8fb42b23da017d6c`: import and main scene passed, but 5 of 44 expanded smoke assertions failed because nested save validation was not actually present in the source file. Stress test did not execute. This is preserved as a real regression/test failure, not hidden by the subsequent patch.
 - Corrective source now validates nested save records and all cross-references before state mutation. New CI must prove the fix.
+
+
+### Expanded QA verified — 2026-12-10
+- Corrective implementation commit `5a98f3cb14147aabdc464a4bd392ff33c35be176` passed Godot workflow 48567820821: project import, main scene, 44/44 domain/persistence assertions and 10/10 bounded stress assertions. Handover gate 48567820853 also passed.
+- The earlier expanded-test failure (run 48567577615, 5/44) remains in the QA history and was caused by the intended load validation not being present in source. The complete `load_data` replacement now passes the malformed parcel, dangling road and no-partial-mutation regressions.
+- Issue #1 remains OPEN / BLOCKED for Android export/install and target-device profiling, offline catch-up/event journal, full spatial and road contracts, migration and full save interruption/fault-injection acceptance.
