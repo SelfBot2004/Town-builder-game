@@ -157,3 +157,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 - Commit `3378d4324307f309649762a15182be8757e96d51` passed run 48571871751: 92 domain/persistence checks, 10 stress checks, project import and scene launch. Handover gate 48571871766 passed.
 - Combined envelope preserves command identity across reload and rejects the entire primary when either world or simulation payload is invalid; backup restores a matching pair. Legacy world-only compatibility is tested.
 - Issue #1 comment updated with exact evidence. Issue remains OPEN for offline catch-up/event journal, Android/device, geometry/routing, migration and actual power-loss durability acceptance.
+
+
+### Offline catch-up cursor foundation — CI pending — 2026-12-10
+- Added a bounded, resumable tick cursor with explicit timestamps, tick duration, maximum elapsed cap, sub-tick carry, snapshot restore, rollback protection and kernel tick consistency checks. Await CI.
+- Generic ticks only: no actual economic simulation, wall-clock integration, event journal or cursor-in-envelope persistence yet.

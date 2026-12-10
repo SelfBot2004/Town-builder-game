@@ -3,6 +3,7 @@ extends SceneTree
 const WorldModelScript = preload("res://scripts/world_model.gd")
 const SimulationKernelScript = preload("res://scripts/simulation_kernel.gd")
 const SaveStoreScript = preload("res://scripts/save_store.gd")
+const OfflineCatchUpScript = preload("res://scripts/offline_catch_up.gd")
 
 var failures: int = 0
 var checks: int = 0
@@ -103,6 +104,39 @@ func _run() -> void:
 	invalid_sim_snapshot["applied_commands"].append({"id": "command:seed-grant", "amount": 25})
 	_check(not restored_sim.load_snapshot(invalid_sim_snapshot), "simulation snapshot rejects duplicate command records")
 	_check(restored_sim.treasury == 35 and restored_sim.tick_index == 1, "rejected simulation snapshot leaves live state unchanged")
+
+	var offline_kernel := SimulationKernelScript.new()
+	offline_kernel.tick_index = 7
+	var offline := OfflineCatchUpScript.new()
+	_check(offline.begin(offline_kernel, 1000, 1125, 10, 3600, 5), "offline catch-up accepts a valid elapsed-time window")
+	_check(offline.target_ticks == 13 and offline.carry_out_seconds == 0, "offline catch-up converts elapsed time plus carry into exact ticks")
+	_check(offline.process_batch(offline_kernel, 4) == 4, "offline catch-up processes only the configured batch budget")
+	_check(not offline.complete and offline.processed_ticks == 4, "partial catch-up retains a resumable cursor")
+	var offline_cursor_json: Variant = JSON.parse_string(JSON.stringify(offline.snapshot()))
+	var resumed_offline := OfflineCatchUpScript.new()
+	_check(resumed_offline.load_snapshot(offline_cursor_json), "offline cursor survives JSON encode/decode")
+	_check(resumed_offline.process_batch(offline_kernel, 3) == 3, "restored cursor resumes at the next deterministic tick")
+	_check(resumed_offline.process_batch(offline_kernel, 20) == 6, "final catch-up batch is bounded by remaining ticks")
+	_check(resumed_offline.complete and offline_kernel.tick_index == 20, "catch-up reaches exact target tick without duplication")
+	_check(resumed_offline.trusted_timestamp == 1125, "trusted timestamp advances only after catch-up completes")
+	_check(resumed_offline.process_batch(offline_kernel, 1) == 0, "completed catch-up cannot be applied twice")
+	var wrong_kernel := SimulationKernelScript.new()
+	_check(OfflineCatchUpScript.new().load_snapshot(offline_cursor_json), "partial offline cursor is independently restorable")
+	_check(resumed_offline.process_batch(wrong_kernel, 1) == -1, "cursor rejects resume against mismatched kernel tick")
+	var capped_kernel := SimulationKernelScript.new()
+	var capped_offline := OfflineCatchUpScript.new()
+	_check(capped_offline.begin(capped_kernel, 1000, 100000, 10, 100), "catch-up accepts a large clock interval for bounded handling")
+	_check(capped_offline.capped and capped_offline.target_ticks == 10, "implausibly long absence is capped to configured elapsed seconds")
+	_check(capped_offline.process_batch(capped_kernel, 10) == 10 and capped_offline.trusted_timestamp == 100000, "capped catch-up completes and consumes the observed timestamp")
+	var rollback_kernel := SimulationKernelScript.new()
+	var rollback_offline := OfflineCatchUpScript.new()
+	_check(rollback_offline.begin(rollback_kernel, 1000, 900, 10, 100), "clock rollback is handled as a valid defensive state")
+	_check(rollback_offline.clock_rollback and rollback_offline.complete and rollback_offline.target_ticks == 0, "clock rollback grants no offline ticks")
+	_check(rollback_offline.trusted_timestamp == 1000 and rollback_kernel.tick_index == 0, "clock rollback preserves last trusted timestamp and simulation")
+	var invalid_offline_snapshot: Dictionary = resumed_offline.snapshot()
+	invalid_offline_snapshot["processed_ticks"] = 999
+	_check(not resumed_offline.load_snapshot(invalid_offline_snapshot), "offline cursor rejects processed count beyond target")
+	_check(resumed_offline.processed_ticks == 13 and resumed_offline.trusted_timestamp == 1125, "invalid offline cursor leaves active cursor unchanged")
 
 	var game_save_path := "user://phase0_game_state.json"
 	for suffix in ["", ".bak", ".tmp"]:

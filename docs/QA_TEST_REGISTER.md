@@ -221,3 +221,9 @@
 - Preserved failed attempt run 48571641762: import and scene passed, smoke script failed to parse due to test variable scope and Variant inference; corrected in commit `3378d432` and full pipeline passed.
 - Handover gate run 48571871766 PASS — https://github.com/SelfBot2004/Town-builder-game/actions/runs/48571871766.
 - This is still not a complete event journal, offline catch-up or physical power-loss durability proof. Android export/device acceptance remains NOT RUN.
+
+
+### Offline catch-up scheduler foundation added — CI pending — 2026-12-10
+- Added a deterministic OfflineCatchUp cursor that converts elapsed seconds + sub-tick carry into a bounded target tick count; processes only caller-supplied per-batch budget; snapshots/restores progress; advances trusted timestamp only on completion.
+- Defensive cases: clock rollback grants zero ticks and preserves trusted timestamp; elapsed time above configured cap is bounded and marked; mismatched kernel tick rejects resume; invalid cursor payload is rejected without mutation.
+- Tests cover partial processing, JSON cursor restore/resume, exact final batch, no duplicate completion, elapsed cap, rollback and invalid cursor. CI pending. This advances only the generic kernel tick; no economy/construction/population systems or wall-clock source are integrated.

@@ -154,3 +154,8 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 - Versioned world+simulation envelope passed run 48571871751 on `3378d4324307f309649762a15182be8757e96d51`: 92/92 domain/persistence checks, 10/10 stress checks; project import and scene launch pass.
 - Tests prove command dedupe survives combined save/load, invalid simulation section rejects the entire primary, backup restores matching world+simulation generation, and legacy world-only save remains readable. Gate 48571871766 PASS.
 - Offline catch-up/event journal and physical Android/power-loss acceptance remain NOT IMPLEMENTED / NOT RUN. Save system remains IN PROGRESS overall.
+
+
+### Offline catch-up cursor — implementation added, CI pending — 2026-12-10
+- Bounded deterministic cursor converts elapsed time/carry into target ticks, processes per-batch budget, resumes from validated snapshot and checks kernel tick consistency. Clock rollback gives zero ticks; excessive elapsed time is capped; trusted timestamp advances only on completion.
+- Tests cover partial/resumed batches, cap, rollback, mismatch and invalid snapshot. CI pending. Full offline simulation and persisted catch-up cursor are not implemented.

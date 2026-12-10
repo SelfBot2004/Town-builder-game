@@ -190,3 +190,10 @@
 - Commit `3378d4324307f309649762a15182be8757e96d51` passed run 48571871751: import + scene launch; 92/92 domain/persistence assertions; 10/10 stress assertions. Handover gate 48571871766 PASS.
 - First envelope test attempt run 48571641762 failed at script parse due to local variable scope/type; failure preserved and corrected in `3378d432`.
 - Issue #1 updated with evidence. Next step: define offline catch-up cursor semantics and bounded deterministic tick processing; kernel snapshot is now restorable and persisted together with the world, but no offline catch-up is implemented.
+
+
+### Deterministic bounded offline catch-up cursor — 2026-12-10
+- Added `OfflineCatchUp`: explicit timestamp inputs, tick duration, max elapsed cap, sub-tick carry, target tick count, processed cursor and caller-controlled per-batch budget. Catch-up is resumable via validated JSON snapshot and checks kernel tick consistency before processing.
+- Clock rollback yields zero ticks and does not advance trusted timestamp. Over-cap absence is bounded, marked as capped and consumes observed timestamp only after completion. Completion cannot be replayed.
+- Added tests for partial batches, JSON resume, final bounded batch, exact target, no duplicate processing, cap, rollback, mismatched kernel and invalid snapshot atomicity. CI pending.
+- Scope limit: generic logical ticks only; no economic side effects, real clock integration, offline event journal or combined-save persistence of the cursor yet.

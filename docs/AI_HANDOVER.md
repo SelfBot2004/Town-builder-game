@@ -291,3 +291,11 @@
 - Preserved failure run 48571641762: test script parse error from variable scope/type; corrected in `3378d432`, run 48571871751 passed 92 smoke + 10 stress.
 - Next exact task: design and implement bounded offline catch-up cursor with deterministic resumable ticks, clock rollback/future timestamp handling, and interruption-safe checkpoints. Current kernel has deterministic ticks/snapshot but no elapsed-time scheduler or event journal.
 - Issue #1 remains OPEN / BLOCKED for Android export/install and device profiling, offline catch-up/event journal, parcel geometry/road routing, migration and real process/power-loss durability tests. Engine remains provisional.
+
+
+### Offline catch-up cursor foundation — WIP — 2026-12-10
+- Starting HEAD `bd01b6bc05d6b06c4e6c020980c2ba3e467f745b`; combined world/simulation envelope commit `3378d4324307f309649762a15182be8757e96d51` passed 92 smoke + 10 stress; docs gate 48571871766 PASS.
+- Added deterministic `OfflineCatchUp` cursor: explicit elapsed timestamps, per-tick seconds, max elapsed cap, carry seconds, bounded batches, validated resumable snapshot, kernel tick consistency, clock rollback protection and trusted timestamp commit only on completion.
+- Tests cover partial progress, JSON restore/resume, exact final batch, completion idempotency, cap, rollback, mismatched kernel and invalid cursor atomicity. New CI pending.
+- Scope: generic logical ticks only; no production/economic systems, trusted monotonic clock integration, event journal, or cursor persisted in game-save envelope. Do not claim full offline progression.
+- Next: inspect Godot and docs gate; if passing, persist catch-up cursor inside same game-save envelope and test interrupted/resumed catch-up from disk.
