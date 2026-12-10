@@ -82,3 +82,16 @@ For each actual check append:
 - Branch/commit: development / b8c0061ea9da86f38ec224ab50a8438821cde4f1.
 - Result: FAIL.
 - Evidence: actual job log identified docs/QA_TEST_REGISTER.md as the only changed path and then reported the required docs/AI_HANDOVER.md was not updated. This was another single-file checkpoint commit and the gate enforced its configured rule.
+
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554593222 (run 25), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554593222
+- Branch/commit: development / 85ddf3d1a19826d0ab8a9751b422ff48dcdd2af9.
+- Result: FAIL.
+- Evidence: the QA-register-only commit did not update docs/AI_HANDOVER.md, so the configured per-commit handover gate rejected it.
+
+- Check type: GitHub Actions / AI Handover Gate.
+- Run 48554607349 (run 26), URL: https://github.com/SelfBot2004/Town-builder-game/actions/runs/48554607349
+- Branch/commit: development / c112dd70227c60885d6001043f7a6514257a8df3.
+- Result: PASS.
+- Evidence: the final research/CI handover update passed the AI Handover Gate. This validates the handover checkpoint only; it does not test game implementation, build/export, simulation or Android runtime.
