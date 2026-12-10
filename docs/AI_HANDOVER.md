@@ -433,3 +433,13 @@
 - Journal still supports treasury-delta only. Clock adapters and offline cursor exist and persist but are not yet orchestrated by main scene; no economic offline simulation.
 - Next exact task: add a separate runtime coordinator, test restore → replay pending events → catch-up → activate monotonic session → checkpoint save using injected times, then attach it to the main scene only after its lifecycle tests pass. Keep startup save mutation controlled.
 - Issue #1 remains OPEN / BLOCKED for Android export/install/device profiling, broader domain simulation, spatial/routing, schema migration and real process/power-loss durability.
+
+
+### User-requested stop checkpoint — 2026-12-10 15:35 UTC
+- Current branch: `phase0/godot-prototype`; starting HEAD: `963e262e2c7b878ea3646f5b17d6ffa69bd807ba`.
+- Latest committed project work is event-journal cursor/kernel cross-validation. It passed Godot run 48577484342 (177/177 domain/persistence checks, 10/10 bounded stress checks, project import and main-scene launch) on source commit `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27`. Latest documentation gate for current HEAD: 48577806577 PASS.
+- Current architecture: atomic save envelope can persist world, simulation kernel, offline catch-up cursor, trusted clock, treasury-delta event journal and replay cursor. Save validation checks that events before replay cursor are actually reflected in the candidate kernel ledger with matching payload and non-future tick.
+- Important limits: event journal is treasury-delta only; no full economy, construction, population, traffic or utility simulation. Trusted clock and offline catch-up are not yet orchestrated by the main scene. No Android export/install or Galaxy A15 profiling has been completed. No real process/power-loss durability, schema migration, parcel geometry or road routing acceptance.
+- The immediate next task when development resumes: implement a separate runtime coordinator and deterministic lifecycle tests for restore → replay pending events → bounded offline catch-up → activate monotonic active-session clock → checkpoint save, using injected timestamps. Only attach it to main scene after those tests pass. Keep startup save mutation controlled; do not enable default offline progression before device validation.
+- Issue #1 remains OPEN / BLOCKED. 
+- Session is stopped at the user's request. No background work is running.

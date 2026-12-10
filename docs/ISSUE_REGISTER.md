@@ -247,3 +247,8 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 ### Event cursor consistency regression passed — 2026-12-10
 - Commit `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27` passed run 48577484342 (177 domain/persistence + 10 stress; import/scene) and gate 48577484338.
 - Issue #1 updated. Remaining: main-scene runtime orchestration, broader domain events, offline economic systems, Android/device and remaining Phase 0 acceptance.
+
+
+### Stop checkpoint — 2026-12-10 15:35 UTC
+- No issue closure or status change. Issue #1 remains OPEN / BLOCKED. Latest verified event cursor consistency source commit `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27`, Godot run 48577484342 PASS; current HEAD docs gate 48577806577 PASS.
+- Main-scene runtime orchestration, actual offline domain simulation, Android export/device profiling, parcel/routing, migration and real power-loss durability remain outstanding.

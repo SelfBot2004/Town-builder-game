@@ -303,3 +303,8 @@
 - Found and closed a subtle recovery issue: a cursor could be within journal tail but ahead of the events actually committed in simulation state. SaveStore now checks every event before cursor against the kernel's applied-command ledger and tick.
 - Commit `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27` passed run 48577484342: 177/177 domain/persistence, 10/10 stress; import/scene pass. Handover gate 48577484338 PASS.
 - Issue #1 updated. Main-scene runtime orchestration remains next; event model is treasury-only.
+
+
+### User-requested stop checkpoint — 2026-12-10 15:35 UTC
+- Development paused at branch `phase0/godot-prototype`, HEAD `963e262e2c7b878ea3646f5b17d6ffa69bd807ba`. Latest code verification remains run 48577484342 on `3f64a7bd6b5dc3bda1309fb5f3abd17b76c40b27`: import/scene pass, 177/177 domain/persistence, 10/10 stress. Current HEAD documentation gate 48577806577 PASS.
+- Next: runtime coordinator + deterministic lifecycle tests (restore, replay, offline catch-up, active clock, checkpoint save); then integrate into main scene only after tests pass. No background work continues after this session.
