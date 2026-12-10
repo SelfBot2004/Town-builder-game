@@ -402,3 +402,7 @@
 - Starting HEAD `92dc4282407187f15019ff6dbcb71cb9198af260`; journal source/tests passed 164 smoke + 10 stress in run 48576068933; gate 48576068827 PASS.
 - Save envelope now optionally stores event journal snapshot and replay cursor. Tests checkpoint after first treasury event, restore and replay remaining event against matching kernel, verify replay-from-zero idempotency, and reject out-of-range cursor so matching backup is restored.
 - CI pending. Journal remains treasury-only; no other domain event types or consumers.
+
+
+### Event-journal envelope test correction — WIP — 2026-12-10
+- Starting HEAD `84877b651a53bd18dc06e08515671607f60992ba`; docs gate 48576574034 PASS. Godot run 48576574173: import/scene pass; smoke 176 / 2 failures; stress skipped. Expected tick and treasury values were stale after adding event replay checkpoint: final tick 9, backup treasury25/tick5. Corrected test; rerun pending.

@@ -229,3 +229,7 @@ See [Repository Audit](REPOSITORY_AUDIT.md) for the full-tree findings, branch p
 
 ### Event journal atomic-save integration — CI pending — 2026-12-10
 - Added optional journal snapshot and event cursor to atomic envelope; candidate validation checks cursor bounds. Tests cover replay continuation after reload, idempotent full replay and matching backup recovery. Await CI.
+
+
+### Event-journal envelope test expected values corrected — CI pending — 2026-12-10
+- First run 48576574173 failed two stale expected-state assertions: completed offline cursor yields tick 9; backup is pre-replay at treasury 25/tick 5. Updated; await rerun.

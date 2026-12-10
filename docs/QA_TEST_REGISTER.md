@@ -325,3 +325,8 @@
 ### Event journal and replay cursor integrated into atomic save — CI pending — 2026-12-10
 - Save envelope now optionally stores event journal snapshot and replay cursor alongside world, simulation, offline cursor and trusted clock. Validation requires a valid journal and cursor in range [0,last_sequence]; invalid cursor rejects the whole generation.
 - Tests checkpoint after first treasury event, restore journal/cursor/kernel, replay only remaining event, verify full replay is idempotent, and corrupt a newer cursor to recover matching backup generation. CI pending.
+
+
+### Journal-envelope first QA failure and expected-state correction — 2026-12-10
+- Godot run 48576574173 on commit `84877b651a53bd18dc06e08515671607f60992ba`: import and scene passed; smoke 176 checks / 2 failures; stress skipped. Both failures were stale expected values after the test setup changed the envelope kernel to start at tick 3 and commit one journal event: resumed cursor ends at tick 9 (not 7), and backup's pre-replay treasury is 25 (not 35) at tick 5 (not 3). Event replay continuation then raises it to 35. No implementation failure indicated; assertions corrected. Rerun pending.
+- Handover gate 48576574034 pending/completed status to be recorded after inspection.

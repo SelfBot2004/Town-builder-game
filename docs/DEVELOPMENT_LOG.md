@@ -281,3 +281,7 @@
 ### Event journal persisted with simulation checkpoint — 2026-12-10
 - Extended atomic game-save envelope with optional event journal snapshot + replay cursor. Validation ensures cursor is within journal tail and all domains validate together.
 - Tests save after first event, restore and replay remaining event, verify replay-from-zero does not duplicate treasury, and reject out-of-range cursor so recovery returns matching backup. CI pending.
+
+
+### Event-journal envelope test expected-state correction — 2026-12-10
+- First run 48576574173 failed two expected-value assertions because test fixture now starts at tick 3 and checkpoints after first event. Correct expected restored completion tick is 9; backup kernel before remaining event replay is treasury 25/tick 5. Corrected assertions; rerun pending.

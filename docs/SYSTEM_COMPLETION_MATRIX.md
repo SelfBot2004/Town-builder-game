@@ -229,3 +229,7 @@ No system is AUTOMATED TESTED or DEVICE TESTED at this checkpoint. Prototype cod
 
 ### Event journal save-envelope integration — implementation added, CI pending — 2026-12-10
 - Optional event journal and replay cursor are persisted/validated with world, simulation, offline cursor and trusted clock. Tests cover save/reload/resume and backup recovery on invalid cursor. CI pending.
+
+
+### Event-journal envelope regression expected-value correction — CI pending — 2026-12-10
+- Run 48576574173: import/scene pass; 176 smoke checks / 2 failures due to stale expected tick/treasury values after fixture moved to partial event-journal checkpoint. Updated expected state; rerun pending.
