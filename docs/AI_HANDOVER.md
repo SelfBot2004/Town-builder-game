@@ -67,3 +67,12 @@
 - Scope of the passing suite: negative/positive chunk mapping; deterministic terrain; edit persistence across chunk unload/reload; parcel ID uniqueness; road graph endpoint validation; world serialization; idempotent treasury command; logical tick; first/second save; backup rotation; corrupt-primary recovery. It does not test polygon geometry, road routing, event journaling, migrations, interrupted writes at every boundary, offline catch-up or Android runtime.
 - Current status: initial prototype smoke suite AUTOMATED TESTED; broader Phase 0 and all Android/device acceptance remain IN PROGRESS / NOT RUN. Do not lock engine or begin broad gameplay.
 - Next exact action: test the project in Godot Android editor on the target phone; establish APK export/install/launch/pause/resume; then compare Compatibility vs Mobile renderer and collect actual memory/frame-time/thermal/storage observations. After device proof, expand chunk seams and save fault-injection tests.
+
+
+### Current branch-head refresh
+- Current branch: `phase0/godot-prototype`.
+- Current HEAD at this refresh: `d5ba89e42cc476fec32b6db1de48b28cb160de3f` (documentation-only evidence checkpoint; implementation remains at parent `5052f17273f3be8554791cddd881c03e230b7c15`).
+- Godot smoke suite on implementation commit 5052f17273f3be8554791cddd881c03e230b7c15: PASS, 21/21 checks, run 48561848953.
+- Handover gate on implementation commit 5052f17273f3be8554791cddd881c03e230b7c15: PASS, run 48561849107.
+- Handover gate for this documentation checkpoint, run 48562066865: QUEUED at refresh; verify before the next checkpoint.
+- No Android build/export/install or target-device test has been performed. Issue #1 remains OPEN.
